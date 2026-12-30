@@ -1,0 +1,132 @@
+"""Model tool boundary. stdio MCP and one-shot backend share exactly the same implementation."""
+import sys,os,re,json,contextlib
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+STRING={'type':'string'}
+INPUT={'type':'object','additionalProperties':False,'required':['action'],'properties':{
+ 'action':{'type':'string','enum':['demo','analyze','revise','show','files','draft','schema'],'description':'合成演示用 demo，新文件用 analyze，追问改参数用 revise，回看用 show，查 Archive 文件用 files，仅在要求时生成待审核 draft，查参数用 schema。'},
+ 'sample':{'type':'string','enum':['EIS','GITT','PITT','CV'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。'},
+ 'source':{'type':'object','description':'仅 analyze。宿主提供的文件引用，禁止臆造。','required':['kind'],'additionalProperties':False,
+           'properties':{'kind':{'type':'string','enum':['local','upload','archive']},**{k:STRING for k in ('path','reference','upload_id','reference_upload_id','cell_id','file_id')}}},
+ 'cell_id':{'type':'string','description':'仅真实电芯。以字符串保留前导零。'},
+ 'params':{'type':'object','additionalProperties':True,'description':'新任务用分析参数。重拟合只传用户改变的字段。例如 {"fmin_Hz":1,"fmax_Hz":10000,"weight":"uniform"} 或 {"segments":{"2":{"gitt_window_s":[10,60]}},"plot_segment":2}。'},
+ 'run_id':{'type':'string','description':'继续或回看时从本对话上次工具结果中读取，无需用户手填。'},
+ 'values':{'type':'object','additionalProperties':True,'description':'仅 draft。使用本次分析返回的字典字段。'}}}
+TOOL={'name':'analyze','description':('处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT 或 CV，上传 MPR / MPT 要求分析，'
+    '或追问改频段、等权、换电路、重算某段、调峰窗时，直接调用本工具。普通原理问答无需调用。'
+    '示例 {"action":"demo","sample":"EIS"}。在当前对话回复结果，保留图片和附件。禁止自动入库。'),'inputSchema':INPUT}
+LIMIT=512000
+def check(args):
+    if not isinstance(args,dict) or not isinstance(args.get('action'),str):raise ValueError('缺少分析动作')
+    action=args['action']
+    allowed={'demo':{'sample','params'},'analyze':{'source','cell_id','params'},'revise':{'run_id','params','cell_id'},
+             'files':{'cell_id'},'draft':{'run_id','values'},'show':{'run_id'},'schema':set()}
+    if action not in allowed or set(args)-allowed[action]-{'action'}:raise ValueError('分析动作或字段不在允许范围内')
+    for k in ['params','values','source']:
+        if k in args and not isinstance(args[k],dict):raise ValueError('参数应为对象')
+    if action=='demo' and args.get('sample') not in ('EIS','GITT','PITT','CV'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
+    if action=='analyze':
+        source=args.get('source',{});kind=source.get('kind')
+        mapping={'local':({'path'},{'reference'}),'upload':({'upload_id'},{'reference_upload_id'}),'archive':({'file_id','cell_id'},set())}
+        if kind not in mapping:raise ValueError('请附上测试文件、允许路径或 Archive 电芯和文件编号。')
+        required,extra=mapping[kind]
+        if set(source)-required-extra-{'kind'} or not all(source.get(k) for k in required) or not all(isinstance(v,str) for v in source.values()):raise ValueError('请核对文件来源和配对信息')
+        if kind=='archive' and args.get('cell_id',source['cell_id'])!=source['cell_id']:raise ValueError('电芯编号不一致')
+    if action in ['show','revise','draft'] and not args.get('run_id'):raise ValueError('当前对话缺少可复用的结果，请选中要继续的那条消息。')
+    if action=='files' and not args.get('cell_id'):raise ValueError('需要电芯编号')
+    return action
+
+def call(store,args):
+    from reply import render,table,literal
+    from analysis_engine import DEFAULT,ENUM
+    action=check(args)
+    def msg(kind,text,**meta):return dict(type=kind,markdown=text,meta=meta,artifacts=[])
+    if action=='schema':
+        return msg('schema','可用分析参数及枚举',defaults=DEFAULT,choices=ENUM)
+    if action=='files':
+        files=[{k:v[k] for k in ('cell_id','file_id','name')} for v in store.db.files(args['cell_id'])]
+        text=table(['电芯编号','文件编号','文件名'],[[v['cell_id'],v['file_id'],v['name']] for v in files[:20]]) if files else '当前电芯没有可用文件。'
+        return msg('files',text,files=files[:50],total=len(files))
+    if action=='draft':
+        draft=store.draft(args['run_id'],args.get('values',{}))
+        vals=draft['summary']['metadata']
+        return msg('draft','草稿状态为 '+literal(draft['state'])+'，此次没有写入 Archive。\n\n'+table(['字段','待核对内容'],vals.items()),
+                   draft_id=draft['draft_id'],state=draft['state'],run_id=args['run_id'],values=vals)
+    binding={'cell_id':args['cell_id']} if 'cell_id' in args else {}
+    if action=='show':r=store.result(args['run_id'])
+    elif action=='revise':r=store.run(dict(patch=args.get('params',{}),**binding),parent=args['run_id'])
+    else:
+        source=dict(kind='synthetic',sample=args['sample']) if action=='demo' else args['source']
+        r=store.run(dict(source=source,settings=args.get('params',{}),**binding))
+    prev=store.result(r['parent_id']) if r.get('parent_id') else None
+    return render(r,prev)
+
+def with_links(message,base):
+    # A same-origin route implemented and protected by the host. Never expose a filesystem path.
+    if not base or not message.get('artifacts'):return message
+    if not re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+',base):raise ValueError('附件代理路径须为同源路径，不带尾斜杠')
+    links=[];inline=[];files=[]
+    for f in message['artifacts']:
+        dest=base+'/'+message['meta']['run_id']+'/files/'+f['name']
+        if f['role']=='image':inline.append('![拟合图与诊断]('+dest+')')
+        else:links.append('['+f['name']+']('+dest+')')
+        files.append(dict(**f,url=dest))
+    return dict(message,markdown='\n\n'.join([message['markdown'],*inline,'　·　'.join(links)]).strip(),artifacts=files)
+
+def dispatch(args):
+    try:
+        import main
+        store=main.Store()
+        return with_links(call(store,args),os.environ.get('BIOLOGIC_CHAT_ARTIFACT_BASE',''))
+    except (Exception,SystemExit) as exc:
+        error='分析组件尚未就绪，请在运行 OpenCode 的账户下完成离线安装。'
+        if 'main' in locals():error=main.public_error(exc)
+        return dict(type='error',markdown=error,meta={},artifacts=[])
+
+def encode(data):return json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':'))
+def process(req):
+    if not isinstance(req,dict) or req.get('jsonrpc')!='2.0':return {'jsonrpc':'2.0','error':{'code':-32600,'message':'Invalid request'},'id':None}
+    if 'id' not in req:return
+    resp={'jsonrpc':'2.0','id':req['id']};m=req.get('method');p=req.get('params') or {}
+    if not isinstance(p,dict):return dict(resp,error={'code':-32602,'message':'Invalid params'})
+    if m=='initialize':
+        v=p.get('protocolVersion')
+        if v not in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25'):v='2025-06-18'
+        data=dict(protocolVersion=v,capabilities={'tools':{}},serverInfo={'name':'biologic','version':'1.1.0'})
+    elif m=='ping':data={}
+    elif m=='tools/list':data={'tools':[TOOL]}
+    elif m=='tools/call' and p.get('name')=='analyze':
+        message=dispatch(p.get('arguments',{}))
+        # Older OpenCode clients only preserve the text block. Keep minimal state there too.
+        state={'type':message['type'],**message['meta'],'artifacts':message['artifacts']}
+        text=message['markdown']+'\n\n[biologic_context] '+encode(state)
+        data=dict(content=[{'type':'text','text':text}],structuredContent=message,isError=message['type']=='error')
+    elif m=='tools/call':return dict(resp,error={'code':-32602,'message':'Unknown tool'})
+    else:return dict(resp,error={'code':-32601,'message':'Method not found'})
+    return dict(resp,result=data)
+
+def serve():
+    stream=sys.stdout.buffer
+    while True:
+        line=sys.stdin.buffer.readline(LIMIT+1)
+        if not line:break
+        try:
+            if len(line)>LIMIT:
+                while line and not line.endswith(b'\n'):line=sys.stdin.buffer.readline(LIMIT+1)
+                raise ValueError('oversize')
+            with contextlib.redirect_stdout(sys.stderr):
+                resp=process(json.loads(line.decode('utf-8')))
+        except (ValueError,UnicodeError):resp={'jsonrpc':'2.0','id':None,'error':{'code':-32700,'message':'Parse error'}}
+        except Exception:resp={'jsonrpc':'2.0','id':None,'error':{'code':-32603,'message':'Internal error'}}
+        if resp is not None:
+            stream.write((encode(resp)+'\n').encode());stream.flush()
+if __name__=='__main__':
+    if len(sys.argv)==1:serve()
+    elif sys.argv[1:] in (['--once'],['--tool']):
+        if sys.argv[1]=='--tool':data=TOOL
+        else:
+            body=sys.stdin.buffer.read(LIMIT+1)
+            if len(body)>LIMIT:raise SystemExit('oversize')
+            with contextlib.redirect_stdout(sys.stderr):data=dispatch(json.loads(body.decode('utf-8-sig')))
+        sys.stdout.buffer.write((encode(data)+'\n').encode('utf-8'))
+    else:raise SystemExit('chat.py [--once | --tool]')

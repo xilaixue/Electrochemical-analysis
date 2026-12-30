@@ -1,0 +1,36 @@
+# Private measurements, working files and generated reports
+*.mpr
+*.mpt
+*.mps
+*.mpr.zip
+*.db
+*.sqlite*
+*.log
+*.bak
+runs/
+inbox/
+uploads/
+drafts/
+temp/
+project-backups/
+*.env
+.env*
+settings.json
+dictionary.json
+*.pem
+*.pfx
+*.key
+.opencode/node_modules/
+.opencode/.env*
+opencode.json
+opencode.jsonc
+merge-v*.json
+# Downloaded wheels and Python virtual environments
+wheels/
+*.whl
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

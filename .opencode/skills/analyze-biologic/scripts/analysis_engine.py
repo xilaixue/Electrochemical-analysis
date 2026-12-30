@@ -1,0 +1,144 @@
+"""One engine for the OpenCode command and the intranet application."""
+import json,re,math
+from pathlib import Path
+import numpy as np
+from eclab_io import read,check,LABELS
+from domain import describe,pulses,pitt,cv,basic,by_id
+from eis import ALL,spectra,fit_spectrum
+
+VERSION='1.0.0'
+DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='modulus',
+    fmin_Hz=0.,fmax_Hz=1e12,exclude_Hz=[],spectra=[],rows=None,segments={},
+    length_um=None,planar_confirmed=False,confirm_titration=False,rest_mA=None,
+    min_r2=.98,max_drift_mV_min=.1,min_dEs_mV=.2,max_Fo=.1,gitt_window_s=None,
+    pitt_window_s=None,step_mV=2.,hold_tolerance_mV=2.,max_step_mV=30.,initial_V=None,
+    background_mA=0.,noise_mA=1e-8,pulse_times_s=[1,10,30],baseline='none',smooth=9,
+    prominence_mA=None,oxidation_V=None,reduction_V=None,anodic_V=None,cathodic_V=None,
+    chart_title='',plot_segment=None)
+ENUM={'method':['auto','GITT','PITT','EIS','CV','LSV','CA','CP','GCPL','HPPC','OCV','MIXED'],
+      'system':['unknown','insertion_half','three_electrode','full_cell','li_li','li_cu','blocking','other'],
+      'channel':['we','ce','cell'],'model':['auto']+ALL,'weight':['modulus','uniform'],'baseline':['none','linear']}
+RANGES=['rows','gitt_window_s','pitt_window_s','oxidation_V','reduction_V','anodic_V','cathodic_V']
+LISTS=['exclude_Hz','spectra','pulse_times_s']
+def finite(x):return type(x) in (float,int) and math.isfinite(x)
+def validate(p):
+    if not isinstance(p,dict):raise ValueError('参数应为 JSON 对象')
+    c={**DEFAULT,**p}
+    unknown=set(c)-set(DEFAULT)
+    if unknown:raise ValueError('未知参数 '+', '.join(unknown))
+    for k,v in c.items():
+        if k in ENUM:
+            if v not in ENUM[k]:raise ValueError(k+' 选项不可用')
+        elif k in RANGES:
+            if v is None:continue
+            if type(v)!=list or len(v)!=2 or not all(finite(e) for e in v) or v[0]>=v[1]:raise ValueError(k+' 应为递增区间')
+            if k.endswith('_s') and v[0]<0:raise ValueError('时间窗不得为负')
+            if k=='rows' and (not all(type(e)==int for e in v) or v[0]<1):raise ValueError('原始数据行从 1 起')
+        elif k in LISTS:
+            if type(v)!=list or len(v)>1000 or not all(finite(e) and e>0 for e in v):raise ValueError(k+' 应为正数列表')
+            if k=='spectra' and any(type(e)!=int for e in v):raise ValueError('谱序号应为整数')
+        elif k=='segments':
+            if not isinstance(v,dict) or len(v)>500:raise ValueError('segments 无效')
+            for n,u in v.items():
+                if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA'}:raise ValueError('段号或分段修改字段无效')
+                validate({**c,'segments':{},**u})
+        elif k in ['confirm_titration','planar_confirmed']:
+            if type(v)!=bool:raise ValueError(k+' 应为布尔值')
+        elif k=='chart_title':
+            if not isinstance(v,str) or len(v)>80 or any(ord(q)<32 for q in v):raise ValueError('请输入不超过 80 字的单行标题')
+        elif k=='smooth':
+            if type(v)!=int or v<1 or v>301 or not v%2:raise ValueError('smooth 仅允许 1 至 301 的奇数')
+        elif k=='plot_segment':
+            if v is not None and (type(v)!=int or v<1):raise ValueError('plot_segment 应为正整数')
+        elif v is None and DEFAULT[k] is None:continue
+        elif not finite(v) or (k not in ['initial_V','background_mA'] and v<0):raise ValueError('数值无效 '+k)
+    if c['length_um']==0 or c['fmin_Hz']>=c['fmax_Hz'] or not (0<c['min_r2']<=1) or not (0<c['max_Fo']<=1) or c['step_mV']==0:raise ValueError('请核对长度、步长、频率范围、R² 和 Fo')
+    return c
+
+def clean(o):
+    if isinstance(o,np.ndarray):return clean(o.tolist())
+    if isinstance(o,np.generic):return clean(o.item())
+    if isinstance(o,float) and not math.isfinite(o):return None
+    if isinstance(o,dict):return {k:clean(v) for k,v in o.items()}
+    if isinstance(o,(tuple,list)):return [clean(v) for v in o]
+    if isinstance(o,Path):return str(o)
+    return o
+def dump(p,value):
+    p.write_text(json.dumps(clean(value),ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8')
+def load(p):return Path(p).read_text(encoding='utf-8-sig')
+def obj(p):return json.loads(load(p))
+def shortname(n):return re.sub(r'[\x00-\x1f\\/:*?"<>|\x60#\[\]]','_',n)[:160]
+def analyze(src,params=None,reference=None,inspect=False):
+    c=validate(params or {});d=read(src,c['channel'])
+    validation=None
+    if reference:
+        if d.path.suffix.lower()!='.mpr' or Path(reference).suffix.lower()!='.mpt':raise ValueError('配对时主文件须为 MPR，对照须为 MPT')
+        validation=check(d,read(reference,c['channel']))
+    offset=0
+    if c['rows']:
+        lo,hi=c['rows']
+        if hi>d.n:raise ValueError(f'指定行超出原文件 {d.n} 个数据点')
+        d=d.slice(lo-1,hi);offset=lo-1
+    a=d.a;decision=describe(d,c);m=decision['method']
+    result=dict(version=VERSION,name=shortname(d.path.name),sha256=d.sha,layout=d.layout,n=d.n,offset=offset,
+                columns=d.origin,classification=decision,settings=c,comparison=validation,
+                notes=d.notes,tables={},status='inspected' if inspect else 'ready')
+    if validation and validation['status']=='FAIL':
+        result['notes'].append('同次导出对照不一致，已暂停拟合。核对是否同一文件、全行导出及单位。')
+        result['status']='blocked';return clean(result),d
+    if validation and validation['status']=='PARTIAL':d.notes.append('配对仅部分可核对，查看未覆盖列与行。')
+    if inspect:return clean(result),d
+    if decision['confidence']=='medium':
+        result['status']='review';d.notes.append('按波形推断，须复核技术与实验目的。')
+    tables=result['tables']
+    if m=='EIS' and ('f' not in a or not np.any(a['f']>0)):raise ValueError('没有有效频率，不能执行 EIS')
+    if m in ('EIS','MIXED') and 'f' in a and np.any(a['f']>0):
+        if not {'zr','zi'}<=a.keys():raise ValueError('需复阻抗实虚部或模值和相位')
+        gs=spectra(a); ids=c['spectra'] or list(range(1,len(gs)+1))
+        if not ids or max(ids)>len(gs):raise ValueError(f'谱序号无效，共 {len(gs)} 谱')
+        for i in dict.fromkeys(ids):
+            row,pars,options,points=fit_spectrum(d,gs[i-1],by_id(c,i),i)
+            for k,items in [('eis',[row]),('parameters',pars),('circuits',options),('impedance',points)]:tables.setdefault(k,[]).extend(items)
+        d.notes.append('弧按峰频编号。电路参数不自动归为 SEI 或电荷转移。')
+        if m=='MIXED':d.notes.append('频扫已单独拟合，非频扫工步列在 steps，指定 rows 可单独重算。')
+    if m not in ('EIS','ZIR','UNKNOWN'):
+        if not {'t','E'}<=a.keys():
+            if not tables:raise ValueError('需要时间、电位列')
+        elif not np.isfinite(a['t']).all() or not np.isfinite(a['E']).all() or np.any(np.diff(a['t'])<0):
+            if not tables:raise ValueError('时间回退或电位/时间缺失，请按连续行分段分析')
+            d.notes.append('非连续时间域已暂停计算')
+        else:
+            if 'I' not in a and m not in ['OCV','MIXED']:raise ValueError('缺少实测电流或可换算的增量电量')
+            if m in ('GITT','HPPC'):tables.update(pulses(d,c,m))
+            elif m=='PITT':tables.update(pitt(d,c))
+            elif m=='CV':tables.update(cv(d,c))
+            else:tables.update(basic(d,c,m))
+    tables={k:v for k,v in tables.items() if v}
+    if offset:
+        for items in tables.values():
+            for r in items:
+                for key in ('row','row_start','row_end','first','last','first_used_row','last_used_row'):
+                    if key in r:r[key]+=offset
+    result['tables']=tables
+    if not tables:
+        result.update(status='review');d.notes.append('未做定量拟合。请确认方法、数据行及列。')
+    if m in ('PITT','GITT') and not any(r.get('D_app_cm2_s') for r in tables.get('pitt',tables.get('pulses',[]))):
+        result.update(status='review');d.notes.append('未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。')
+    if m in ('EIS','MIXED') and tables.get('eis') and any('model' not in r or not r['review'].startswith('数值筛查') for r in tables['eis']):result['status']='review'
+    if m=='CV' and (not tables.get('peaks') or any(r.get('n_peaks')!=1 for r in tables.get('branches',[]))):result['status']='review'
+    if m in ('PITT','GITT') and any(v.get('D_app_cm2_s') is None for v in tables.get('pitt',tables.get('pulses',[]))):result['status']='review'
+    if m=='LSV' and (c['anodic_V'] or c['cathodic_V']) and len(tables.get('tafel',[]))<sum(bool(c[k]) for k in ('anodic_V','cathodic_V')):
+        result['status']='review';d.notes.append('至少一个 Tafel 窗口缺少连续的同号点，未输出该支斜率。')
+    if validation and validation['status']=='PARTIAL':result['status']='review'
+    if any('错误' in n or '警告' in n for n in d.notes):result['status']='review'
+    if c['segments']:
+        used={str(r[k]) for name in ['eis','pulses','pitt','branches'] for r in tables.get(name,[]) for k in ('spectrum','step','branch') if k in r}
+        if set(c['segments'])-used:raise ValueError('指定的分段编号在本次选择范围内不存在')
+    if c['plot_segment'] and not any(r.get('spectrum',r.get('step',r.get('branch')))==c['plot_segment'] for name in ['eis','pulses','pitt','branches','steps'] for r in tables.get(name,[])):raise ValueError('所选绘图段不存在')
+    return clean(result),d
+
+def brief(r,limit=8):
+    q={k:v for k,v in r.items() if k not in ('tables','columns','settings')}
+    q['table_counts']={k:len(v) for k,v in r['tables'].items()}
+    q['tables']={k:v[:limit] for k,v in r['tables'].items() if k not in ('fit_points','impedance')}
+    return q

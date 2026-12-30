@@ -1,0 +1,22 @@
+{
+  "mapping_confirmed":false,"enable_write":false,
+  "base_url":"","scope":"","ca_pem":"","timeout":30,"max_MB":128,
+  "local_roots":[],"nas_roots":[],
+  "auth":{"mode":"bearer","env":"ARCHIVE_READ_TOKEN"},
+  "write_auth":{"mode":"bearer","env":"ARCHIVE_WRITE_TOKEN"},
+  "dictionary":{"path":"","params":{"scope":"projectId"},"data":"data"},
+  "cells":{
+    "path":"","method":"GET","params":{"scope":"projectId","id":"cellId"},
+    "rows":"data.list","total":"data.total",
+    "map":{"id":"cellId","cathode":"design.cathodeVersion","separator":"design.separatorVersion",
+      "electrolyte":"design.electrolyteVersion","temperature_C":"test.temperature","program":"test.programVersion"}
+  },
+  "files":{
+    "path":"","params":{"scope":"projectId","id":"cellId"},
+    "rows":"data.list","total":"data.total",
+    "map":{"cell_id":"cellId","file_id":"fileId","name":"fileName","path":"nasPath","sha256":"sha256"}
+  },
+  "download":{"path":"","params":{"scope":"projectId","id":"cellId","file_id":"fileId"}},
+  "prompt":{"path":"","params":{"scope":"projectId"},"data":"data"},
+  "commit":{"path":"","params":{"scope":"projectId"},"data":"data"}
+}

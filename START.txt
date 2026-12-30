@@ -1,0 +1,48 @@
+﻿BioLogic 对话分析 1.1　Windows x64 / CPython 3.11 / 离线安装
+
+本源码版不内置二进制依赖。联网准备机先执行 python prepare_wheels.py，随后复制整个项目到离线设备。
+源代码与说明见 README.md。
+
+用户怎么用
+在现有 Agent 对话框直接发这两句。第二句保持在同一个会话。
+  跑一组合成 EIS，给我拟合图和参数。
+  只保留 1–10000 Hz，改成等权，和上次比较。
+
+预期是对话中出现一条回复，内含 Nyquist、Bode、复残差、参数和附件。
+第一轮 67 点，第二轮保留 38 点、排除 29 点。两个版本都可回看。
+也可以发“跑一组合成 GITT”“跑一组合成 PITT”或“跑一组合成 CV”。
+合成入口现场构造测试文件，运行同一解析与拟合引擎。无需准备样本或上传文件。
+如果是实测文件，直接通过原来的附件入口上传 MPR，可附同次导出的 MPT，再发“识别并分析这次测试”。
+不知道实验用途或几何参数时，GITT/PITT 会保留拟合证据并提示复核，避免误报扩散系数。
+
+平台维护人员只配置一次
+1. 将完整目录解压到短路径，如 D:\BioChat。以 OpenCode 服务所用的 Windows 账户安装。
+   前提是已有 CPython 3.11 x64、可用的 OpenCode 和公司内网模型。准备步骤会生成 14 个离线依赖。
+2. 双击 install.cmd，输入现有 Agent 实际使用的 OpenCode 项目目录。输入空行只配置解压目录。
+   也可在解压目录执行
+   py -3.11 -I -B -X utf8 install.py --project "D:\YourAgentProject"
+   检测不到 opencode --version 时加 --major 1 或 --major 2。已有旧版同名 Skill，核对后加 --upgrade。
+   现有服务采用自定义工具分发，且不使用 MCP 时可加 --runtime-only，只安装计算环境。
+3. 安装器在目标项目放置 .opencode/skills/analyze-biologic，向 opencode.json 合并一个本地 MCP 工具，
+   向 AGENTS.md 追加自动路由说明。项目原先只有 CLAUDE.md 时保留这个入口。无需新增页面或启动浏览器。
+   改动前已有的文件会备份至 %LOCALAPPDATA%\BioLogicLab\project-backups 下。备份可能包含内网配置，请控制访问。
+   对于带注释、分层配置或同名工具冲突，保持原项目不变。将 .opencode\skills\analyze-biologic 整目录复制到目标项目对应目录，
+   合并根目录 AGENTS.md 的内容及安装生成的 merge-v1.json 或 merge-v2.json 对应配置，保留其他工具和模型配置。
+   配置片段内是本次目标目录的绝对路径。不要覆盖企业自定义指令或把两个版本片段一起使用。
+4. 让原 Agent 服务重载项目。用 opencode mcp list 核对 biologic 已连接，并确认该 Agent 可用技能和分析工具。
+   已有网页只显示文本时，先按 Chat_Integration.md 接上现有聊天附件通道。没有配置附件通道时先在会话返回文字和表格。
+   多人系统务必绑定登录用户、授权项目和会话目录，隔离服务身份。不要共享全局“最近一次分析”。
+5. 回到原来的 Agent 发送上方两句做验收。对话内不会要求用户执行命令、手填 JSON 或打开另一个应用。
+
+文件索引
+  Chat_Integration.md                 已有聊天服务对接、真实样例的最短验收路径
+  examples/inline.mjs、inline.css     可选的消息渲染代码
+  examples/host_chat.mjs              既有 Chat HTML 原型接入示例
+  examples/tool.json、openapi.json    工具及可选 HTTP 契约
+  Archive_Integration.md        字典查询、NAS/OBS、草稿、人工写入
+  Methods.md、Verification.md         模型适用条件与已验证范围
+  verify_chat.cmd、verify_api.cmd     管理员离线回归测试，不连接企业生产环境
+
+回退
+停止对应项目的工具进程，按时间戳恢复备份中的原配置、指令与旧技能。
+只移除本次新增的 biologic 工具、指令段及专用技能目录。保留其他项目配置、历史结果和共享运行时。

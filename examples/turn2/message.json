@@ -1,0 +1,54 @@
+{
+  "type": "analysis",
+  "markdown": "**合成数据 · EIS**　DEMO-01\\_PEIS.mpr　·　分析完成\n\n按 **R0-RQ** 拟合，采用等权，纳入 **38** 个频点（上次 67 个）。R₀ 为 **4.19991 Ω**，相对 RMS 为 **0.0429749%**。\n\nMPR 与 MPT 的 3 个核对字段共 67 行，对照 **PASS**。\n\n指定频段 1–10000 Hz。实际入选 1.0355–8697.5 Hz。\n\n| 指标 | 上次 | 本次 |\n|---|---|---|\n| 电路 | R0-RQ | R0-RQ |\n| 权重 | 模值加权 | 等权 |\n| 有效点 / 排除点 | 67 / 0 | 38 / 29 |\n| 相对 RMS / % | 0.04368 | 0.0429749 |\n| KK RMS / % | 0.039083 | 0.0332848 |\n| R0 / Ω | 4.20005 | 4.19991 |\n| R1 / Ω | 32.0005 | 32.0031 |\n| Q1 / S·sⁿ | 0.000159901 | 0.000160011 |\n| n1 | 0.880076 | 0.879959 |\n\n**复核提示**\n\n- 弧按峰频编号。电路参数不自动归为 SEI 或电荷转移。\n- 拟合范围或权重有变化，不能凭 RMS 或 AICc 判断哪个版本更好。\n- 数值筛查通过，归属待确认\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/76bba0d301c75f948acb873d/files/plot.png)\n\n[result.json](/agent/results/76bba0d301c75f948acb873d/files/result.json)　·　[analysis.xlsx](/agent/results/76bba0d301c75f948acb873d/files/analysis.xlsx)　·　[report.html](/agent/results/76bba0d301c75f948acb873d/files/report.html)　·　[series.csv](/agent/results/76bba0d301c75f948acb873d/files/series.csv)",
+  "meta": {
+    "run_id": "76bba0d301c75f948acb873d",
+    "parent_id": "c44c385cfdde7eea4b1f7c07",
+    "synthetic": true,
+    "method": "EIS",
+    "status": "ready",
+    "link_status": "synthetic",
+    "comparison": "PASS",
+    "changed_settings": {
+      "weight": {
+        "before": "modulus",
+        "after": "uniform"
+      },
+      "fmin_Hz": {
+        "before": 0.0,
+        "after": 1.0
+      },
+      "fmax_Hz": {
+        "before": 1000000000000.0,
+        "after": 10000.0
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/76bba0d301c75f948acb873d/files/result.json"
+    },
+    {
+      "name": "plot.png",
+      "role": "image",
+      "url": "/agent/results/76bba0d301c75f948acb873d/files/plot.png"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/76bba0d301c75f948acb873d/files/analysis.xlsx"
+    },
+    {
+      "name": "report.html",
+      "role": "file",
+      "url": "/agent/results/76bba0d301c75f948acb873d/files/report.html"
+    },
+    {
+      "name": "series.csv",
+      "role": "file",
+      "url": "/agent/results/76bba0d301c75f948acb873d/files/series.csv"
+    }
+  ]
+}

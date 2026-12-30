@@ -1,0 +1,1105 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "BioLogic EC-Lab · 本地分析服务",
+    "version": "1.1.0",
+    "description": "单用户回环服务。生产环境通过同源业务后端鉴权与隔离。输入设置的完整可选值由 GET meta 返回。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8791/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Source": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "local"
+              },
+              "path": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "path"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "upload"
+              },
+              "upload_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{24}$"
+              },
+              "reference_upload_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{24}$"
+              }
+            },
+            "required": [
+              "kind",
+              "upload_id"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "archive"
+              },
+              "cell_id": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "cell_id",
+              "file_id"
+            ]
+          }
+        ]
+      },
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "GITT",
+              "PITT",
+              "EIS",
+              "CV",
+              "LSV",
+              "CP",
+              "CA",
+              "OCV",
+              "HPPC",
+              "MIXED",
+              "GCPL"
+            ]
+          },
+          "system": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "insertion_half",
+              "three_electrode",
+              "full_cell",
+              "li_li",
+              "li_cu",
+              "blocking",
+              "other"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "we",
+              "ce",
+              "cell"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "string",
+            "enum": [
+              "uniform",
+              "modulus"
+            ]
+          },
+          "fmin_Hz": {
+            "type": "number"
+          },
+          "fmax_Hz": {
+            "type": "number"
+          },
+          "exclude_Hz": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "spectra": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "segments": {
+            "type": "object",
+            "properties": {}
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "length_um": {
+            "type": "number"
+          },
+          "planar_confirmed": {
+            "type": "boolean"
+          },
+          "confirm_titration": {
+            "type": "boolean"
+          },
+          "gitt_window_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "pitt_window_s": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "oxidation_V": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "reduction_V": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "plot_segment": {
+            "type": "integer"
+          },
+          "baseline": {
+            "type": "string",
+            "enum": [
+              "none",
+              "linear"
+            ]
+          },
+          "chart_title": {
+            "type": "string"
+          }
+        }
+      },
+      "Queued": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{24}$"
+          },
+          "state": {
+            "type": "string",
+            "const": "queued"
+          }
+        },
+        "required": [
+          "run_id",
+          "state"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{24}$"
+          },
+          "parent_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "classification": {
+            "type": "object",
+            "properties": {}
+          },
+          "link": {
+            "type": "object",
+            "properties": {}
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "settings": {
+            "type": "object",
+            "properties": {}
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "review",
+              "blocked"
+            ]
+          },
+          "tables": {
+            "type": "object",
+            "properties": {}
+          },
+          "table_counts": {
+            "type": "object",
+            "properties": {}
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {}
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "ChatInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "demo",
+              "analyze",
+              "revise",
+              "show",
+              "files",
+              "draft",
+              "schema"
+            ],
+            "description": "合成演示用 demo，新文件用 analyze，追问改参数用 revise，回看用 show，查 Archive 文件用 files，仅在要求时生成待审核 draft，查参数用 schema。"
+          },
+          "sample": {
+            "type": "string",
+            "enum": [
+              "EIS",
+              "GITT",
+              "PITT",
+              "CV"
+            ],
+            "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。"
+          },
+          "source": {
+            "type": "object",
+            "description": "仅 analyze。宿主提供的文件引用，禁止臆造。",
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "local",
+                  "upload",
+                  "archive"
+                ]
+              },
+              "path": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "upload_id": {
+                "type": "string"
+              },
+              "reference_upload_id": {
+                "type": "string"
+              },
+              "cell_id": {
+                "type": "string"
+              },
+              "file_id": {
+                "type": "string"
+              }
+            }
+          },
+          "cell_id": {
+            "type": "string",
+            "description": "仅真实电芯。以字符串保留前导零。"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。"
+          },
+          "run_id": {
+            "type": "string",
+            "description": "继续或回看时从本对话上次工具结果中读取，无需用户手填。"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "仅 draft。使用本次分析返回的字典字段。"
+          }
+        }
+      },
+      "ChatMessage": {
+        "type": "object",
+        "required": [
+          "type",
+          "markdown",
+          "meta",
+          "artifacts"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "markdown": {
+            "type": "string"
+          },
+          "meta": {
+            "type": "object"
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/meta": {
+      "get": {
+        "summary": "检查支持的参数和连接状态",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {}
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/uploads": {
+      "post": {
+        "summary": "上传单个原始文件",
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "upload_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{24}$"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "required": true,
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/files": {
+      "get": {
+        "summary": "查询获准电芯的文件记录",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "file_id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "cell_id": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "required": true,
+            "name": "cell_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/runs": {
+      "post": {
+        "summary": "发起分析",
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Queued"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source": {
+                    "$ref": "#/components/schemas/Source"
+                  },
+                  "settings": {
+                    "$ref": "#/components/schemas/Settings"
+                  },
+                  "cell_id": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "source"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}": {
+      "get": {
+        "summary": "读取任务状态和结果摘要",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "queued",
+                        "running",
+                        "done",
+                        "failed"
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Result"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ]
+      }
+    },
+    "/runs/{id}/files/{name}": {
+      "get": {
+        "summary": "按授权下载结果文件",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          },
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "plot.png",
+                "report.html",
+                "series.csv",
+                "result.json",
+                "analysis.xlsx"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "/runs/{id}/revise": {
+      "post": {
+        "summary": "另存新版本",
+        "responses": {
+          "202": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Queued"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "patch": {
+                    "$ref": "#/components/schemas/Settings"
+                  },
+                  "cell_id": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}/suggest": {
+      "post": {
+        "summary": "将 prompt 转成待确认的参数",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "patch": {
+                      "type": "object",
+                      "properties": {}
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "review": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "prompt"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/runs/{id}/drafts": {
+      "post": {
+        "summary": "生成待入库记录",
+        "responses": {
+          "201": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "draft_id": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{24}$"
+                    },
+                    "summary": {
+                      "type": "object",
+                      "properties": {}
+                    },
+                    "counts": {
+                      "type": "object",
+                      "properties": {}
+                    },
+                    "approval_nonce": {
+                      "type": "string"
+                    },
+                    "can_write": {
+                      "type": "boolean"
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "object",
+                    "properties": {}
+                  }
+                },
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/drafts/{id}/commit": {
+      "post": {
+        "summary": "仅人工审批入口可发起提交",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "receipt": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{24}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approval_nonce": {
+                    "type": "string"
+                  },
+                  "reviewed": {
+                    "const": true
+                  },
+                  "confirmation": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "approval_nonce",
+                  "reviewed",
+                  "confirmation"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat": {
+      "post": {
+        "summary": "同步处理现有 Agent 的结构化调用，不调用模型",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "给原对话的一条回复，含附件清单和会话元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求或参数无效"
+          }
+        }
+      }
+    },
+    "/runs/{id}/message": {
+      "get": {
+        "summary": "按版本重新取得对话消息",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{24}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "给原对话的一条回复，含附件清单和会话元数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatMessage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求或参数无效"
+          }
+        }
+      }
+    }
+  }
+}

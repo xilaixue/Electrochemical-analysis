@@ -1,0 +1,12 @@
+.bio-reply{min-width:0;max-width:100%;font-size:14px;line-height:1.65;color:inherit;overflow-wrap:anywhere}
+.bio-reply p{margin:0 0 .45rem}.bio-reply .bio-note{font-size:.92em;color:inherit;opacity:.85}
+.bio-scroll,.bio-figure{max-width:100%;overflow:auto;margin:.75rem 0;border:1px solid #879a9b45;border-radius:10px;overscroll-behavior:contain}
+.bio-scroll table{border-collapse:collapse;min-width:100%;width:max-content;margin:0;font:inherit;font-size:13px;font-variant-numeric:tabular-nums}
+.bio-scroll th,.bio-scroll td{padding:.37em .62em;text-align:right;white-space:nowrap;border-bottom:1px solid #879a9b27;line-height:1.55}
+.bio-scroll th:first-child,.bio-scroll td:first-child{text-align:left}
+.bio-scroll th{color:inherit;background:#52958916;font-weight:600;position:static}
+.bio-figure{max-height:62vh;background:white}
+.bio-figure img{width:100%;max-width:100%;display:block;cursor:zoom-in}
+.bio-figure.zoom img{max-width:none;width:max(100%,960px);cursor:zoom-out}
+.bio-files{display:flex;flex-flow:row wrap;gap:.45rem 1rem;margin-top:.7rem;font-size:13px}
+.bio-files a{color:var(--green,#146b63);text-decoration:underline;text-underline-offset:3px}
