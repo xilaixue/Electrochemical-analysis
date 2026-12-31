@@ -46,6 +46,7 @@ def install():
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument('--project',type=Path,default=ROOT)
+    parser.add_argument('--codex-only',action='store_true',help='仅安装 Codex 项目入口和共享求解器')
     parser.add_argument('--major',type=int,choices=[1,2])
     parser.add_argument('--upgrade',action='store_true',help='备份后升级指定项目的旧版 analyze-biologic')
     parser.add_argument('--choose-project',action='store_true')
@@ -60,6 +61,9 @@ def install():
         if folder:args.project=Path(folder)
     project=args.project.resolve(strict=True)
     if not project.is_dir():raise ValueError('请选择现有 OpenCode 项目目录')
+    if args.codex_only:
+        if not register(project,None,args.upgrade,codex_only=True):raise RuntimeError('项目入口存在冲突')
+        return
     major=args.major or detect_major()
     for v in (1,2):
         save_json(ROOT/f'merge-v{v}.json',fragment(project,v))
@@ -93,7 +97,7 @@ def matching(a,b):
     def manifest(folder):
         return {p.relative_to(folder):digest(p) for p in folder.rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
     return manifest(a)==manifest(b)
-def register(project,major,upgrade=False):
+def register(project,major,upgrade=False,codex_only=False):
     # Only add a new server. Preserve existing config and back up touched user files.
     import datetime
     config=project/'opencode.json';instructions=project/'AGENTS.md'
@@ -121,35 +125,51 @@ def register(project,major,upgrade=False):
             print('目标已有同名技能，已保留。确定升级旧版可加 --upgrade。',dest)
             return False
     elif copy and dest.exists():raise ValueError('同名目标不是目录')
-    old={}
-    if (project/'opencode.jsonc').exists() or any((project/'.opencode'/f).exists() for f in ('opencode.json','opencode.jsonc')):
-        print('保留已有分层配置。按 START.txt 合并对应 merge-v 文件及技能。');return False
-    if config.exists():
-        try:old=json.loads(config.read_text(encoding='utf-8-sig'))
-        except ValueError:
-            print('现有配置包含注释或非标准 JSON，已保留。按 START.txt 手动合并。');return False
-    branch=old.setdefault('mcp',{})
-    if not isinstance(branch,dict):raise ValueError('无法合并现有 mcp 配置')
-    if major==2:
-        if any(isinstance(v,dict) and 'type' in v for v in branch.values()):
-            print('现有配置似乎为 OpenCode 1.x，请核对主版本。');return False
-        branch=branch.setdefault('servers',{})
-    elif 'servers' in branch:
-        print('现有配置似乎为 OpenCode 2.x，请核对主版本。');return False
-    if not isinstance(branch,dict):raise ValueError('无法合并现有 mcp.servers 配置')
-    entry=fragment(project,major)['mcp']
-    new=(entry if major==1 else entry['servers'])['biologic']
-    if 'biologic' in branch and branch['biologic']!=new:
-        print('已存在其他 biologic 配置，原样保留。按 START.txt 核对后合并。');return False
-    branch['biologic']=new
-    rule=(ROOT/'AGENTS.md').read_text(encoding='utf-8').strip()
-    if not instructions.exists() and (project/'CLAUDE.md').is_file():instructions=project/'CLAUDE.md'
-    body=instructions.read_text(encoding='utf-8-sig') if instructions.exists() else ''
+    entry_path=Path('.agents/skills/electrochemistry/SKILL.md' if codex_only else '.opencode/commands/electrochem.md')
+    target=project/entry_path
+    if not target.resolve().is_relative_to(project) or target.is_symlink():raise RuntimeError('入口路径超出项目或为链接')
+    if target.exists() and (not target.is_file() or (ROOT/entry_path).read_text(encoding='utf-8')!=target.read_text(encoding='utf-8')):
+        print('保留已有同名入口，请核对后手动合并。',target)
+        return False
+    if not codex_only:
+        old={}
+        if (project/'opencode.jsonc').exists() or any((project/'.opencode'/f).exists() for f in ('opencode.json','opencode.jsonc')):
+            print('保留已有分层配置。按 START.txt 合并对应 merge-v 文件及技能。');return False
+        if config.exists():
+            try:old=json.loads(config.read_text(encoding='utf-8-sig'))
+            except ValueError:
+                print('现有配置包含注释或非标准 JSON，已保留。按 START.txt 手动合并。');return False
+        branch=old.setdefault('mcp',{})
+        if not isinstance(branch,dict):raise ValueError('无法合并现有 mcp 配置')
+        if major==2:
+            if any(isinstance(v,dict) and 'type' in v for v in branch.values()):
+                print('现有配置似乎为 OpenCode 1.x，请核对主版本。');return False
+            branch=branch.setdefault('servers',{})
+        elif 'servers' in branch:
+            print('现有配置似乎为 OpenCode 2.x，请核对主版本。');return False
+        if not isinstance(branch,dict):raise ValueError('无法合并现有 mcp.servers 配置')
+        entry=fragment(project,major)['mcp']
+        new=(entry if major==1 else entry['servers'])['biologic']
+        if 'biologic' in branch and branch['biologic']!=new:
+            print('已存在其他 biologic 配置，原样保留。按 START.txt 核对后合并。');return False
+        branch['biologic']=new
+        rule=(ROOT/'AGENTS.md').read_text(encoding='utf-8').strip()
+        if not instructions.exists() and (project/'CLAUDE.md').is_file():instructions=project/'CLAUDE.md'
+        body=instructions.read_text(encoding='utf-8-sig') if instructions.exists() else ''
     try:
         if copy:amend(dest,lambda p:shutil.copytree(SRC,p,ignore=shutil.ignore_patterns('__pycache__','*.pyc')))
+        if not target.exists():amend(target,lambda p:shutil.copy2(ROOT/entry_path,p))
+        if codex_only:
+            if backup.exists():print('已备份旧版技能。',backup)
+            print('请在此目录重新打开 Codex 并选择 /skills。',project)
+            return True
         if not config.exists() or json.loads(config.read_text(encoding='utf-8-sig'))!=old:
             amend(config,lambda p:save_json(p,old))
-        if rule not in body:amend(instructions,lambda p:p.write_text(body.rstrip()+'\n\n'+rule+'\n',encoding='utf-8'))
+        # Upgrade the exact bundled guidance in place without removing custom instructions.
+        previous=rule.split('### 科学判断')[0].strip().replace('在 OpenCode 加载 analyze-biologic，在 Codex 加载 electrochemistry，按相应入口调用本地分析。','主动加载 analyze-biologic，再使用 biologic 下的 analyze 工具。')
+        if rule not in body:
+            updated=body.replace(previous,rule) if previous in body else body.rstrip()+'\n\n'+rule+'\n'
+            amend(instructions,lambda p:p.write_text(updated,encoding='utf-8'))
     except Exception:
         for path,prior in reversed(changed):
             if path.is_dir():shutil.rmtree(path)

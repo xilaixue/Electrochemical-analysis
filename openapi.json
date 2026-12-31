@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BioLogic EC-Lab · 本地分析服务",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "description": "单用户回环服务。生产环境通过同源业务后端鉴权与隔离。输入设置的完整可选值由 GET meta 返回。"
   },
   "servers": [
@@ -362,6 +362,55 @@
           },
           "profile_id": {
             "type": "string"
+          },
+          "diffusion_model": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "analytic",
+              "finite_slab"
+            ]
+          },
+          "phase_risk": {
+            "type": "boolean"
+          },
+          "kinetic_risk": {
+            "type": "boolean"
+          },
+          "pitt_delay_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "drt": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "on",
+              "off"
+            ]
+          },
+          "cv_semiintegral": {
+            "type": "boolean"
+          },
+          "charge_sign": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "negative"
+            ]
+          },
+          "ica_bin_mV": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 500
+          },
+          "max_Fo": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 0.1
           }
         }
       },
@@ -431,7 +480,14 @@
           },
           "tables": {
             "type": "object",
-            "properties": {}
+            "properties": {
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ScientificDecision"
+                }
+              }
+            }
           },
           "table_counts": {
             "type": "object",
@@ -506,9 +562,11 @@
               "GITT",
               "PITT",
               "CV",
-              "CA"
+              "CA",
+              "GITT_FINITE",
+              "CYCLING"
             ],
-            "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。"
+            "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。GITT_FINITE 为已知平板模拟，CYCLING 为三圈循环。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。"
           },
           "source": {
             "type": "object",
@@ -595,7 +653,7 @@
           "params": {
             "type": "object",
             "additionalProperties": true,
-            "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。"
+            "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。 支持 diffusion_model (auto/analytic/finite_slab)、phase_risk、kinetic_risk、pitt_delay_s、drt (auto/on/off)、cv_semiintegral、charge_sign (positive/negative)、ica_bin_mV。"
           },
           "run_id": {
             "type": "string",
@@ -628,6 +686,12 @@
             "properties": {
               "method_basis": {
                 "$ref": "#/components/schemas/MethodBasis"
+              },
+              "decisions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ScientificDecision"
+                }
               }
             }
           },
@@ -683,6 +747,43 @@
                 }
               }
             }
+          }
+        }
+      },
+      "ScientificDecision": {
+        "type": "object",
+        "required": [
+          "target",
+          "route",
+          "verdict",
+          "evidence",
+          "limits",
+          "next_experiment"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "route": {
+            "type": "string"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "conditional",
+              "descriptive",
+              "review",
+              "withheld"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "limits": {
+            "type": "string"
+          },
+          "next_experiment": {
+            "type": "string"
           }
         }
       }

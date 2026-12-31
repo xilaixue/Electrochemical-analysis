@@ -1,0 +1,4607 @@
+{
+  "version": "1.4.0",
+  "name": "DEMO-08_GCPL.mpt",
+  "sha256": "88d95634a12aeea278ac5c0c5d3c2b69a0c40123cf902053f2f806875708f957",
+  "layout": "MPT utf-8-sig · header 5",
+  "n": 966,
+  "offset": 0,
+  "measurement": {
+    "technique": "GCPL",
+    "measured": {
+      "time_s": {
+        "min": 0.0,
+        "median": 10694.5,
+        "max": 21175.16,
+        "count": 966,
+        "source": "time/s"
+      },
+      "Ecell_V": {
+        "min": 3.010091105119,
+        "median": 3.5,
+        "max": 3.989908894881,
+        "count": 966,
+        "source": "Ecell/V"
+      },
+      "current_mA": {
+        "min": -1.0,
+        "median": 0.0,
+        "max": 1.0,
+        "count": 966,
+        "source": "I/mA"
+      },
+      "cycle": {
+        "min": 1.0,
+        "median": 2.0,
+        "max": 3.0,
+        "count": 966,
+        "source": "cycle number"
+      }
+    }
+  },
+  "columns": {
+    "t": "time/s",
+    "Ecell": "Ecell/V",
+    "I": "I/mA",
+    "cyc": "cycle number",
+    "E": "Ecell/V"
+  },
+  "classification": {
+    "instrument": "GCPL",
+    "method": "GCPL",
+    "detected": "GCPL",
+    "confidence": "high",
+    "candidates": [],
+    "evidence": [
+      "循环测试标记及双向大跨度充放电段"
+    ]
+  },
+  "settings": {
+    "diffusion_model": "auto",
+    "phase_risk": false,
+    "kinetic_risk": false,
+    "pitt_delay_s": null,
+    "drt": "auto",
+    "cv_semiintegral": false,
+    "charge_sign": "positive",
+    "ica_bin_mV": 10.0,
+    "method": "auto",
+    "system": "unknown",
+    "channel": "we",
+    "model": "auto",
+    "weight": "modulus",
+    "fmin_Hz": 0.0,
+    "fmax_Hz": 1000000000000.0,
+    "exclude_Hz": [],
+    "spectra": [],
+    "rows": null,
+    "segments": {},
+    "length_um": null,
+    "planar_confirmed": false,
+    "confirm_titration": false,
+    "rest_mA": null,
+    "min_r2": 0.98,
+    "max_drift_mV_min": 0.1,
+    "min_dEs_mV": 0.2,
+    "max_Fo": 0.1,
+    "gitt_window_s": null,
+    "pitt_window_s": null,
+    "step_mV": 2.0,
+    "hold_tolerance_mV": 2.0,
+    "max_step_mV": 30.0,
+    "initial_V": null,
+    "background_mA": 0.0,
+    "noise_mA": 1e-08,
+    "pulse_times_s": [
+      1,
+      10,
+      30
+    ],
+    "baseline": "none",
+    "smooth": 9,
+    "prominence_mA": null,
+    "oxidation_V": null,
+    "reduction_V": null,
+    "anodic_V": null,
+    "cathodic_V": null,
+    "chart_title": "",
+    "plot_segment": null,
+    "voltammetry_sign": "anodic_positive",
+    "cottrell_window_s": null,
+    "ca_delay_s": null,
+    "initial": {},
+    "bounds": {},
+    "fixed": {},
+    "confirm_fixed": false,
+    "shared": [],
+    "joint": false,
+    "inspect_only": false,
+    "prior_mode": "auto",
+    "sample_context": {},
+    "profile_id": "",
+    "same_cell": false
+  },
+  "comparison": null,
+  "notes": [
+    "合成数据，仅作流程验证，已隔离 Archive。",
+    "仅有全电池电压列，时域分析使用 Ecell，不能当作独立参比下的工作电极电位。"
+  ],
+  "tables": {
+    "steps": [
+      {
+        "step": 1,
+        "kind": "GCPL",
+        "first": 1,
+        "last": 161,
+        "duration_s": 3600.0,
+        "start_V": 3.090091105119,
+        "end_V": 3.989908894881,
+        "min_V": 3.090091105119,
+        "max_V": 3.989908894881,
+        "tail_mV_min": 13.437610266929598,
+        "cycle": 1.0,
+        "mean_mA": 1.0,
+        "last_mA": 1.0,
+        "Q_mAh": 1.0
+      },
+      {
+        "step": 2,
+        "kind": "GCPL",
+        "first": 162,
+        "last": 322,
+        "duration_s": 3528.0,
+        "start_V": 3.909908894881,
+        "end_V": 3.010091105119,
+        "min_V": 3.010091105119,
+        "max_V": 3.909908894881,
+        "tail_mV_min": -13.71184721115265,
+        "cycle": 1.0,
+        "mean_mA": -1.0,
+        "last_mA": -1.0,
+        "Q_mAh": -0.98
+      },
+      {
+        "step": 3,
+        "kind": "GCPL",
+        "first": 323,
+        "last": 483,
+        "duration_s": 3564.0,
+        "start_V": 3.090091105119,
+        "end_V": 3.989908894881,
+        "min_V": 3.090091105119,
+        "max_V": 3.989908894881,
+        "tail_mV_min": 13.573343703969297,
+        "cycle": 2.0,
+        "mean_mA": 1.0,
+        "last_mA": 1.0,
+        "Q_mAh": 0.99
+      },
+      {
+        "step": 4,
+        "kind": "GCPL",
+        "first": 484,
+        "last": 644,
+        "duration_s": 3492.7199999999993,
+        "start_V": 3.909908894881,
+        "end_V": 3.010091105119,
+        "min_V": 3.010091105119,
+        "max_V": 3.909908894881,
+        "tail_mV_min": -13.850350718336014,
+        "cycle": 2.0,
+        "mean_mA": -1.0,
+        "last_mA": -1.0,
+        "Q_mAh": -0.9701999999999998
+      },
+      {
+        "step": 5,
+        "kind": "GCPL",
+        "first": 645,
+        "last": 805,
+        "duration_s": 3528.000000000002,
+        "start_V": 3.090091105119,
+        "end_V": 3.989908894881,
+        "min_V": 3.090091105119,
+        "max_V": 3.989908894881,
+        "tail_mV_min": 13.711847211152648,
+        "cycle": 3.0,
+        "mean_mA": 1.0,
+        "last_mA": 1.0,
+        "Q_mAh": 0.9800000000000005
+      },
+      {
+        "step": 6,
+        "kind": "GCPL",
+        "first": 806,
+        "last": 966,
+        "duration_s": 3457.4399999999987,
+        "start_V": 3.909908894881,
+        "end_V": 3.010091105119,
+        "min_V": 3.010091105119,
+        "max_V": 3.909908894881,
+        "tail_mV_min": -13.991680827706787,
+        "cycle": 3.0,
+        "mean_mA": -1.0,
+        "last_mA": -1.0,
+        "Q_mAh": -0.9603999999999996
+      }
+    ],
+    "cycles": [
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "origin": "instrument",
+        "first": 1,
+        "last": 322,
+        "capacity_source": "trapezoid",
+        "charge_mAh": 0.9999999999999999,
+        "charge_mWh": 3.54,
+        "discharge_mAh": 0.9799999999999998,
+        "discharge_mWh": 3.3908,
+        "CE_pct": 97.99999999999999,
+        "energy_efficiency_pct": 95.78531073446327,
+        "baseline_sequence": 1,
+        "retention_pct": 100.0,
+        "review": "已积分，需核对截止条件"
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "origin": "instrument",
+        "first": 323,
+        "last": 644,
+        "capacity_source": "trapezoid",
+        "charge_mAh": 0.9900000000000001,
+        "charge_mWh": 3.5046,
+        "discharge_mAh": 0.9701999999999997,
+        "discharge_mWh": 3.3568919999999998,
+        "CE_pct": 97.99999999999996,
+        "energy_efficiency_pct": 95.78531073446327,
+        "baseline_sequence": 1,
+        "retention_pct": 98.99999999999999,
+        "review": "已积分，需核对截止条件"
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "origin": "instrument",
+        "first": 645,
+        "last": 966,
+        "capacity_source": "trapezoid",
+        "charge_mAh": 0.9800000000000004,
+        "charge_mWh": 3.4692000000000016,
+        "discharge_mAh": 0.9603999999999996,
+        "discharge_mWh": 3.3229839999999986,
+        "CE_pct": 97.99999999999991,
+        "energy_efficiency_pct": 95.78531073446318,
+        "baseline_sequence": 1,
+        "retention_pct": 97.99999999999999,
+        "review": "已积分，需核对截止条件"
+      }
+    ],
+    "ica": [
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.0950911051189998,
+        "dQ_dV_mAh_V": 1.247828369062566
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1050911051189996,
+        "dQ_dV_mAh_V": 1.2474156853217586
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1150911051189993,
+        "dQ_dV_mAh_V": 1.2469251727809112
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.125091105118999,
+        "dQ_dV_mAh_V": 1.2463424010904092
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.135091105118999,
+        "dQ_dV_mAh_V": 1.245650366193761
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1450911051189987,
+        "dQ_dV_mAh_V": 1.2448290755788953
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1550911051189985,
+        "dQ_dV_mAh_V": 1.2438550802093287
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1650911051189983,
+        "dQ_dV_mAh_V": 1.2427009640032183
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.175091105118998,
+        "dQ_dV_mAh_V": 1.2413347873456104
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.185091105118998,
+        "dQ_dV_mAh_V": 1.239719507620428
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.1950911051189976,
+        "dQ_dV_mAh_V": 1.2378123913421302
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.2050911051189974,
+        "dQ_dV_mAh_V": 1.2355644603196658
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.215091105118997,
+        "dQ_dV_mAh_V": 1.232920018538397
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.225091105118997,
+        "dQ_dV_mAh_V": 1.2298163419247887
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.235091105118997,
+        "dQ_dV_mAh_V": 1.2261836255509306
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.2450911051189966,
+        "dQ_dV_mAh_V": 1.22194532825875
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.2550911051189964,
+        "dQ_dV_mAh_V": 1.2170190746488618
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.265091105118996,
+        "dQ_dV_mAh_V": 1.2113183098630742
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.275091105118996,
+        "dQ_dV_mAh_V": 1.2047549139147795
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.2850911051189957,
+        "dQ_dV_mAh_V": 1.1972429671458644
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.2950911051189955,
+        "dQ_dV_mAh_V": 1.1887038007196065
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.3050911051189953,
+        "dQ_dV_mAh_V": 1.1790723285394489
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.315091105118995,
+        "dQ_dV_mAh_V": 1.1683044348464788
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.325091105118995,
+        "dQ_dV_mAh_V": 1.156249956091454
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.3350911051189946,
+        "dQ_dV_mAh_V": 1.1425572704112597
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.3450911051189944,
+        "dQ_dV_mAh_V": 1.1281474206478181
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.355091105118994,
+        "dQ_dV_mAh_V": 1.1127316543940446
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.365091105118994,
+        "dQ_dV_mAh_V": 1.0964722570046437
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.375091105118994,
+        "dQ_dV_mAh_V": 1.0787039093316797
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.3850911051189936,
+        "dQ_dV_mAh_V": 1.0602024254512177
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.3950911051189934,
+        "dQ_dV_mAh_V": 1.0423361954434385
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.405091105118993,
+        "dQ_dV_mAh_V": 1.0236285788022381
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.415091105118993,
+        "dQ_dV_mAh_V": 1.0044039816348715
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4250911051189927,
+        "dQ_dV_mAh_V": 0.9874121019664894
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4350911051189925,
+        "dQ_dV_mAh_V": 0.9684415686167236
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4450911051189923,
+        "dQ_dV_mAh_V": 0.952938879557752
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.455091105118992,
+        "dQ_dV_mAh_V": 0.9364908715427167
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.465091105118992,
+        "dQ_dV_mAh_V": 0.9231273892277958
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4750911051189917,
+        "dQ_dV_mAh_V": 0.9094255620144709
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4850911051189915,
+        "dQ_dV_mAh_V": 0.8992852633173287
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.4950911051189912,
+        "dQ_dV_mAh_V": 0.8887308761667823
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.505091105118991,
+        "dQ_dV_mAh_V": 0.8817416972502101
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.515091105118991,
+        "dQ_dV_mAh_V": 0.8757661312019216
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.5250911051189906,
+        "dQ_dV_mAh_V": 0.8718611301490709
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.5350911051189904,
+        "dQ_dV_mAh_V": 0.8700091966697188
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.54509110511899,
+        "dQ_dV_mAh_V": 0.8700276147306729
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.55509110511899,
+        "dQ_dV_mAh_V": 0.8718978133183564
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.5650911051189897,
+        "dQ_dV_mAh_V": 0.8758929273215976
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.5750911051189895,
+        "dQ_dV_mAh_V": 0.8818307617736942
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.5850911051189893,
+        "dQ_dV_mAh_V": 0.8889566829280326
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.595091105118989,
+        "dQ_dV_mAh_V": 0.8994201647264499
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.605091105118989,
+        "dQ_dV_mAh_V": 0.9095737161182837
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.6150911051189887,
+        "dQ_dV_mAh_V": 0.9234586617235863
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.6250911051189885,
+        "dQ_dV_mAh_V": 0.9366714153182798
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.6350911051189883,
+        "dQ_dV_mAh_V": 0.9533229935556498
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.645091105118988,
+        "dQ_dV_mAh_V": 0.9686423592259463
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.655091105118988,
+        "dQ_dV_mAh_V": 0.9878242629470901
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.6650911051189876,
+        "dQ_dV_mAh_V": 1.0048214892129925
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.6750911051189874,
+        "dQ_dV_mAh_V": 1.0238362828462355
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.685091105118987,
+        "dQ_dV_mAh_V": 1.042744108028093
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.695091105118987,
+        "dQ_dV_mAh_V": 1.060594285911809
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7050911051189868,
+        "dQ_dV_mAh_V": 1.0788919422884402
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7150911051189865,
+        "dQ_dV_mAh_V": 1.0968297051543452
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7250911051189863,
+        "dQ_dV_mAh_V": 1.1130617061461012
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.735091105118986,
+        "dQ_dV_mAh_V": 1.128448284962802
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.745091105118986,
+        "dQ_dV_mAh_V": 1.1428284319900395
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7550911051189857,
+        "dQ_dV_mAh_V": 1.1563745232796019
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7650911051189855,
+        "dQ_dV_mAh_V": 1.168532235557651
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.7750911051189853,
+        "dQ_dV_mAh_V": 1.179273039748574
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.785091105118985,
+        "dQ_dV_mAh_V": 1.1888793949599963
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.795091105118985,
+        "dQ_dV_mAh_V": 1.1973956487320137
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8050911051189846,
+        "dQ_dV_mAh_V": 1.2048869733674583
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8150911051189844,
+        "dQ_dV_mAh_V": 1.2114320158832959
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.825091105118984,
+        "dQ_dV_mAh_V": 1.2171165988937083
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.835091105118984,
+        "dQ_dV_mAh_V": 1.222028697151567
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8450911051189838,
+        "dQ_dV_mAh_V": 1.2262546931385843
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8550911051189836,
+        "dQ_dV_mAh_V": 1.2298767784438391
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8650911051189834,
+        "dQ_dV_mAh_V": 1.232971310066333
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.875091105118983,
+        "dQ_dV_mAh_V": 1.235607915884429
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.885091105118983,
+        "dQ_dV_mAh_V": 1.2378491546010006
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.8950911051189827,
+        "dQ_dV_mAh_V": 1.2397505710493917
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.9050911051189825,
+        "dQ_dV_mAh_V": 1.2413610074965442
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.9150911051189823,
+        "dQ_dV_mAh_V": 1.242723076691632
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.925091105118982,
+        "dQ_dV_mAh_V": 1.2438737151740153
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.935091105118982,
+        "dQ_dV_mAh_V": 1.2448447700370568
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.9450911051189816,
+        "dQ_dV_mAh_V": 1.2456635772568725
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.9550911051189814,
+        "dQ_dV_mAh_V": 1.2463535168364404
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.965091105118981,
+        "dQ_dV_mAh_V": 1.2469345220821326
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "charge",
+        "first": 1,
+        "E_V": 3.975091105118981,
+        "dQ_dV_mAh_V": 1.2474235464589145
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.9049088948810002,
+        "dQ_dV_mAh_V": -1.2228718016813123
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8949088948810004,
+        "dQ_dV_mAh_V": -1.2224673716153207
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8849088948810007,
+        "dQ_dV_mAh_V": -1.2219866693253028
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.874908894881001,
+        "dQ_dV_mAh_V": -1.2214155530685986
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.864908894881001,
+        "dQ_dV_mAh_V": -1.2207373588698827
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8549088948810013,
+        "dQ_dV_mAh_V": -1.2199324940673133
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8449088948810015,
+        "dQ_dV_mAh_V": -1.218977978605139
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8349088948810017,
+        "dQ_dV_mAh_V": -1.2178469447231624
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.824908894881002,
+        "dQ_dV_mAh_V": -1.2165080915986934
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.814908894881002,
+        "dQ_dV_mAh_V": -1.2149251174680173
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.8049088948810024,
+        "dQ_dV_mAh_V": -1.2130561435152885
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.7949088948810026,
+        "dQ_dV_mAh_V": -1.2108531711132657
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.784908894881003,
+        "dQ_dV_mAh_V": -1.2082616181676387
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.774908894881003,
+        "dQ_dV_mAh_V": -1.2052200150862806
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.764908894881003,
+        "dQ_dV_mAh_V": -1.2016599530399157
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.7549088948810034,
+        "dQ_dV_mAh_V": -1.1975064216935838
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.7449088948810036,
+        "dQ_dV_mAh_V": -1.1926786931558657
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.734908894881004,
+        "dQ_dV_mAh_V": -1.1870919436658216
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.724908894881004,
+        "dQ_dV_mAh_V": -1.1806598156364756
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.7149088948810043,
+        "dQ_dV_mAh_V": -1.1732981078029447
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.7049088948810045,
+        "dQ_dV_mAh_V": -1.1649297247052297
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.6949088948810047,
+        "dQ_dV_mAh_V": -1.1554908819686516
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.684908894881005,
+        "dQ_dV_mAh_V": -1.1449383461495655
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.674908894881005,
+        "dQ_dV_mAh_V": -1.1331249569696333
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.6649088948810054,
+        "dQ_dV_mAh_V": -1.1197061250030227
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.6549088948810056,
+        "dQ_dV_mAh_V": -1.1055844722348773
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.644908894881006,
+        "dQ_dV_mAh_V": -1.0904770213061632
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.634908894881006,
+        "dQ_dV_mAh_V": -1.0745428118645484
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.624908894881006,
+        "dQ_dV_mAh_V": -1.0571298311450594
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.6149088948810064,
+        "dQ_dV_mAh_V": -1.0389983769421962
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.6049088948810066,
+        "dQ_dV_mAh_V": -1.0214894715345701
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.594908894881007,
+        "dQ_dV_mAh_V": -1.003156007226208
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.584908894881007,
+        "dQ_dV_mAh_V": -0.9843159020021697
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5749088948810073,
+        "dQ_dV_mAh_V": -0.9676638599271647
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5649088948810075,
+        "dQ_dV_mAh_V": -0.9490727372443997
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5549088948810077,
+        "dQ_dV_mAh_V": -0.9338801019665999
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.544908894881008,
+        "dQ_dV_mAh_V": -0.9177610541118542
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.534908894881008,
+        "dQ_dV_mAh_V": -0.9046648414432479
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5249088948810083,
+        "dQ_dV_mAh_V": -0.8912370507741907
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5149088948810085,
+        "dQ_dV_mAh_V": -0.8812995580509742
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.5049088948810088,
+        "dQ_dV_mAh_V": -0.8709562586434516
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.494908894881009,
+        "dQ_dV_mAh_V": -0.8641068633052196
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.484908894881009,
+        "dQ_dV_mAh_V": -0.8582508085778873
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.4749088948810094,
+        "dQ_dV_mAh_V": -0.8544239075460813
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.4649088948810096,
+        "dQ_dV_mAh_V": -0.8526090127363328
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.45490889488101,
+        "dQ_dV_mAh_V": -0.8526270624360732
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.44490889488101,
+        "dQ_dV_mAh_V": -0.8544598570519812
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.4349088948810103,
+        "dQ_dV_mAh_V": -0.8583750687751746
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.4249088948810105,
+        "dQ_dV_mAh_V": -0.8641941465382219
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.4149088948810107,
+        "dQ_dV_mAh_V": -0.8711775492694862
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.404908894881011,
+        "dQ_dV_mAh_V": -0.8814317614319056
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.394908894881011,
+        "dQ_dV_mAh_V": -0.891382241795935
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.3849088948810113,
+        "dQ_dV_mAh_V": -0.9049894884891274
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.3749088948810115,
+        "dQ_dV_mAh_V": -0.9179379870118964
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.3649088948810117,
+        "dQ_dV_mAh_V": -0.9342565336845521
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.354908894881012,
+        "dQ_dV_mAh_V": -0.9492695120414396
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.344908894881012,
+        "dQ_dV_mAh_V": -0.9680677776881419
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.3349088948810124,
+        "dQ_dV_mAh_V": -0.9847250594287371
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.3249088948810126,
+        "dQ_dV_mAh_V": -1.0033595571893206
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.314908894881013,
+        "dQ_dV_mAh_V": -1.0218892258675227
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.304908894881013,
+        "dQ_dV_mAh_V": -1.039382400193578
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2949088948810132,
+        "dQ_dV_mAh_V": -1.057314103442697
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2849088948810135,
+        "dQ_dV_mAh_V": -1.074893111051245
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2749088948810137,
+        "dQ_dV_mAh_V": -1.090800472023179
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.264908894881014,
+        "dQ_dV_mAh_V": -1.1058793192635696
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.254908894881014,
+        "dQ_dV_mAh_V": -1.119971863350222
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2449088948810143,
+        "dQ_dV_mAh_V": -1.133247032814022
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2349088948810145,
+        "dQ_dV_mAh_V": -1.1451615908465107
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.2249088948810147,
+        "dQ_dV_mAh_V": -1.1556875789535903
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.214908894881015,
+        "dQ_dV_mAh_V": -1.16510180706082
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.204908894881015,
+        "dQ_dV_mAh_V": -1.1734477357573714
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1949088948810154,
+        "dQ_dV_mAh_V": -1.1807892339001147
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1849088948810156,
+        "dQ_dV_mAh_V": -1.1872033755656375
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.174908894881016,
+        "dQ_dV_mAh_V": -1.1927742669158303
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.164908894881016,
+        "dQ_dV_mAh_V": -1.1975881232085483
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1549088948810162,
+        "dQ_dV_mAh_V": -1.2017295992758137
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1449088948810164,
+        "dQ_dV_mAh_V": -1.2052792428749681
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1349088948810166,
+        "dQ_dV_mAh_V": -1.2083118838650098
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.124908894881017,
+        "dQ_dV_mAh_V": -1.2108957575667434
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.114908894881017,
+        "dQ_dV_mAh_V": -1.2130921715089893
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.1049088948810173,
+        "dQ_dV_mAh_V": -1.2149555596284167
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.0949088948810175,
+        "dQ_dV_mAh_V": -1.2165337873465965
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.0849088948810177,
+        "dQ_dV_mAh_V": -1.2178686151578244
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.074908894881018,
+        "dQ_dV_mAh_V": -1.218996240870518
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.064908894881018,
+        "dQ_dV_mAh_V": -1.2199478746363401
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.0549088948810184,
+        "dQ_dV_mAh_V": -1.2207503057117375
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.0449088948810186,
+        "dQ_dV_mAh_V": -1.221426446499707
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.034908894881019,
+        "dQ_dV_mAh_V": -1.2219958316404989
+      },
+      {
+        "sequence": 1,
+        "cycle": 1.0,
+        "branch": "discharge",
+        "first": 162,
+        "E_V": 3.024908894881019,
+        "dQ_dV_mAh_V": -1.2224750755297387
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.0950911051189998,
+        "dQ_dV_mAh_V": 1.2353500853719452
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1050911051189996,
+        "dQ_dV_mAh_V": 1.234941528468546
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1150911051189993,
+        "dQ_dV_mAh_V": 1.2344559210530817
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.125091105118999,
+        "dQ_dV_mAh_V": 1.233878977079511
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.135091105118999,
+        "dQ_dV_mAh_V": 1.2331938625318284
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1450911051189987,
+        "dQ_dV_mAh_V": 1.2323807848231096
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1550911051189985,
+        "dQ_dV_mAh_V": 1.2314165294072408
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1650911051189983,
+        "dQ_dV_mAh_V": 1.2302739543631673
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.175091105118998,
+        "dQ_dV_mAh_V": 1.2289214394721582
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.185091105118998,
+        "dQ_dV_mAh_V": 1.2273223125442294
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.1950911051189976,
+        "dQ_dV_mAh_V": 1.2254342674287086
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.2050911051189974,
+        "dQ_dV_mAh_V": 1.2232088157164727
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.215091105118997,
+        "dQ_dV_mAh_V": 1.2205908183529957
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.225091105118997,
+        "dQ_dV_mAh_V": 1.2175181785055444
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.235091105118997,
+        "dQ_dV_mAh_V": 1.2139217892954273
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.2450911051189966,
+        "dQ_dV_mAh_V": 1.2097258749761612
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.2550911051189964,
+        "dQ_dV_mAh_V": 1.2048488839023763
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.265091105118996,
+        "dQ_dV_mAh_V": 1.19920512676443
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.275091105118996,
+        "dQ_dV_mAh_V": 1.1927073647756359
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.2850911051189957,
+        "dQ_dV_mAh_V": 1.1852705374744115
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.2950911051189955,
+        "dQ_dV_mAh_V": 1.1768167627124042
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.3050911051189953,
+        "dQ_dV_mAh_V": 1.1672816052540669
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.315091105118995,
+        "dQ_dV_mAh_V": 1.1566213904980138
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.325091105118995,
+        "dQ_dV_mAh_V": 1.1446874565305465
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.3350911051189946,
+        "dQ_dV_mAh_V": 1.131131697707155
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.3450911051189944,
+        "dQ_dV_mAh_V": 1.1168659464413255
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.355091105118994,
+        "dQ_dV_mAh_V": 1.1016043378501095
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.365091105118994,
+        "dQ_dV_mAh_V": 1.0855075344346155
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.375091105118994,
+        "dQ_dV_mAh_V": 1.0679168702383501
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.3850911051189936,
+        "dQ_dV_mAh_V": 1.0496004011967208
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.3950911051189934,
+        "dQ_dV_mAh_V": 1.0319128334890126
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.405091105118993,
+        "dQ_dV_mAh_V": 1.0133922930142036
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.415091105118993,
+        "dQ_dV_mAh_V": 0.9943599418185345
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4250911051189927,
+        "dQ_dV_mAh_V": 0.977537980946841
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4350911051189925,
+        "dQ_dV_mAh_V": 0.958757152930545
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4450911051189923,
+        "dQ_dV_mAh_V": 0.9434094907621648
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.455091105118992,
+        "dQ_dV_mAh_V": 0.9271259628273187
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.465091105118992,
+        "dQ_dV_mAh_V": 0.9138961153355107
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4750911051189917,
+        "dQ_dV_mAh_V": 0.9003313063943141
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4850911051189915,
+        "dQ_dV_mAh_V": 0.8902924106841958
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.4950911051189912,
+        "dQ_dV_mAh_V": 0.879843567405103
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.505091105118991,
+        "dQ_dV_mAh_V": 0.8729242802776982
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.515091105118991,
+        "dQ_dV_mAh_V": 0.8670084698899017
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.5250911051189906,
+        "dQ_dV_mAh_V": 0.8631425188476094
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.5350911051189904,
+        "dQ_dV_mAh_V": 0.8613091047030119
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.54509110511899,
+        "dQ_dV_mAh_V": 0.8613273385833509
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.55509110511899,
+        "dQ_dV_mAh_V": 0.8631788351852077
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.5650911051189897,
+        "dQ_dV_mAh_V": 0.8671339980483861
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.5750911051189895,
+        "dQ_dV_mAh_V": 0.8730124541559414
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.5850911051189893,
+        "dQ_dV_mAh_V": 0.8800671160987372
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.595091105118989,
+        "dQ_dV_mAh_V": 0.8904259630792333
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.605091105118989,
+        "dQ_dV_mAh_V": 0.9004779789570927
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.6150911051189887,
+        "dQ_dV_mAh_V": 0.9142240751063402
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.6250911051189885,
+        "dQ_dV_mAh_V": 0.9273047011651325
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.6350911051189883,
+        "dQ_dV_mAh_V": 0.9437897636200954
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.645091105118988,
+        "dQ_dV_mAh_V": 0.9589559356336763
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.655091105118988,
+        "dQ_dV_mAh_V": 0.9779460203176327
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.6650911051189876,
+        "dQ_dV_mAh_V": 0.9947732743208704
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.6750911051189874,
+        "dQ_dV_mAh_V": 1.0135979200177614
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.685091105118987,
+        "dQ_dV_mAh_V": 1.032316666947819
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.695091105118987,
+        "dQ_dV_mAh_V": 1.0499883430527102
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7050911051189868,
+        "dQ_dV_mAh_V": 1.068103022865552
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7150911051189865,
+        "dQ_dV_mAh_V": 1.0858614081028173
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7250911051189863,
+        "dQ_dV_mAh_V": 1.10193108908464
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.735091105118986,
+        "dQ_dV_mAh_V": 1.1171638021131747
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.745091105118986,
+        "dQ_dV_mAh_V": 1.1314001476701696
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7550911051189857,
+        "dQ_dV_mAh_V": 1.1448107780467898
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7650911051189855,
+        "dQ_dV_mAh_V": 1.1568469132020698
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.7750911051189853,
+        "dQ_dV_mAh_V": 1.167480309351121
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.785091105118985,
+        "dQ_dV_mAh_V": 1.1769906010103859
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.795091105118985,
+        "dQ_dV_mAh_V": 1.1854216922447147
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8050911051189846,
+        "dQ_dV_mAh_V": 1.1928381036337976
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8150911051189844,
+        "dQ_dV_mAh_V": 1.1993176957244445
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.825091105118984,
+        "dQ_dV_mAh_V": 1.2049454329048137
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.835091105118984,
+        "dQ_dV_mAh_V": 1.2098084101800355
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8450911051189838,
+        "dQ_dV_mAh_V": 1.2139921462071879
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8550911051189836,
+        "dQ_dV_mAh_V": 1.217578010659437
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8650911051189834,
+        "dQ_dV_mAh_V": 1.2206415969656437
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.875091105118983,
+        "dQ_dV_mAh_V": 1.2232518367256362
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.885091105118983,
+        "dQ_dV_mAh_V": 1.2254706630549728
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.8950911051189827,
+        "dQ_dV_mAh_V": 1.2273530653388875
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.9050911051189825,
+        "dQ_dV_mAh_V": 1.2289473974216092
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.9150911051189823,
+        "dQ_dV_mAh_V": 1.2302958459247004
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.925091105118982,
+        "dQ_dV_mAh_V": 1.2314349780223166
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.935091105118982,
+        "dQ_dV_mAh_V": 1.2323963223366818
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.9450911051189816,
+        "dQ_dV_mAh_V": 1.2332069414842772
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.9550911051189814,
+        "dQ_dV_mAh_V": 1.2338899816681237
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.965091105118981,
+        "dQ_dV_mAh_V": 1.234465176861288
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "charge",
+        "first": 323,
+        "E_V": 3.975091105118981,
+        "dQ_dV_mAh_V": 1.234949310994371
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.9049088948810002,
+        "dQ_dV_mAh_V": -1.2106430836644917
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8949088948810004,
+        "dQ_dV_mAh_V": -1.2102426978991605
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8849088948810007,
+        "dQ_dV_mAh_V": -1.2097668026320805
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.874908894881001,
+        "dQ_dV_mAh_V": -1.2092013975379061
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.864908894881001,
+        "dQ_dV_mAh_V": -1.2085299852811773
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8549088948810013,
+        "dQ_dV_mAh_V": -1.2077331691266326
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8449088948810015,
+        "dQ_dV_mAh_V": -1.206788198819081
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8349088948810017,
+        "dQ_dV_mAh_V": -1.2056684752759588
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.824908894881002,
+        "dQ_dV_mAh_V": -1.2043430106827027
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.814908894881002,
+        "dQ_dV_mAh_V": -1.2027758662933306
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.8049088948810024,
+        "dQ_dV_mAh_V": -1.2009255820801228
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.7949088948810026,
+        "dQ_dV_mAh_V": -1.1987446394021273
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.784908894881003,
+        "dQ_dV_mAh_V": -1.1961790019859446
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.774908894881003,
+        "dQ_dV_mAh_V": -1.1931678149354696
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.764908894881003,
+        "dQ_dV_mAh_V": -1.1896433535095035
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.7549088948810034,
+        "dQ_dV_mAh_V": -1.1855313574766269
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.7449088948810036,
+        "dQ_dV_mAh_V": -1.180751906224317
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.734908894881004,
+        "dQ_dV_mAh_V": -1.175221024229142
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.724908894881004,
+        "dQ_dV_mAh_V": -1.1688532174801562
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.7149088948810043,
+        "dQ_dV_mAh_V": -1.1615651267249087
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.7049088948810045,
+        "dQ_dV_mAh_V": -1.1532804274581587
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.6949088948810047,
+        "dQ_dV_mAh_V": -1.143935973148974
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.684908894881005,
+        "dQ_dV_mAh_V": -1.1334889626880396
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.674908894881005,
+        "dQ_dV_mAh_V": -1.1217937073999706
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.6649088948810054,
+        "dQ_dV_mAh_V": -1.1085090637529937
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.6549088948810056,
+        "dQ_dV_mAh_V": -1.0945286275125088
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.644908894881006,
+        "dQ_dV_mAh_V": -1.079572251093086
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.634908894881006,
+        "dQ_dV_mAh_V": -1.0637973837458958
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.624908894881006,
+        "dQ_dV_mAh_V": -1.0465585328335913
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.6149088948810064,
+        "dQ_dV_mAh_V": -1.0286083931727918
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.6049088948810066,
+        "dQ_dV_mAh_V": -1.0112745768192377
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.594908894881007,
+        "dQ_dV_mAh_V": -0.9931244471539258
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.584908894881007,
+        "dQ_dV_mAh_V": -0.9744727429821409
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5749088948810073,
+        "dQ_dV_mAh_V": -0.9579872213278828
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5649088948810075,
+        "dQ_dV_mAh_V": -0.9395820098719365
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5549088948810077,
+        "dQ_dV_mAh_V": -0.9245413009469294
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.544908894881008,
+        "dQ_dV_mAh_V": -0.9085834435707818
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.534908894881008,
+        "dQ_dV_mAh_V": -0.8956181930287965
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5249088948810083,
+        "dQ_dV_mAh_V": -0.8823246802664331
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5149088948810085,
+        "dQ_dV_mAh_V": -0.8724865624704703
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.5049088948810088,
+        "dQ_dV_mAh_V": -0.8622466960569952
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.494908894881009,
+        "dQ_dV_mAh_V": -0.85546579467215
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.484908894881009,
+        "dQ_dV_mAh_V": -0.8496683004920957
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.4749088948810094,
+        "dQ_dV_mAh_V": -0.845879668470656
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.4649088948810096,
+        "dQ_dV_mAh_V": -0.8440829226089741
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.45490889488101,
+        "dQ_dV_mAh_V": -0.8441007918116972
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.44490889488101,
+        "dQ_dV_mAh_V": -0.8459152584814555
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.4349088948810103,
+        "dQ_dV_mAh_V": -0.8497913180874117
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.4249088948810105,
+        "dQ_dV_mAh_V": -0.8555522050728182
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.4149088948810107,
+        "dQ_dV_mAh_V": -0.8624657737767771
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.404908894881011,
+        "dQ_dV_mAh_V": -0.8726174438176137
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.394908894881011,
+        "dQ_dV_mAh_V": -0.8824684193779908
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.3849088948810113,
+        "dQ_dV_mAh_V": -0.8959395936042114
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.3749088948810115,
+        "dQ_dV_mAh_V": -0.9087586071417908
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.3649088948810117,
+        "dQ_dV_mAh_V": -0.9249139683476848
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.354908894881012,
+        "dQ_dV_mAh_V": -0.9397768169210008
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.344908894881012,
+        "dQ_dV_mAh_V": -0.9583870999112509
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.3349088948810124,
+        "dQ_dV_mAh_V": -0.9748778088344956
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.3249088948810126,
+        "dQ_dV_mAh_V": -0.9933259616174084
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.314908894881013,
+        "dQ_dV_mAh_V": -1.0116703336088495
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.304908894881013,
+        "dQ_dV_mAh_V": -1.028988576191625
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2949088948810132,
+        "dQ_dV_mAh_V": -1.0467409624082435
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2849088948810135,
+        "dQ_dV_mAh_V": -1.0641441799407292
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2749088948810137,
+        "dQ_dV_mAh_V": -1.0798924673029564
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.264908894881014,
+        "dQ_dV_mAh_V": -1.0948205260709387
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.254908894881014,
+        "dQ_dV_mAh_V": -1.1087721447167187
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2449088948810143,
+        "dQ_dV_mAh_V": -1.1219145624858595
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2349088948810145,
+        "dQ_dV_mAh_V": -1.1337099749380353
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.2249088948810147,
+        "dQ_dV_mAh_V": -1.144130703164048
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.214908894881015,
+        "dQ_dV_mAh_V": -1.1534507889902401
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.204908894881015,
+        "dQ_dV_mAh_V": -1.161713258399788
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1949088948810154,
+        "dQ_dV_mAh_V": -1.1689813415610928
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1849088948810156,
+        "dQ_dV_mAh_V": -1.1753313418099598
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.174908894881016,
+        "dQ_dV_mAh_V": -1.1808465242466704
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.164908894881016,
+        "dQ_dV_mAh_V": -1.1856122419764525
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1549088948810162,
+        "dQ_dV_mAh_V": -1.1897123032830859
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1449088948810164,
+        "dQ_dV_mAh_V": -1.1932264504462053
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1349088948810166,
+        "dQ_dV_mAh_V": -1.1962287650263415
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.124908894881017,
+        "dQ_dV_mAh_V": -1.1987867999910695
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.114908894881017,
+        "dQ_dV_mAh_V": -1.2009612497938749
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.1049088948810173,
+        "dQ_dV_mAh_V": -1.2028060040321642
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.0949088948810175,
+        "dQ_dV_mAh_V": -1.2043684494731255
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.0849088948810177,
+        "dQ_dV_mAh_V": -1.205689929006215
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.074908894881018,
+        "dQ_dV_mAh_V": -1.2068062784618139
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.064908894881018,
+        "dQ_dV_mAh_V": -1.2077483958899515
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.0549088948810184,
+        "dQ_dV_mAh_V": -1.2085428026546552
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.0449088948810186,
+        "dQ_dV_mAh_V": -1.2092121820347135
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.034908894881019,
+        "dQ_dV_mAh_V": -1.2097758733240704
+      },
+      {
+        "sequence": 2,
+        "cycle": 2.0,
+        "branch": "discharge",
+        "first": 484,
+        "E_V": 3.024908894881019,
+        "dQ_dV_mAh_V": -1.2102503247744312
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.0950911051189998,
+        "dQ_dV_mAh_V": 1.222871801681325
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1050911051189996,
+        "dQ_dV_mAh_V": 1.2224673716153338
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1150911051189993,
+        "dQ_dV_mAh_V": 1.2219866693253028
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.125091105118999,
+        "dQ_dV_mAh_V": 1.221415553068611
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.135091105118999,
+        "dQ_dV_mAh_V": 1.2207373588698458
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1450911051189987,
+        "dQ_dV_mAh_V": 1.219932494067326
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1550911051189985,
+        "dQ_dV_mAh_V": 1.2189779786051513
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1650911051189983,
+        "dQ_dV_mAh_V": 1.217846944723161
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.175091105118998,
+        "dQ_dV_mAh_V": 1.2165080915987059
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.185091105118998,
+        "dQ_dV_mAh_V": 1.2149251174679825
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.1950911051189976,
+        "dQ_dV_mAh_V": 1.2130561435152967
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.2050911051189974,
+        "dQ_dV_mAh_V": 1.2108531711132797
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.215091105118997,
+        "dQ_dV_mAh_V": 1.2082616181676331
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.225091105118997,
+        "dQ_dV_mAh_V": 1.2052200150862973
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.235091105118997,
+        "dQ_dV_mAh_V": 1.2016599530398824
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.2450911051189966,
+        "dQ_dV_mAh_V": 1.1975064216935838
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.2550911051189964,
+        "dQ_dV_mAh_V": 1.1926786931558935
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.265091105118996,
+        "dQ_dV_mAh_V": 1.187091943665805
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.275091105118996,
+        "dQ_dV_mAh_V": 1.1806598156364867
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.2850911051189957,
+        "dQ_dV_mAh_V": 1.1732981078029308
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.2950911051189955,
+        "dQ_dV_mAh_V": 1.1649297247052297
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.3050911051189953,
+        "dQ_dV_mAh_V": 1.1554908819686849
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.315091105118995,
+        "dQ_dV_mAh_V": 1.1449383461495266
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.325091105118995,
+        "dQ_dV_mAh_V": 1.1331249569696389
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.3350911051189946,
+        "dQ_dV_mAh_V": 1.119706125003056
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.3450911051189944,
+        "dQ_dV_mAh_V": 1.1055844722348662
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.355091105118994,
+        "dQ_dV_mAh_V": 1.0904770213061743
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.365091105118994,
+        "dQ_dV_mAh_V": 1.074542811864554
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.375091105118994,
+        "dQ_dV_mAh_V": 1.057129831145065
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.3850911051189936,
+        "dQ_dV_mAh_V": 1.0389983769422018
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.3950911051189934,
+        "dQ_dV_mAh_V": 1.0214894715345646
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.405091105118993,
+        "dQ_dV_mAh_V": 1.0031560072262136
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.415091105118993,
+        "dQ_dV_mAh_V": 0.9843159020021808
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4250911051189927,
+        "dQ_dV_mAh_V": 0.9676638599271647
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4350911051189925,
+        "dQ_dV_mAh_V": 0.9490727372443941
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4450911051189923,
+        "dQ_dV_mAh_V": 0.9338801019665943
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.455091105118992,
+        "dQ_dV_mAh_V": 0.9177610541118819
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.465091105118992,
+        "dQ_dV_mAh_V": 0.9046648414432257
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4750911051189917,
+        "dQ_dV_mAh_V": 0.8912370507742018
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4850911051189915,
+        "dQ_dV_mAh_V": 0.881299558051013
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.4950911051189912,
+        "dQ_dV_mAh_V": 0.8709562586434239
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.505091105118991,
+        "dQ_dV_mAh_V": 0.8641068633052251
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.515091105118991,
+        "dQ_dV_mAh_V": 0.8582508085778817
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.5250911051189906,
+        "dQ_dV_mAh_V": 0.8544239075461091
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.5350911051189904,
+        "dQ_dV_mAh_V": 0.8526090127362995
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.54509110511899,
+        "dQ_dV_mAh_V": 0.8526270624360899
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.55509110511899,
+        "dQ_dV_mAh_V": 0.8544598570520034
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.5650911051189897,
+        "dQ_dV_mAh_V": 0.8583750687751524
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.5750911051189895,
+        "dQ_dV_mAh_V": 0.8641941465382108
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.5850911051189893,
+        "dQ_dV_mAh_V": 0.8711775492694751
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.595091105118989,
+        "dQ_dV_mAh_V": 0.8814317614319389
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.605091105118989,
+        "dQ_dV_mAh_V": 0.8913822417959016
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.6150911051189887,
+        "dQ_dV_mAh_V": 0.9049894884891385
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.6250911051189885,
+        "dQ_dV_mAh_V": 0.9179379870119297
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.6350911051189883,
+        "dQ_dV_mAh_V": 0.9342565336845188
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.645091105118988,
+        "dQ_dV_mAh_V": 0.9492695120414507
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.655091105118988,
+        "dQ_dV_mAh_V": 0.9680677776881419
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.6650911051189876,
+        "dQ_dV_mAh_V": 0.9847250594287371
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.6750911051189874,
+        "dQ_dV_mAh_V": 1.0033595571893206
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.685091105118987,
+        "dQ_dV_mAh_V": 1.0218892258675005
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.695091105118987,
+        "dQ_dV_mAh_V": 1.039382400193578
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7050911051189868,
+        "dQ_dV_mAh_V": 1.0573141034427302
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7150911051189865,
+        "dQ_dV_mAh_V": 1.0748931110512228
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7250911051189863,
+        "dQ_dV_mAh_V": 1.09080047202319
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.735091105118986,
+        "dQ_dV_mAh_V": 1.1058793192635807
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.745091105118986,
+        "dQ_dV_mAh_V": 1.119971863350211
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7550911051189857,
+        "dQ_dV_mAh_V": 1.1332470328140665
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7650911051189855,
+        "dQ_dV_mAh_V": 1.1451615908464885
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.7750911051189853,
+        "dQ_dV_mAh_V": 1.155687578953568
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.785091105118985,
+        "dQ_dV_mAh_V": 1.1651018070608643
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.795091105118985,
+        "dQ_dV_mAh_V": 1.1734477357573492
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8050911051189846,
+        "dQ_dV_mAh_V": 1.1807892339001258
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8150911051189844,
+        "dQ_dV_mAh_V": 1.1872033755656486
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.825091105118984,
+        "dQ_dV_mAh_V": 1.1927742669158081
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.835091105118984,
+        "dQ_dV_mAh_V": 1.197588123208615
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8450911051189838,
+        "dQ_dV_mAh_V": 1.2017295992757693
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8550911051189836,
+        "dQ_dV_mAh_V": 1.205279242874957
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8650911051189834,
+        "dQ_dV_mAh_V": 1.2083118838650542
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.875091105118983,
+        "dQ_dV_mAh_V": 1.21089575756671
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.885091105118983,
+        "dQ_dV_mAh_V": 1.2130921715090448
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.8950911051189827,
+        "dQ_dV_mAh_V": 1.2149555596283834
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.9050911051189825,
+        "dQ_dV_mAh_V": 1.2165337873465853
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.9150911051189823,
+        "dQ_dV_mAh_V": 1.2178686151578688
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.925091105118982,
+        "dQ_dV_mAh_V": 1.2189962408704957
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.935091105118982,
+        "dQ_dV_mAh_V": 1.2199478746363956
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.9450911051189816,
+        "dQ_dV_mAh_V": 1.220750305711693
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.9550911051189814,
+        "dQ_dV_mAh_V": 1.221426446499685
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.965091105118981,
+        "dQ_dV_mAh_V": 1.2219958316405544
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "charge",
+        "first": 645,
+        "E_V": 3.975091105118981,
+        "dQ_dV_mAh_V": 1.2224750755297165
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.9049088948810002,
+        "dQ_dV_mAh_V": -1.1984143656476087
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8949088948810004,
+        "dQ_dV_mAh_V": -1.1980180241830378
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8849088948810007,
+        "dQ_dV_mAh_V": -1.1975469359388078
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.874908894881001,
+        "dQ_dV_mAh_V": -1.1969872420072505
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.864908894881001,
+        "dQ_dV_mAh_V": -1.1963226116925088
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8549088948810013,
+        "dQ_dV_mAh_V": -1.1955338441858927
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8449088948810015,
+        "dQ_dV_mAh_V": -1.1945984190330563
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8349088948810017,
+        "dQ_dV_mAh_V": -1.193490005828711
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.824908894881002,
+        "dQ_dV_mAh_V": -1.1921779297667439
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.814908894881002,
+        "dQ_dV_mAh_V": -1.190626615118681
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.8049088948810024,
+        "dQ_dV_mAh_V": -1.1887950206449018
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.7949088948810026,
+        "dQ_dV_mAh_V": -1.1866361076910248
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.784908894881003,
+        "dQ_dV_mAh_V": -1.1840963858042979
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.774908894881003,
+        "dQ_dV_mAh_V": -1.1811156147845863
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.764908894881003,
+        "dQ_dV_mAh_V": -1.177626753979133
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.7549088948810034,
+        "dQ_dV_mAh_V": -1.1735562932596226
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.7449088948810036,
+        "dQ_dV_mAh_V": -1.1688251192927879
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.734908894881004,
+        "dQ_dV_mAh_V": -1.1633501047925154
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.724908894881004,
+        "dQ_dV_mAh_V": -1.1570466193237705
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.7149088948810043,
+        "dQ_dV_mAh_V": -1.149832145646909
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.7049088948810045,
+        "dQ_dV_mAh_V": -1.141631130211032
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.6949088948810047,
+        "dQ_dV_mAh_V": -1.1323810643293186
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.684908894881005,
+        "dQ_dV_mAh_V": -1.1220395792265858
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.674908894881005,
+        "dQ_dV_mAh_V": -1.110462457830258
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.6649088948810054,
+        "dQ_dV_mAh_V": -1.097312002502998
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.6549088948810056,
+        "dQ_dV_mAh_V": -1.0834727827900903
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.644908894881006,
+        "dQ_dV_mAh_V": -1.068667480880059
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.634908894881006,
+        "dQ_dV_mAh_V": -1.0530519556272877
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.624908894881006,
+        "dQ_dV_mAh_V": -1.0359872345221732
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.6149088948810064,
+        "dQ_dV_mAh_V": -1.0182184094033764
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.6049088948810066,
+        "dQ_dV_mAh_V": -1.0010596821038775
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.594908894881007,
+        "dQ_dV_mAh_V": -0.9830928870816158
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.584908894881007,
+        "dQ_dV_mAh_V": -0.964629583962151
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5749088948810073,
+        "dQ_dV_mAh_V": -0.9483105827286398
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5649088948810075,
+        "dQ_dV_mAh_V": -0.9300912824995289
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5549088948810077,
+        "dQ_dV_mAh_V": -0.9152024999272868
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.544908894881008,
+        "dQ_dV_mAh_V": -0.8994058330296428
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.534908894881008,
+        "dQ_dV_mAh_V": -0.8865715446142952
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5249088948810083,
+        "dQ_dV_mAh_V": -0.8734123097587143
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5149088948810085,
+        "dQ_dV_mAh_V": -0.8636735668899886
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.5049088948810088,
+        "dQ_dV_mAh_V": -0.8535371334705943
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.494908894881009,
+        "dQ_dV_mAh_V": -0.8468247260391248
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.484908894881009,
+        "dQ_dV_mAh_V": -0.8410857924063486
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.4749088948810094,
+        "dQ_dV_mAh_V": -0.8373354293951252
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.4649088948810096,
+        "dQ_dV_mAh_V": -0.835556832481571
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.45490889488101,
+        "dQ_dV_mAh_V": -0.8355745211873655
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.44490889488101,
+        "dQ_dV_mAh_V": -0.8373706599109687
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.4349088948810103,
+        "dQ_dV_mAh_V": -0.8412075673996822
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.4249088948810105,
+        "dQ_dV_mAh_V": -0.8469102636074699
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.4149088948810107,
+        "dQ_dV_mAh_V": -0.8537539982841125
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.404908894881011,
+        "dQ_dV_mAh_V": -0.8638031262032553
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.394908894881011,
+        "dQ_dV_mAh_V": -0.873554596959969
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.3849088948810113,
+        "dQ_dV_mAh_V": -0.886889698719362
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.3749088948810115,
+        "dQ_dV_mAh_V": -0.8995792272716963
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.3649088948810117,
+        "dQ_dV_mAh_V": -0.915571403010873
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.354908894881012,
+        "dQ_dV_mAh_V": -0.9302841218006175
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.344908894881012,
+        "dQ_dV_mAh_V": -0.9487064221343489
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.3349088948810124,
+        "dQ_dV_mAh_V": -0.965030558240143
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.3249088948810126,
+        "dQ_dV_mAh_V": -0.9832923660455517
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.314908894881013,
+        "dQ_dV_mAh_V": -1.0014514413501985
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.304908894881013,
+        "dQ_dV_mAh_V": -1.0185947521897387
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2949088948810132,
+        "dQ_dV_mAh_V": -1.0361678213738457
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2849088948810135,
+        "dQ_dV_mAh_V": -1.05339524883018
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2749088948810137,
+        "dQ_dV_mAh_V": -1.0689844625827116
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.264908894881014,
+        "dQ_dV_mAh_V": -1.0837617328783078
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.254908894881014,
+        "dQ_dV_mAh_V": -1.0975724260832598
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2449088948810143,
+        "dQ_dV_mAh_V": -1.1105820921577525
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2349088948810145,
+        "dQ_dV_mAh_V": -1.1222583590296042
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.2249088948810147,
+        "dQ_dV_mAh_V": -1.1325738273744612
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.214908894881015,
+        "dQ_dV_mAh_V": -1.1417997709196048
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.204908894881015,
+        "dQ_dV_mAh_V": -1.1499787810422601
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1949088948810154,
+        "dQ_dV_mAh_V": -1.1571734492221375
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1849088948810156,
+        "dQ_dV_mAh_V": -1.1634593080543043
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.174908894881016,
+        "dQ_dV_mAh_V": -1.1689187815774882
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.164908894881016,
+        "dQ_dV_mAh_V": -1.1736363607444011
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1549088948810162,
+        "dQ_dV_mAh_V": -1.1776950072903136
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1449088948810164,
+        "dQ_dV_mAh_V": -1.1811736580175092
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1349088948810166,
+        "dQ_dV_mAh_V": -1.1841456461877065
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.124908894881017,
+        "dQ_dV_mAh_V": -1.1866778424153623
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.114908894881017,
+        "dQ_dV_mAh_V": -1.188830328078827
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.1049088948810173,
+        "dQ_dV_mAh_V": -1.1906564484358673
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.0949088948810175,
+        "dQ_dV_mAh_V": -1.19220311159971
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.0849088948810177,
+        "dQ_dV_mAh_V": -1.1935112428545724
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.074908894881018,
+        "dQ_dV_mAh_V": -1.1946163160531542
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.064908894881018,
+        "dQ_dV_mAh_V": -1.1955489171436295
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.0549088948810184,
+        "dQ_dV_mAh_V": -1.1963352995975174
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.0449088948810186,
+        "dQ_dV_mAh_V": -1.1969979175697532
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.034908894881019,
+        "dQ_dV_mAh_V": -1.1975559150076087
+      },
+      {
+        "sequence": 3,
+        "cycle": 3.0,
+        "branch": "discharge",
+        "first": 806,
+        "E_V": 3.024908894881019,
+        "dQ_dV_mAh_V": -1.1980255740191792
+      }
+    ],
+    "decisions": [
+      {
+        "target": "循环 1",
+        "route": "GCPL",
+        "verdict": "descriptive",
+        "evidence": "CE 98%，容量保持率 100%",
+        "limits": "已积分，需核对截止条件",
+        "next_experiment": "在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。"
+      },
+      {
+        "target": "循环 2",
+        "route": "GCPL",
+        "verdict": "descriptive",
+        "evidence": "CE 98%，容量保持率 99%",
+        "limits": "已积分，需核对截止条件",
+        "next_experiment": "在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。"
+      },
+      {
+        "target": "循环 3",
+        "route": "GCPL",
+        "verdict": "descriptive",
+        "evidence": "CE 98%，容量保持率 98%",
+        "limits": "已积分，需核对截止条件",
+        "next_experiment": "在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。"
+      }
+    ]
+  },
+  "status": "ready",
+  "method_basis": {
+    "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+    "url": "https://search.worldcat.org/isbn/9780471043720",
+    "sections": "1.3.4, 8.1 (pp. 24–28, 305–307)",
+    "review": "核实工步边界及电流方向，积分电量仅覆盖已记录的时间。",
+    "supplemental": []
+  },
+  "run_id": "09e123cb43d6e1aa91f1aea4",
+  "created_at": "2026-12-31T15:32:36.202990+00:00",
+  "parent_id": null,
+  "source_kind": "synthetic",
+  "link": {
+    "status": "synthetic",
+    "can_write": false,
+    "fields": [],
+    "candidate_ids": []
+  },
+  "note": "",
+  "artifacts": [
+    "result.json",
+    "plot.png",
+    "analysis.xlsx",
+    "report.html",
+    "series.csv"
+  ]
+}

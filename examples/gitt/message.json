@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n3 组静置/电流脉冲/静置，实验目的待确认。\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 622 s\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 10 | 65 | 1 | — |\n| 2 | 13 | 6.16228 | 10 | 65 | 1 | — |\n| 3 | 13 | 6.16228 | 10 | 65 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/1cd1980768ec7fde1f0a502f/files/plot.png)\n\n[result.json](/agent/results/1cd1980768ec7fde1f0a502f/files/result.json)　·　[analysis.xlsx](/agent/results/1cd1980768ec7fde1f0a502f/files/analysis.xlsx)　·　[report.html](/agent/results/1cd1980768ec7fde1f0a502f/files/report.html)　·　[series.csv](/agent/results/1cd1980768ec7fde1f0a502f/files/series.csv)",
+  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n3 组静置/电流脉冲/静置，实验目的待确认。\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 19882 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 2 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 3 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n\n**建议下一步**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 2 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 3 | 13 | 6.16228 | 2 | 95 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/62620248fe2e86c34c38d3f4/files/plot.png)\n\n[result.json](/agent/results/62620248fe2e86c34c38d3f4/files/result.json)　·　[analysis.xlsx](/agent/results/62620248fe2e86c34c38d3f4/files/analysis.xlsx)　·　[report.html](/agent/results/62620248fe2e86c34c38d3f4/files/report.html)　·　[series.csv](/agent/results/62620248fe2e86c34c38d3f4/files/series.csv)",
   "meta": {
-    "run_id": "1cd1980768ec7fde1f0a502f",
+    "run_id": "62620248fe2e86c34c38d3f4",
     "parent_id": null,
     "synthetic": true,
     "method": "GITT",
@@ -10,20 +10,46 @@
     "link_status": "synthetic",
     "comparison": null,
     "changed_settings": {},
+    "decisions": [
+      {
+        "target": "脉冲 1",
+        "route": "withheld",
+        "verdict": "withheld",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过",
+        "limits": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+        "next_experiment": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。"
+      },
+      {
+        "target": "脉冲 2",
+        "route": "withheld",
+        "verdict": "withheld",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过",
+        "limits": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+        "next_experiment": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。"
+      },
+      {
+        "target": "脉冲 3",
+        "route": "withheld",
+        "verdict": "withheld",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过",
+        "limits": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+        "next_experiment": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。"
+      }
+    ],
     "measurement": {
       "technique": "GCPL",
       "measured": {
         "time_s": {
           "min": 0.0,
-          "median": 311.0,
-          "max": 622.0,
+          "median": 6731.0,
+          "max": 19882.0,
           "count": 623,
           "source": "time/s"
         },
         "Ewe_V": {
           "min": 3.0,
-          "median": 3.006,
-          "max": 3.017,
+          "median": 3.007851945949,
+          "max": 3.017000000001,
           "count": 623,
           "source": "Ewe/V"
         },
@@ -57,27 +83,27 @@
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/1cd1980768ec7fde1f0a502f/files/result.json"
+      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/1cd1980768ec7fde1f0a502f/files/plot.png"
+      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/1cd1980768ec7fde1f0a502f/files/analysis.xlsx"
+      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/1cd1980768ec7fde1f0a502f/files/report.html"
+      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/1cd1980768ec7fde1f0a502f/files/series.csv"
+      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/series.csv"
     }
   ]
 }

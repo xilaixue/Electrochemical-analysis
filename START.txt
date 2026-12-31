@@ -1,4 +1,12 @@
-﻿BioLogic 对话分析 1.3.0　Windows x64 / CPython 3.11 / 离线安装
+﻿BioLogic 对话分析 1.4.0　Windows x64 / CPython 3.11 / 离线安装
+
+在原对话里说“跑一组合成有限扩散 GITT”，再问“保持同一数据，只用解析公式重算”。首次应得到约 8.00 × 10⁻⁹ cm²/s，第二次应解释短时近似为何失败。用“跑一组合成循环”检查效率、保持率和增量容量。
+
+OpenCode 按下文双击安装或升级。重载后可直接提问或用 /electrochem 加需求。
+Codex 单独使用时，在解压目录运行下面一行，把示例路径替换为现有项目目录。
+py -3.11 -I -B -X utf8 install.py --codex-only --project "D:\Research"
+该方式仅放置 .agents 下的入口和 .opencode 下的共享分析代码，不改 OpenCode 配置。已有旧版共享代码时加 --upgrade 以备份升级。打开项目，在 Codex CLI 的 /skills 中选择 electrochemistry，或输入 $electrochemistry 加需求。若只在解压目录使用，可运行 py -3.11 -I -B -X utf8 install.py --runtime-only 后直接打开此目录。
+离线包提供分析代码与计算依赖，Agent、模型、登录及数据访问由已有宿主提供。敏感数据只交给获准使用的模型。
 
 Windows 离线 ZIP 已含 wheels，解压后直接安装。仅下载源码时，请在联网准备机先执行 python prepare_wheels.py，再复制整个项目到离线设备。
 源代码与说明见 README.md。

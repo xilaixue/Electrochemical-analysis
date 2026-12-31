@@ -1,9 +1,9 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 622 s\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 2 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 3 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 1 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 2 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 3 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 3 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/7f20f0c4c3bad46b2777fbcd/files/plot.png)\n\n[result.json](/agent/results/7f20f0c4c3bad46b2777fbcd/files/result.json)　·　[analysis.xlsx](/agent/results/7f20f0c4c3bad46b2777fbcd/files/analysis.xlsx)　·　[report.html](/agent/results/7f20f0c4c3bad46b2777fbcd/files/report.html)　·　[series.csv](/agent/results/7f20f0c4c3bad46b2777fbcd/files/series.csv)",
+  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 19882 s\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration。\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 短时 √t | 有条件采用 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.61e-08% | 表观值，复查单相假设 |\n| 脉冲 2 | 短时 √t | 有条件采用 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.62e-08% | 表观值，复查单相假设 |\n| 脉冲 3 | 短时 √t | 有条件采用 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.63e-08% | 表观值，复查单相假设 |\n\n**建议下一步**　在同一荷电状态缩短脉冲并降低电流，比较窗口斜率和表观 D 是否一致。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 2 | 95 | 1 | 5.09296e-10 |\n| 2 | 13 | 6.16228 | 2 | 95 | 1 | 5.09296e-10 |\n| 3 | 13 | 6.16228 | 2 | 95 | 1 | 5.09296e-10 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 1 | route | withheld | early\\_sqrt |\n| 1 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 2 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 2 | route | withheld | early\\_sqrt |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/51f70f155b93808b1b8ca6d7/files/plot.png)\n\n[result.json](/agent/results/51f70f155b93808b1b8ca6d7/files/result.json)　·　[analysis.xlsx](/agent/results/51f70f155b93808b1b8ca6d7/files/analysis.xlsx)　·　[report.html](/agent/results/51f70f155b93808b1b8ca6d7/files/report.html)　·　[series.csv](/agent/results/51f70f155b93808b1b8ca6d7/files/series.csv)",
   "meta": {
-    "run_id": "7f20f0c4c3bad46b2777fbcd",
-    "parent_id": "1cd1980768ec7fde1f0a502f",
+    "run_id": "51f70f155b93808b1b8ca6d7",
+    "parent_id": "62620248fe2e86c34c38d3f4",
     "synthetic": true,
     "method": "GITT",
     "status": "review",
@@ -27,20 +27,46 @@
         "after": true
       }
     },
+    "decisions": [
+      {
+        "target": "脉冲 1",
+        "route": "early_sqrt",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.61e-08%",
+        "limits": "表观值，复查单相假设",
+        "next_experiment": "在同一荷电状态缩短脉冲并降低电流，比较窗口斜率和表观 D 是否一致。"
+      },
+      {
+        "target": "脉冲 2",
+        "route": "early_sqrt",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.62e-08%",
+        "limits": "表观值，复查单相假设",
+        "next_experiment": "在同一荷电状态缩短脉冲并降低电流，比较窗口斜率和表观 D 是否一致。"
+      },
+      {
+        "target": "脉冲 3",
+        "route": "early_sqrt",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过，弛豫偏差 1.63e-08%",
+        "limits": "表观值，复查单相假设",
+        "next_experiment": "在同一荷电状态缩短脉冲并降低电流，比较窗口斜率和表观 D 是否一致。"
+      }
+    ],
     "measurement": {
       "technique": "GCPL",
       "measured": {
         "time_s": {
           "min": 0.0,
-          "median": 311.0,
-          "max": 622.0,
+          "median": 6731.0,
+          "max": 19882.0,
           "count": 623,
           "source": "time/s"
         },
         "Ewe_V": {
           "min": 3.0,
-          "median": 3.006,
-          "max": 3.017,
+          "median": 3.007851945949,
+          "max": 3.017000000001,
           "count": 623,
           "source": "Ewe/V"
         },
@@ -74,27 +100,27 @@
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/result.json"
+      "url": "/agent/results/51f70f155b93808b1b8ca6d7/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/plot.png"
+      "url": "/agent/results/51f70f155b93808b1b8ca6d7/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/analysis.xlsx"
+      "url": "/agent/results/51f70f155b93808b1b8ca6d7/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/report.html"
+      "url": "/agent/results/51f70f155b93808b1b8ca6d7/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/series.csv"
+      "url": "/agent/results/51f70f155b93808b1b8ca6d7/files/series.csv"
     }
   ]
 }

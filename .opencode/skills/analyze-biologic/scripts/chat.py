@@ -6,7 +6,7 @@ from method_basis import VERSION
 STRING={'type':'string'}
 INPUT={'type':'object','additionalProperties':False,'required':['action'],'properties':{
  'action':{'type':'string','enum':['demo','analyze','revise','show','files','draft','schema'],'description':'合成演示用 demo，新文件用 analyze，追问改参数用 revise，回看用 show，查 Archive 文件用 files，仅在要求时生成待审核 draft，查参数用 schema。'},
- 'sample':{'type':'string','enum':['EIS','EIS_MULTI','GITT','PITT','CV','CA'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。'},
+ 'sample':{'type':'string','enum':['EIS','EIS_MULTI','GITT','PITT','CV','CA','GITT_FINITE','CYCLING'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。GITT_FINITE 为已知平板模拟，CYCLING 为三圈循环。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。'},
  'source':{'type':'object','description':'仅 analyze。宿主提供的文件引用，禁止臆造。','required':['kind'],'additionalProperties':False,
            'properties':{'kind':{'type':'string','enum':['local','upload','archive']},**{k:STRING for k in ('path','reference','upload_id','reference_upload_id','cell_id','file_id')}}},
  'cell_id':{'type':'string','description':'仅真实电芯。以字符串保留前导零。'},
@@ -23,6 +23,8 @@ source['kind']['enum'].append('collection')
 source['items']={'type':'array','minItems':2,'maxItems':32,'items':item}
 INPUT['properties']['params']['description']+=' 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。'
 TOOL['description']+=' 同电芯多温度、多 SOC、多循环跨文件用 collection。单文件多谱直接传 joint=true 和 shared。等待补充时逐项询问本人。'
+INPUT['properties']['params']['description']+=' 支持 diffusion_model (auto/analytic/finite_slab)、phase_risk、kinetic_risk、pitt_delay_s、drt (auto/on/off)、cv_semiintegral、charge_sign (positive/negative)、ica_bin_mV。'
+TOOL['description']+=' 支持 GITT/PITT 适用性判断、有限扩散反演、DRT、CV 半积分与循环效率、增量容量。按 decisions 解释结果边界和下一步验证。'
 LIMIT=512000
 def check(args):
     if not isinstance(args,dict) or not isinstance(args.get('action'),str):raise ValueError('缺少分析动作')
@@ -32,7 +34,7 @@ def check(args):
     if action not in allowed or set(args)-allowed[action]-{'action'}:raise ValueError('分析动作或字段不在允许范围内')
     for k in ['params','values','source']:
         if k in args and not isinstance(args[k],dict):raise ValueError('参数应为对象')
-    if action=='demo' and args.get('sample') not in ('EIS','EIS_MULTI','GITT','PITT','CV','CA'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
+    if action=='demo' and args.get('sample') not in ('EIS','EIS_MULTI','GITT','PITT','CV','CA','GITT_FINITE','CYCLING'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、EIS_MULTI、GITT、GITT_FINITE、PITT、CV、CA 和 CYCLING。')
     if action=='analyze':
         source=args.get('source',{});kind=source.get('kind')
         mapping={'local':({'path'},{'reference'}),'upload':({'upload_id'},{'reference_upload_id'}),'archive':({'file_id','cell_id'},set())}
@@ -74,6 +76,8 @@ def call(store,args):
     else:
         source=dict(kind='synthetic',sample=args['sample']) if action=='demo' else args['source']
         settings=args.get('params',{})
+        if action=='demo' and args['sample']=='GITT_FINITE':
+            settings={**dict(method='GITT',system='insertion_half',length_um=10.,planar_confirmed=True,confirm_titration=True),**settings}
         if action=='demo' and args['sample']=='EIS_MULTI':
             settings={**dict(model='R0-RQ',joint=True,shared=['n1']),**settings}
         r=store.run(dict(source=source,settings=settings,**binding))

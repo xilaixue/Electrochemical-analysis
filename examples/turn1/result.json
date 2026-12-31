@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "DEMO-01_PEIS.mpr",
   "sha256": "73ad2ea4ee6eb6a2036647bb431026252eb74486720742bff4a350cfc2a33b35",
   "layout": "MPR v11 · 0x1D · 3 labels",
@@ -42,6 +42,14 @@
     ]
   },
   "settings": {
+    "diffusion_model": "auto",
+    "phase_risk": false,
+    "kinetic_risk": false,
+    "pitt_delay_s": null,
+    "drt": "auto",
+    "cv_semiintegral": false,
+    "charge_sign": "positive",
+    "ica_bin_mV": 10.0,
     "method": "auto",
     "system": "unknown",
     "channel": "we",
@@ -184,7 +192,20 @@
         "condition": 14.934649479160788,
         "Rp_ohm": 32.00049460702623,
         "arc1_peak_Hz": 63.82542826991245,
-        "review": "数值筛查通过，归属待确认"
+        "review": "数值筛查通过，归属待确认",
+        "drt_status": "screen",
+        "drt_rms_pct": 0.1349687565582356,
+        "drt_peak_Hz": [
+          59.35682487742753
+        ],
+        "drt_lambda": 0.001,
+        "runner_up": "R0-RQ-W",
+        "delta_aicc": 2.115072545545445,
+        "selection": "AICc",
+        "conditional_check": "pass",
+        "holdout_n": 13,
+        "holdout_rms_pct": 0.044905197553853984,
+        "max_R_change_fraction": 8.054356649966898e-05
       }
     ],
     "parameters": [
@@ -348,7 +369,10 @@
         "res_Re_pct": -0.09835383170399103,
         "res_Im_pct": 0.02503549201480382,
         "KK_Re": 4.221595864574929,
-        "KK_Im": -0.11428813246736612
+        "KK_Im": -0.11428813246736612,
+        "holdout_fit_Re": 4.2226110620457815,
+        "holdout_fit_Im": -0.11435866055736559,
+        "holdout_error_pct": 0.10902561508341177
       },
       {
         "spectrum": 1,
@@ -418,7 +442,10 @@
         "res_Re_pct": -0.04244545077159159,
         "res_Im_pct": 0.04040197703462793,
         "KK_Re": 4.26821154806449,
-        "KK_Im": -0.33393501360796324
+        "KK_Im": -0.33393501360796324,
+        "holdout_fit_Re": 4.267687037194427,
+        "holdout_fit_Im": -0.33404590966468395,
+        "holdout_error_pct": 0.06372467309686308
       },
       {
         "spectrum": 1,
@@ -488,7 +515,10 @@
         "res_Re_pct": 0.024969850005230162,
         "res_Im_pct": 0.0301155524033648,
         "KK_Re": 4.415665430950639,
-        "KK_Im": -0.9687914775398393
+        "KK_Im": -0.9687914775398393,
+        "holdout_fit_Re": 4.4161630896680455,
+        "holdout_fit_Im": -0.970141913660439,
+        "holdout_error_pct": 0.03430558918987709
       },
       {
         "spectrum": 1,
@@ -558,7 +588,10 @@
         "res_Re_pct": 0.003296336471216431,
         "res_Im_pct": -0.032072383059370685,
         "KK_Re": 4.98357292071271,
-        "KK_Im": -2.7596929452884362
+        "KK_Im": -2.7596929452884362,
+        "holdout_fit_Re": 4.983608518971759,
+        "holdout_fit_Im": -2.7598475397041007,
+        "holdout_error_pct": 0.0334497401018051
       },
       {
         "spectrum": 1,
@@ -628,7 +661,10 @@
         "res_Re_pct": -0.011308312557470607,
         "res_Im_pct": 0.039769757417912964,
         "KK_Re": 7.533373482331812,
-        "KK_Im": -7.189129008400124
+        "KK_Im": -7.189129008400124,
+        "holdout_fit_Re": 7.5332523174174275,
+        "holdout_fit_Im": -7.189647074458185,
+        "holdout_error_pct": 0.042013511803880334
       },
       {
         "spectrum": 1,
@@ -698,7 +734,10 @@
         "res_Re_pct": 0.009966848913442067,
         "res_Im_pct": 0.003538532780203925,
         "KK_Re": 16.99635473532875,
-        "KK_Im": -12.920984466568857
+        "KK_Im": -12.920984466568857,
+        "holdout_fit_Re": 16.99167313376966,
+        "holdout_fit_Im": -12.91888782113675,
+        "holdout_error_pct": 0.008396206177907803
       },
       {
         "spectrum": 1,
@@ -768,7 +807,10 @@
         "res_Re_pct": 0.019709162795772388,
         "res_Im_pct": -0.012657729554252128,
         "KK_Re": 29.799725236416425,
-        "KK_Im": -10.114432661876211
+        "KK_Im": -10.114432661876211,
+        "holdout_fit_Re": 29.799168749400206,
+        "holdout_fit_Im": -10.108439653987093,
+        "holdout_error_pct": 0.025014047318716263
       },
       {
         "spectrum": 1,
@@ -838,7 +880,10 @@
         "res_Re_pct": 0.027664909802829856,
         "res_Im_pct": -0.0017503148027807993,
         "KK_Re": 34.7215345150795,
-        "KK_Im": -4.33877010846006
+        "KK_Im": -4.33877010846006,
+        "holdout_fit_Re": 34.71989993604601,
+        "holdout_fit_Im": -4.329127928601937,
+        "holdout_error_pct": 0.0306254343572806
       },
       {
         "spectrum": 1,
@@ -908,7 +953,10 @@
         "res_Re_pct": 0.0033073472353993124,
         "res_Im_pct": 0.0029080788487142227,
         "KK_Re": 35.82516257385923,
-        "KK_Im": -1.564093814194395
+        "KK_Im": -1.564093814194395,
+        "holdout_fit_Re": 35.82149310563936,
+        "holdout_fit_Im": -1.559128375051536,
+        "holdout_error_pct": 0.00724419136714052
       },
       {
         "spectrum": 1,
@@ -978,7 +1026,10 @@
         "res_Re_pct": 0.0015183081884117139,
         "res_Im_pct": 0.002564633311721927,
         "KK_Re": 36.09185365581446,
-        "KK_Im": -0.5365425668635599
+        "KK_Im": -0.5365425668635599,
+        "holdout_fit_Re": 36.086624594474,
+        "holdout_fit_Im": -0.5401121690908219,
+        "holdout_error_pct": 0.005869072056496274
       },
       {
         "spectrum": 1,
@@ -1048,7 +1099,10 @@
         "res_Re_pct": -0.025159233271041682,
         "res_Im_pct": 0.0008704135420046794,
         "KK_Re": 36.15700226614439,
-        "KK_Im": -0.18669188642461954
+        "KK_Im": -0.18669188642461954,
+        "holdout_fit_Re": 36.16266068548427,
+        "holdout_fit_Im": -0.18523469931104278,
+        "holdout_error_pct": 0.02116187766636763
       },
       {
         "spectrum": 1,
@@ -1118,7 +1172,10 @@
         "res_Re_pct": 0.04683390574498517,
         "res_Im_pct": 0.00010791506489838158,
         "KK_Re": 36.18542521538818,
-        "KK_Im": -0.05763895181262373
+        "KK_Im": -0.05763895181262373,
+        "holdout_fit_Re": 36.1868778295891,
+        "holdout_fit_Im": -0.06333546028669812,
+        "holdout_error_pct": 0.05087022505018689
       },
       {
         "spectrum": 1,
@@ -1188,7 +1245,10 @@
         "res_Re_pct": 0.03402165214303328,
         "res_Im_pct": 2.4742678529459813e-05,
         "KK_Re": 36.20351277506415,
-        "KK_Im": -0.02068883638768323
+        "KK_Im": -0.02068883638768323,
+        "holdout_fit_Re": 36.19494071402332,
+        "holdout_fit_Im": -0.02163435413779794,
+        "holdout_error_pct": 0.038068888661141206
       },
       {
         "spectrum": 1,
@@ -1218,6 +1278,567 @@
         "KK_Re": 36.198185181954464,
         "KK_Im": -0.011007907146472998
       }
+    ],
+    "drt": [
+      {
+        "spectrum": 1,
+        "tau_s": 3.978873577297384e-07,
+        "equiv_Hz": 399999.99999999994,
+        "gamma_ohm_per_ln_tau": 0.006323886296286694,
+        "low_lambda_gamma": 0.0035966352188706923,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 5.4512421404471e-07,
+        "equiv_Hz": 291960.8760561162,
+        "gamma_ohm_per_ln_tau": 0.009001983341909377,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.00017048418647150232,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 7.468455656228872e-07,
+        "equiv_Hz": 213102.88286863736,
+        "gamma_ohm_per_ln_tau": 0.010369596178266506,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0039104278461019135,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.0232132136489951e-06,
+        "equiv_Hz": 155544.26093102834,
+        "gamma_ohm_per_ln_tau": 0.008492395443426512,
+        "low_lambda_gamma": 0.00477245536429719,
+        "high_lambda_gamma": 0.010264689211643878,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.4018497649011407e-06,
+        "equiv_Hz": 113532.09671731053,
+        "gamma_ohm_per_ln_tau": 0.003371856633084653,
+        "low_lambda_gamma": 0.019775036418914062,
+        "high_lambda_gamma": 0.014840446954599778,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.9205994773514717e-06,
+        "equiv_Hz": 82867.3260451845,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.01365564696231039,
+        "high_lambda_gamma": 0.013208392296900599,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 2.631310747241794e-06,
+        "equiv_Hz": 60485.042771449764,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.005909428230240791,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 3.6050182925688187e-06,
+        "equiv_Hz": 44148.16518961037,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 4.939042985849809e-06,
+        "equiv_Hz": 32223.842462571974,
+        "gamma_ohm_per_ln_tau": 0.02267149679779623,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 6.76671895572816e-06,
+        "equiv_Hz": 23520.253188167004,
+        "gamma_ohm_per_ln_tau": 0.05389527088136557,
+        "low_lambda_gamma": 0.03287042237528207,
+        "high_lambda_gamma": 0.0010614448018102713,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 9.270720169270296e-06,
+        "equiv_Hz": 17167.484314697263,
+        "gamma_ohm_per_ln_tau": 0.040822231044952535,
+        "low_lambda_gamma": 0.044291629856391894,
+        "high_lambda_gamma": 0.036335453894861605,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.2701318470476725e-05,
+        "equiv_Hz": 12530.58440049663,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.04943643608124366,
+        "high_lambda_gamma": 0.08813653360837635,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.740139794351824e-05,
+        "equiv_Hz": 9146.100997660258,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0669312497659573,
+        "high_lambda_gamma": 0.10854497096858307,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 2.38407257555613e-05,
+        "equiv_Hz": 6675.759149436524,
+        "gamma_ohm_per_ln_tau": 0.08367307003279702,
+        "low_lambda_gamma": 0.04482252931100157,
+        "high_lambda_gamma": 0.07018673974743002,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 3.2662904807805794e-05,
+        "equiv_Hz": 4872.651224022808,
+        "gamma_ohm_per_ln_tau": 0.1864242793914007,
+        "low_lambda_gamma": 0.013796733518809385,
+        "high_lambda_gamma": 0.010071179308935167,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 4.4749701054504035e-05,
+        "equiv_Hz": 3556.5588002040176,
+        "gamma_ohm_per_ln_tau": 0.1775492232770197,
+        "low_lambda_gamma": 0.10684634137343932,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 6.13091749264417e-05,
+        "equiv_Hz": 2595.9400576316393,
+        "gamma_ohm_per_ln_tau": 0.05285191908915009,
+        "low_lambda_gamma": 0.2871290754588275,
+        "high_lambda_gamma": 0.009493601624144145,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 8.399642548634872e-05,
+        "equiv_Hz": 1894.7823335382475,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.28824017566376103,
+        "high_lambda_gamma": 0.2706487368215922,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.00011507901554618443,
+        "equiv_Hz": 1383.0057750886997,
+        "gamma_ohm_per_ln_tau": 0.15451524435659628,
+        "low_lambda_gamma": 0.07894302354577419,
+        "high_lambda_gamma": 0.6532645803311474,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.00015766361178347127,
+        "equiv_Hz": 1009.4589442139143,
+        "gamma_ohm_per_ln_tau": 0.6721839005980718,
+        "low_lambda_gamma": 0.12827502527623594,
+        "high_lambda_gamma": 0.8148106684196879,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0002160064922577742,
+        "equiv_Hz": 736.8062942384421,
+        "gamma_ohm_per_ln_tau": 1.1144750496055633,
+        "low_lambda_gamma": 0.7571048555691313,
+        "high_lambda_gamma": 0.5417397727164189,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0002959389561719997,
+        "equiv_Hz": 537.7965278737906,
+        "gamma_ohm_per_ln_tau": 0.9415077194108733,
+        "low_lambda_gamma": 1.4040974252687801,
+        "high_lambda_gamma": 0.05468503760406942,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.00040545015506134946,
+        "equiv_Hz": 392.538863544924,
+        "gamma_ohm_per_ln_tau": 0.3178557610177007,
+        "low_lambda_gamma": 1.2281556154763078,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0005554855986709942,
+        "equiv_Hz": 286.51497621662094,
+        "gamma_ohm_per_ln_tau": 0.4026158210561403,
+        "low_lambda_gamma": 0.6585653718608759,
+        "high_lambda_gamma": 1.0297175614448517,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0007610411452036151,
+        "equiv_Hz": 209.1279086485051,
+        "gamma_ohm_per_ln_tau": 2.613118491480421,
+        "low_lambda_gamma": 1.7187231381507768,
+        "high_lambda_gamma": 3.905201013794759,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0010426618189175979,
+        "equiv_Hz": 152.64291854200277,
+        "gamma_ohm_per_ln_tau": 7.3428175137226654,
+        "low_lambda_gamma": 6.125963946090501,
+        "high_lambda_gamma": 8.34190264185307,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0014284952600528468,
+        "equiv_Hz": 111.41440055321391,
+        "gamma_ohm_per_ln_tau": 13.25705768486584,
+        "low_lambda_gamma": 13.025147276477627,
+        "high_lambda_gamma": 13.089604640718655,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.001957105046880709,
+        "equiv_Hz": 81.3216149769585,
+        "gamma_ohm_per_ln_tau": 17.87167550271822,
+        "low_lambda_gamma": 18.972841402830976,
+        "high_lambda_gamma": 16.51671737234861,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0026813250779594766,
+        "equiv_Hz": 59.35682487742753,
+        "gamma_ohm_per_ln_tau": 19.043082960295,
+        "low_lambda_gamma": 20.47469900977611,
+        "high_lambda_gamma": 17.386826159940135,
+        "stable_peak": true
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0036735402553650523,
+        "equiv_Hz": 43.324676477808076,
+        "gamma_ohm_per_ln_tau": 16.272864932240743,
+        "low_lambda_gamma": 16.720787280449546,
+        "high_lambda_gamma": 15.41989817758465,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.005032921266695985,
+        "equiv_Hz": 31.62277624827171,
+        "gamma_ohm_per_ln_tau": 10.932484035002295,
+        "low_lambda_gamma": 10.052190610078986,
+        "high_lambda_gamma": 11.378905992665617,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.006895336573423118,
+        "equiv_Hz": 23.0815336419299,
+        "gamma_ohm_per_ln_tau": 5.357932043411471,
+        "low_lambda_gamma": 3.993226706909103,
+        "high_lambda_gamma": 6.687440362263291,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.009446932296637987,
+        "equiv_Hz": 16.847261957041447,
+        "gamma_ohm_per_ln_tau": 1.5055273362554624,
+        "low_lambda_gamma": 0.7782370687316941,
+        "high_lambda_gamma": 2.7967875865374836,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.012942737293091606,
+        "equiv_Hz": 12.296853400311761,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.31790326413054354,
+        "high_lambda_gamma": 0.5855916942606451,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.017732152976008934,
+        "equiv_Hz": 8.975500228721643,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 1.0117351601937645,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.024293875556943758,
+        "equiv_Hz": 6.551237274548611,
+        "gamma_ohm_per_ln_tau": 0.5245582931005959,
+        "low_lambda_gamma": 1.351216281279309,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.033283741143829614,
+        "equiv_Hz": 4.781762434821744,
+        "gamma_ohm_per_ln_tau": 0.9153826911463329,
+        "low_lambda_gamma": 0.9323991520561355,
+        "high_lambda_gamma": 0.042607669027269424,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.04560027575397779,
+        "equiv_Hz": 3.490218873906963,
+        "gamma_ohm_per_ln_tau": 0.8621764367523886,
+        "low_lambda_gamma": 0.2867482419822168,
+        "high_lambda_gamma": 0.20990048518015939,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.06247450188526366,
+        "equiv_Hz": 2.5475184001336784,
+        "gamma_ohm_per_ln_tau": 0.4898922179111792,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.38268263768720273,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.0855929777019243,
+        "equiv_Hz": 1.8594392596802625,
+        "gamma_ohm_per_ln_tau": 0.12898182364880617,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.4427125517181315,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.11726636645037722,
+        "equiv_Hz": 1.3572087880734653,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.13252437940854725,
+        "high_lambda_gamma": 0.36267349317169234,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.16066038441100988,
+        "equiv_Hz": 0.9906296668924728,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.21113884393498247,
+        "high_lambda_gamma": 0.2038686412974541,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.22011221034989642,
+        "equiv_Hz": 0.7230627634827631,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.13629513874594343,
+        "high_lambda_gamma": 0.061808807098286345,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.30156398120628963,
+        "equiv_Hz": 0.5277650946749601,
+        "gamma_ohm_per_ln_tau": 0.00941487682421696,
+        "low_lambda_gamma": 0.01769487807508071,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.4131567013771083,
+        "equiv_Hz": 0.38521689848285157,
+        "gamma_ohm_per_ln_tau": 0.04440479045247756,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.5660439261015195,
+        "equiv_Hz": 0.2811706578816836,
+        "gamma_ohm_per_ln_tau": 0.07182193923633907,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 0.7755065455999286,
+        "equiv_Hz": 0.2052270789910274,
+        "gamma_ohm_per_ln_tau": 0.0684375824771619,
+        "low_lambda_gamma": 0.029424299272072588,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.0624800912720538,
+        "equiv_Hz": 0.14979569443164545,
+        "gamma_ohm_per_ln_tau": 0.03908113037121765,
+        "low_lambda_gamma": 0.056499734570970586,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.455647216331601,
+        "equiv_Hz": 0.10933620543924383,
+        "gamma_ohm_per_ln_tau": 0.00895903822045838,
+        "low_lambda_gamma": 0.03157806202921767,
+        "high_lambda_gamma": 0.007379339931783101,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 1.9943044917454138,
+        "equiv_Hz": 0.07980473581173307,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.017461240722665566,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 2.7322900502080936,
+        "equiv_Hz": 0.0582496514525513,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.023538769861226806,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 3.7433646413404134,
+        "equiv_Hz": 0.0425165481701258,
+        "gamma_ohm_per_ln_tau": 0.0008946726969506351,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.022671495354539724,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 5.128583927965633,
+        "equiv_Hz": 0.03103292162658001,
+        "gamma_ohm_per_ln_tau": 0.010760408769540663,
+        "low_lambda_gamma": 0.017328793056419343,
+        "high_lambda_gamma": 0.015966800444848224,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 7.026398875416295,
+        "equiv_Hz": 0.022650997461692753,
+        "gamma_ohm_per_ln_tau": 0.01458503160962612,
+        "low_lambda_gamma": 0.01694864562938549,
+        "high_lambda_gamma": 0.007233354585869799,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 9.626493755369857,
+        "equiv_Hz": 0.01653301265615172,
+        "gamma_ohm_per_ln_tau": 0.006985377208503131,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.001106838103794285,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 13.18874485569031,
+        "equiv_Hz": 0.012067482147342296,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 18.06919479602515,
+        "equiv_Hz": 0.008808081648824006,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 24.75563855008046,
+        "equiv_Hz": 0.00642903808641115,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 33.91637795376705,
+        "equiv_Hz": 0.004692568979766845,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 46.46701765238992,
+        "equiv_Hz": 0.0034251163757162187,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      },
+      {
+        "spectrum": 1,
+        "tau_s": 63.661978659714244,
+        "equiv_Hz": 0.0024999999441206455,
+        "gamma_ohm_per_ln_tau": 0.0,
+        "low_lambda_gamma": 0.0,
+        "high_lambda_gamma": 0.0,
+        "stable_peak": false
+      }
+    ],
+    "decisions": [
+      {
+        "target": "谱 1",
+        "route": "R0-RQ",
+        "verdict": "conditional",
+        "evidence": "KK RMS 0.0391%，留频 RMS 0.0449%，次选 R0-RQ-W，ΔAICc 2.12，DRT 峰 59.4 Hz",
+        "limits": "数值筛查通过，归属待确认",
+        "next_experiment": "在相同温度与 SOC 下复测，改变扰动幅度检验线性，再用对称或三电极测量核对归属。"
+      }
     ]
   },
   "status": "ready",
@@ -1233,8 +1854,8 @@
       }
     ]
   },
-  "run_id": "e27f2d4dec2cb7fc8d22d343",
-  "created_at": "2026-12-31T10:33:41.839372+00:00",
+  "run_id": "9a932ac6e3139ee7ef8dae82",
+  "created_at": "2026-12-31T15:32:45.991965+00:00",
   "parent_id": null,
   "source_kind": "synthetic",
   "link": {

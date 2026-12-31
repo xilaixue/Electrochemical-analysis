@@ -1,0 +1,6254 @@
+{
+  "version": "1.4.0",
+  "name": "DEMO-07_GITT-finite.mpt",
+  "sha256": "13982fbd65f3a89c5c04a3ccc50b8648843db6f4a2dbe3c2d7c5e7d6ccc347fb",
+  "layout": "MPT utf-8-sig · header 5",
+  "n": 681,
+  "offset": 0,
+  "measurement": {
+    "technique": "GITT",
+    "measured": {
+      "time_s": {
+        "min": 0.0,
+        "median": 340.0,
+        "max": 680.0,
+        "count": 681,
+        "source": "time/s"
+      },
+      "Ewe_V": {
+        "min": 3.0,
+        "median": 3.005,
+        "max": 3.00808286175,
+        "count": 681,
+        "source": "Ewe/V"
+      },
+      "current_mA": {
+        "min": 0.0,
+        "median": 0.0,
+        "max": 1.0,
+        "count": 681,
+        "source": "I/mA"
+      }
+    }
+  },
+  "columns": {
+    "t": "time/s",
+    "E": "Ewe/V",
+    "I": "I/mA"
+  },
+  "classification": {
+    "instrument": "GITT",
+    "method": "GITT",
+    "detected": "GITT",
+    "confidence": "specified",
+    "candidates": [],
+    "evidence": [
+      "仪器技术标记 GITT",
+      "已指定分析方法"
+    ]
+  },
+  "settings": {
+    "diffusion_model": "auto",
+    "phase_risk": false,
+    "kinetic_risk": false,
+    "pitt_delay_s": null,
+    "drt": "auto",
+    "cv_semiintegral": false,
+    "charge_sign": "positive",
+    "ica_bin_mV": 10.0,
+    "method": "GITT",
+    "system": "insertion_half",
+    "channel": "we",
+    "model": "auto",
+    "weight": "modulus",
+    "fmin_Hz": 0.0,
+    "fmax_Hz": 1000000000000.0,
+    "exclude_Hz": [],
+    "spectra": [],
+    "rows": null,
+    "segments": {},
+    "length_um": 10.0,
+    "planar_confirmed": true,
+    "confirm_titration": true,
+    "rest_mA": null,
+    "min_r2": 0.98,
+    "max_drift_mV_min": 0.1,
+    "min_dEs_mV": 0.2,
+    "max_Fo": 0.1,
+    "gitt_window_s": null,
+    "pitt_window_s": null,
+    "step_mV": 2.0,
+    "hold_tolerance_mV": 2.0,
+    "max_step_mV": 30.0,
+    "initial_V": null,
+    "background_mA": 0.0,
+    "noise_mA": 1e-08,
+    "pulse_times_s": [
+      1,
+      10,
+      30
+    ],
+    "baseline": "none",
+    "smooth": 9,
+    "prominence_mA": null,
+    "oxidation_V": null,
+    "reduction_V": null,
+    "anodic_V": null,
+    "cathodic_V": null,
+    "chart_title": "",
+    "plot_segment": null,
+    "voltammetry_sign": "anodic_positive",
+    "cottrell_window_s": null,
+    "ca_delay_s": null,
+    "initial": {},
+    "bounds": {},
+    "fixed": {},
+    "confirm_fixed": false,
+    "shared": [],
+    "joint": false,
+    "inspect_only": false,
+    "prior_mode": "auto",
+    "sample_context": {},
+    "profile_id": "",
+    "same_cell": false
+  },
+  "comparison": null,
+  "notes": [
+    "合成数据，仅作流程验证，已隔离 Archive。"
+  ],
+  "tables": {
+    "pulses": [
+      {
+        "step": 1,
+        "first": 81,
+        "last": 181,
+        "I_mA": 1.0,
+        "duration_s": 100.0,
+        "rest_threshold_mA": 0.003,
+        "Q_mAh": 0.027777777777777776,
+        "E_end_V": 3.00808286175,
+        "E0_V": 3.0,
+        "drift0_mV_min": 0.0,
+        "jump_mV": 0.9999999999998899,
+        "gap_s": 1.0,
+        "polarization_mV": 8.08286175000017,
+        "R_1s_ohm": 1.6307831310000687,
+        "R_10s_ohm": 2.994711937000183,
+        "R_30s_ohm": 4.464760892000097,
+        "E1_V": 3.005,
+        "drift1_mV_min": 0.0,
+        "relax_s": 499.0,
+        "off_jump_mV": 1.580747328000065,
+        "delta_Es_mV": 4.999999999999893,
+        "windows_checked": 28,
+        "stable_windows": 17,
+        "linear_window": true,
+        "slope_split_fraction": 0.03373350392923158,
+        "slope_spread_fraction": 0.19778402769358064,
+        "manual_window": false,
+        "fit_n": 39,
+        "start_s": 2.0,
+        "end_s": 40.0,
+        "slope": 0.0006368860742649367,
+        "intercept": 3.000980730158492,
+        "r2": 0.9999266432321574,
+        "slope_se": 8.968027154977978e-07,
+        "rmse": 7.442562672833546e-06,
+        "window_checks": [],
+        "route": "finite_slab",
+        "D_app_cm2_s": 7.999999976570571e-09,
+        "phase_screen": "not_excluded",
+        "pre_tail": {
+          "drift_mV_min": 0.0,
+          "shift_mV": 0.0,
+          "scatter_mV": 0.0,
+          "duration_s": 79.0,
+          "slope_ok": true
+        },
+        "post_tail": {
+          "drift_mV_min": 0.0,
+          "shift_mV": 0.0,
+          "scatter_mV": 0.0,
+          "duration_s": 499.0,
+          "slope_ok": true
+        },
+        "quasi_equilibrium": true,
+        "jump_extrap_mV": 0.9807301584920936,
+        "jump_to_equilibrium_ratio": 0.1961460316984229,
+        "Fo_pulse": 0.7847415018598286,
+        "semi_infinite_screen": false,
+        "rapid_offset_gap_mV": 0.019269841507796315,
+        "early_curvature": false,
+        "inverse": {
+          "Fo_fit": 0.7999999976570571,
+          "fit_error": 1.7790089968747886e-10,
+          "holdout_error": 1.8560241464825105e-10,
+          "profile_margin": 0.017701907355071142,
+          "identifiable": true,
+          "offset_mV": 0.9999999947322676,
+          "holdout_n": 99,
+          "error_scale": "voltage / |delta_Es|"
+        },
+        "remaining_fraction": 0.0,
+        "review": "表观值，复查单相假设"
+      }
+    ],
+    "fit_points": [
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 81,
+        "t_s": 0.0,
+        "x": 0.0,
+        "y": 3.001,
+        "predicted": 3.000999999994732,
+        "residual": 5.267786207241443e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 82,
+        "t_s": 1.0,
+        "x": 1.0,
+        "y": 3.001630783131,
+        "predicted": 3.001630783126161,
+        "residual": 4.839240119736132e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 83,
+        "t_s": 2.0,
+        "x": 2.0,
+        "y": 3.001892062058,
+        "predicted": 3.001892062054115,
+        "residual": 3.884892407768348e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 84,
+        "t_s": 3.0,
+        "x": 3.0,
+        "y": 3.002092548431,
+        "predicted": 3.002092548426924,
+        "residual": 4.075850768003875e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 85,
+        "t_s": 4.0,
+        "x": 4.0,
+        "y": 3.002261566261,
+        "predicted": 3.0022615662575896,
+        "residual": 3.410605131648481e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 86,
+        "t_s": 5.0,
+        "x": 5.0,
+        "y": 3.002410473959,
+        "predicted": 3.0024104739556674,
+        "residual": 3.33244543071487e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 87,
+        "t_s": 6.0,
+        "x": 6.0,
+        "y": 3.002545096808,
+        "predicted": 3.0025450968051497,
+        "residual": 2.850164548817702e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 88,
+        "t_s": 7.0,
+        "x": 7.0,
+        "y": 3.002668895296,
+        "predicted": 3.0026688952932274,
+        "residual": 2.772448937093941e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 89,
+        "t_s": 8.0,
+        "x": 8.0,
+        "y": 3.002784124133,
+        "predicted": 3.0027841241306357,
+        "residual": 2.3643309532417334e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 90,
+        "t_s": 9.0,
+        "x": 9.0,
+        "y": 3.002892349506,
+        "predicted": 3.002892349503941,
+        "residual": 2.0587975768648903e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 91,
+        "t_s": 10.0,
+        "x": 10.0,
+        "y": 3.002994711937,
+        "predicted": 3.0029947119342766,
+        "residual": 2.723599124010434e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 92,
+        "t_s": 11.0,
+        "x": 11.0,
+        "y": 3.003092072871,
+        "predicted": 3.0030920728692148,
+        "residual": 1.7852386235972517e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 93,
+        "t_s": 12.0,
+        "x": 12.0,
+        "y": 3.003185102401,
+        "predicted": 3.0031851023984353,
+        "residual": 2.5646151868841116e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 94,
+        "t_s": 13.0,
+        "x": 13.0,
+        "y": 3.003274334713,
+        "predicted": 3.0032743347109707,
+        "residual": 2.029487689014786e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 95,
+        "t_s": 14.0,
+        "x": 14.0,
+        "y": 3.003360204719,
+        "predicted": 3.0033602047176795,
+        "residual": 1.3202772208842362e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 96,
+        "t_s": 15.0,
+        "x": 15.0,
+        "y": 3.003443073084,
+        "predicted": 3.003443073081857,
+        "residual": 2.143174526736402e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 97,
+        "t_s": 16.0,
+        "x": 16.0,
+        "y": 3.003523243799,
+        "predicted": 3.00352324379733,
+        "residual": 1.6702195182460855e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 98,
+        "t_s": 17.0,
+        "x": 17.0,
+        "y": 3.003600976803,
+        "predicted": 3.0036009768019483,
+        "residual": 1.0516032489249483e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 99,
+        "t_s": 18.0,
+        "x": 18.0,
+        "y": 3.003676497191,
+        "predicted": 3.003676497189165,
+        "residual": 1.8349766151004587e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 100,
+        "t_s": 19.0,
+        "x": 19.0,
+        "y": 3.003750002038,
+        "predicted": 3.00375000203668,
+        "residual": 1.3202772208842362e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 101,
+        "t_s": 20.0,
+        "x": 20.0,
+        "y": 3.003821665538,
+        "predicted": 3.003821665537305,
+        "residual": 6.94999613415348e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 102,
+        "t_s": 21.0,
+        "x": 21.0,
+        "y": 3.003891642905,
+        "predicted": 3.003891642903983,
+        "residual": 1.0174083797664935e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 103,
+        "t_s": 22.0,
+        "x": 22.0,
+        "y": 3.003960073381,
+        "predicted": 3.0039600733801244,
+        "residual": 8.757439218243235e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 104,
+        "t_s": 23.0,
+        "x": 23.0,
+        "y": 3.004027082592,
+        "predicted": 3.004027082590887,
+        "residual": 1.113331649094107e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 105,
+        "t_s": 24.0,
+        "x": 24.0,
+        "y": 3.004092784406,
+        "predicted": 3.0040927844048215,
+        "residual": 1.1786127629420662e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 106,
+        "t_s": 25.0,
+        "x": 25.0,
+        "y": 3.004157282429,
+        "predicted": 3.004157282428689,
+        "residual": 3.1086244689504383e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 107,
+        "t_s": 26.0,
+        "x": 26.0,
+        "y": 3.004220671226,
+        "predicted": 3.0042206712250383,
+        "residual": 9.614531393253856e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 108,
+        "t_s": 27.0,
+        "x": 27.0,
+        "y": 3.004283037319,
+        "predicted": 3.0042830373182725,
+        "residual": 7.274181257344026e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 109,
+        "t_s": 28.0,
+        "x": 28.0,
+        "y": 3.004344460038,
+        "predicted": 3.0043444600376734,
+        "residual": 3.26405569239796e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 110,
+        "t_s": 29.0,
+        "x": 29.0,
+        "y": 3.004405012234,
+        "predicted": 3.0044050122333066,
+        "residual": 6.932232565759477e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 111,
+        "t_s": 30.0,
+        "x": 30.0,
+        "y": 3.004464760892,
+        "predicted": 3.004464760891595,
+        "residual": 4.050093593832571e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 112,
+        "t_s": 31.0,
+        "x": 31.0,
+        "y": 3.004523767671,
+        "predicted": 3.004523767670647,
+        "residual": 3.530509218307998e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 113,
+        "t_s": 32.0,
+        "x": 32.0,
+        "y": 3.004582089371,
+        "predicted": 3.004582089370516,
+        "residual": 4.840572387365683e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 114,
+        "t_s": 33.0,
+        "x": 33.0,
+        "y": 3.00463977835,
+        "predicted": 3.004639778349953,
+        "residual": 4.707345624410664e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 115,
+        "t_s": 34.0,
+        "x": 34.0,
+        "y": 3.004696882899,
+        "predicted": 3.004696882898537,
+        "residual": 4.631850458736153e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 116,
+        "t_s": 35.0,
+        "x": 35.0,
+        "y": 3.004753447571,
+        "predicted": 3.0047534475710886,
+        "residual": -8.881784197001252e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 117,
+        "t_s": 36.0,
+        "x": 36.0,
+        "y": 3.00480951349,
+        "predicted": 3.0048095134897914,
+        "residual": 2.0872192862952943e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 118,
+        "t_s": 37.0,
+        "x": 37.0,
+        "y": 3.004865118618,
+        "predicted": 3.004865118618349,
+        "residual": -3.490541189421492e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 119,
+        "t_s": 38.0,
+        "x": 38.0,
+        "y": 3.004920298012,
+        "predicted": 3.004920298011654,
+        "residual": 3.459454944731988e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 120,
+        "t_s": 39.0,
+        "x": 39.0,
+        "y": 3.004975084044,
+        "predicted": 3.00497508404383,
+        "residual": 1.7008616737257398e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 121,
+        "t_s": 40.0,
+        "x": 40.0,
+        "y": 3.005029506617,
+        "predicted": 3.005029506617008,
+        "residual": -7.993605777301127e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 122,
+        "t_s": 41.0,
+        "x": 41.0,
+        "y": 3.005083593353,
+        "predicted": 3.0050835933528313,
+        "residual": 1.687538997430238e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 123,
+        "t_s": 42.0,
+        "x": 42.0,
+        "y": 3.005137369768,
+        "predicted": 3.0051373697683825,
+        "residual": -3.823608096809039e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 124,
+        "t_s": 43.0,
+        "x": 43.0,
+        "y": 3.005190859438,
+        "predicted": 3.0051908594379997,
+        "residual": 4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 125,
+        "t_s": 44.0,
+        "x": 44.0,
+        "y": 3.005244084142,
+        "predicted": 3.005244084142254,
+        "residual": -2.540190280342358e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 126,
+        "t_s": 45.0,
+        "x": 45.0,
+        "y": 3.005297064005,
+        "predicted": 3.005297064005216,
+        "residual": -2.1582735598713043e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 127,
+        "t_s": 46.0,
+        "x": 46.0,
+        "y": 3.005349817621,
+        "predicted": 3.005349817621007,
+        "residual": -7.105427357601002e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 128,
+        "t_s": 47.0,
+        "x": 47.0,
+        "y": 3.00540236217,
+        "predicted": 3.0054023621705297,
+        "residual": -5.297984273511247e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 129,
+        "t_s": 48.0,
+        "x": 48.0,
+        "y": 3.005454713529,
+        "predicted": 3.005454713529177,
+        "residual": -1.7674750552032492e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 130,
+        "t_s": 49.0,
+        "x": 49.0,
+        "y": 3.005506886366,
+        "predicted": 3.005506886366257,
+        "residual": -2.566835632933362e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 131,
+        "t_s": 50.0,
+        "x": 50.0,
+        "y": 3.005558894236,
+        "predicted": 3.0055588942367786,
+        "residual": -7.784883848671598e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 132,
+        "t_s": 51.0,
+        "x": 51.0,
+        "y": 3.005610749666,
+        "predicted": 3.0056107496662143,
+        "residual": -2.1449508835758024e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 133,
+        "t_s": 52.0,
+        "x": 52.0,
+        "y": 3.005662464228,
+        "predicted": 3.005662464228781,
+        "residual": -7.807088309164101e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 134,
+        "t_s": 53.0,
+        "x": 53.0,
+        "y": 3.005714048619,
+        "predicted": 3.0057140486197444,
+        "residual": -7.442935157087049e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 135,
+        "t_s": 54.0,
+        "x": 54.0,
+        "y": 3.005765512722,
+        "predicted": 3.005765512722215,
+        "residual": -2.149391775674303e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 136,
+        "t_s": 55.0,
+        "x": 55.0,
+        "y": 3.005816865668,
+        "predicted": 3.0058168656688524,
+        "residual": -8.522071937022702e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 137,
+        "t_s": 56.0,
+        "x": 56.0,
+        "y": 3.005868115898,
+        "predicted": 3.005868115898871,
+        "residual": -8.708589405159728e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 138,
+        "t_s": 57.0,
+        "x": 57.0,
+        "y": 3.00591927121,
+        "predicted": 3.005919271210713,
+        "residual": -7.132072710192006e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 139,
+        "t_s": 58.0,
+        "x": 58.0,
+        "y": 3.00597033881,
+        "predicted": 3.0059703388107137,
+        "residual": -7.136513602290506e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 140,
+        "t_s": 59.0,
+        "x": 59.0,
+        "y": 3.006021325357,
+        "predicted": 3.0060213253580677,
+        "residual": -1.0675904604795505e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 141,
+        "t_s": 60.0,
+        "x": 60.0,
+        "y": 3.006072237006,
+        "predicted": 3.006072237006375,
+        "residual": -3.752553823233029e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 142,
+        "t_s": 61.0,
+        "x": 61.0,
+        "y": 3.006123079441,
+        "predicted": 3.006123079442036,
+        "residual": -1.036060126580196e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 143,
+        "t_s": 62.0,
+        "x": 62.0,
+        "y": 3.006173857919,
+        "predicted": 3.0061738579197246,
+        "residual": -7.247535904753022e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 144,
+        "t_s": 63.0,
+        "x": 63.0,
+        "y": 3.006224577294,
+        "predicted": 3.0062245772951686,
+        "residual": -1.1683987111155147e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 145,
+        "t_s": 64.0,
+        "x": 64.0,
+        "y": 3.006275242055,
+        "predicted": 3.0062752420554406,
+        "residual": -4.405364961712621e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 146,
+        "t_s": 65.0,
+        "x": 65.0,
+        "y": 3.006325856346,
+        "predicted": 3.0063258563469493,
+        "residual": -9.494627306594339e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 147,
+        "t_s": 66.0,
+        "x": 66.0,
+        "y": 3.006376424001,
+        "predicted": 3.0063764240013033,
+        "residual": -3.0331293032759277e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 148,
+        "t_s": 67.0,
+        "x": 67.0,
+        "y": 3.006426948558,
+        "predicted": 3.006426948559211,
+        "residual": -1.2110312752611208e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 149,
+        "t_s": 68.0,
+        "x": 68.0,
+        "y": 3.006477433292,
+        "predicted": 3.0064774332925692,
+        "residual": -5.693223670277803e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 150,
+        "t_s": 69.0,
+        "x": 69.0,
+        "y": 3.006527881224,
+        "predicted": 3.0065278812248684,
+        "residual": -8.681944052568724e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 151,
+        "t_s": 70.0,
+        "x": 70.0,
+        "y": 3.006578295149,
+        "predicted": 3.0065782951500553,
+        "residual": -1.0551559626037488e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 152,
+        "t_s": 71.0,
+        "x": 71.0,
+        "y": 3.006628677649,
+        "predicted": 3.006628677649958,
+        "residual": -9.57900425646585e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 153,
+        "t_s": 72.0,
+        "x": 72.0,
+        "y": 3.00667903111,
+        "predicted": 3.006679031110392,
+        "residual": -3.921307722976053e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 154,
+        "t_s": 73.0,
+        "x": 73.0,
+        "y": 3.006729357735,
+        "predicted": 3.00672935773604,
+        "residual": -1.0400569294688466e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 155,
+        "t_s": 74.0,
+        "x": 74.0,
+        "y": 3.006779659563,
+        "predicted": 3.0067796595642053,
+        "residual": -1.20525811553307e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 156,
+        "t_s": 75.0,
+        "x": 75.0,
+        "y": 3.006829938477,
+        "predicted": 3.0068299384775177,
+        "residual": -5.17808018685173e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 157,
+        "t_s": 76.0,
+        "x": 76.0,
+        "y": 3.006880196215,
+        "predicted": 3.0068801962156773,
+        "residual": -6.772360450213455e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 158,
+        "t_s": 77.0,
+        "x": 77.0,
+        "y": 3.006930434386,
+        "predicted": 3.0069304343863066,
+        "residual": -3.064215547965432e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 159,
+        "t_s": 78.0,
+        "x": 78.0,
+        "y": 3.006980654474,
+        "predicted": 3.0069806544749764,
+        "residual": -9.765521724602877e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 160,
+        "t_s": 79.0,
+        "x": 79.0,
+        "y": 3.007030857854,
+        "predicted": 3.007030857854472,
+        "residual": -4.720668300706166e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 161,
+        "t_s": 80.0,
+        "x": 80.0,
+        "y": 3.007081045793,
+        "predicted": 3.0070810457933583,
+        "residual": -3.5837999234900053e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 162,
+        "t_s": 81.0,
+        "x": 81.0,
+        "y": 3.007131219463,
+        "predicted": 3.007131219463888,
+        "residual": -8.881784197001252e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 163,
+        "t_s": 82.0,
+        "x": 82.0,
+        "y": 3.007181379949,
+        "predicted": 3.007181379949319,
+        "residual": -3.1885605267234496e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 164,
+        "t_s": 83.0,
+        "x": 83.0,
+        "y": 3.00723152825,
+        "predicted": 3.007231528250665,
+        "residual": -6.648015471455437e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 165,
+        "t_s": 84.0,
+        "x": 84.0,
+        "y": 3.007281665292,
+        "predicted": 3.007281665292945,
+        "residual": -9.450218385609332e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 166,
+        "t_s": 85.0,
+        "x": 85.0,
+        "y": 3.00733179193,
+        "predicted": 3.007331791930949,
+        "residual": -9.490186414495838e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 167,
+        "t_s": 86.0,
+        "x": 86.0,
+        "y": 3.007381908954,
+        "predicted": 3.007381908954572,
+        "residual": -5.719869022868806e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 168,
+        "t_s": 87.0,
+        "x": 87.0,
+        "y": 3.007432017093,
+        "predicted": 3.0074320170937394,
+        "residual": -7.394085344003543e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 169,
+        "t_s": 88.0,
+        "x": 88.0,
+        "y": 3.007482117022,
+        "predicted": 3.0074821170229606,
+        "residual": -9.605649609056854e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 170,
+        "t_s": 89.0,
+        "x": 89.0,
+        "y": 3.007532209365,
+        "predicted": 3.007532209365537,
+        "residual": -5.369038547087257e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 171,
+        "t_s": 90.0,
+        "x": 90.0,
+        "y": 3.007582294697,
+        "predicted": 3.007582294697447,
+        "residual": -4.4719783431901305e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 172,
+        "t_s": 91.0,
+        "x": 91.0,
+        "y": 3.00763237355,
+        "predicted": 3.0076323735509427,
+        "residual": -9.42801392511683e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 173,
+        "t_s": 92.0,
+        "x": 92.0,
+        "y": 3.007682446417,
+        "predicted": 3.007682446417866,
+        "residual": -8.659739592076221e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 174,
+        "t_s": 93.0,
+        "x": 93.0,
+        "y": 3.007732513752,
+        "predicted": 3.007732513752719,
+        "residual": -7.189804307472514e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 175,
+        "t_s": 94.0,
+        "x": 94.0,
+        "y": 3.007782575975,
+        "predicted": 3.007782575975497,
+        "residual": -4.969358258222201e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 176,
+        "t_s": 95.0,
+        "x": 95.0,
+        "y": 3.007832633473,
+        "predicted": 3.0078326334743095,
+        "residual": -1.3096190798478347e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 177,
+        "t_s": 96.0,
+        "x": 96.0,
+        "y": 3.007882686607,
+        "predicted": 3.007882686607802,
+        "residual": -8.020251129892131e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 178,
+        "t_s": 97.0,
+        "x": 97.0,
+        "y": 3.007932735707,
+        "predicted": 3.0079327357073895,
+        "residual": -3.894662370385049e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 179,
+        "t_s": 98.0,
+        "x": 98.0,
+        "y": 3.007982781079,
+        "predicted": 3.007982781079327,
+        "residual": -3.2729374765949615e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 180,
+        "t_s": 99.0,
+        "x": 99.0,
+        "y": 3.008032823006,
+        "predicted": 3.0080328230066185,
+        "residual": -6.186162693211372e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 181,
+        "t_s": 100.0,
+        "x": 100.0,
+        "y": 3.00808286175,
+        "predicted": 3.008082861750782,
+        "residual": -7.820410985459603e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 182,
+        "t_s": 101.0,
+        "x": 101.0,
+        "y": 3.006502114422,
+        "predicted": 3.0065021144273207,
+        "residual": -5.3206328232136e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 183,
+        "t_s": 102.0,
+        "x": 102.0,
+        "y": 3.006290868579,
+        "predicted": 3.0062908685839185,
+        "residual": -4.9182879990894435e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 184,
+        "t_s": 103.0,
+        "x": 103.0,
+        "y": 3.006140412779,
+        "predicted": 3.006140412783876,
+        "residual": -4.8756554349438375e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 185,
+        "t_s": 104.0,
+        "x": 104.0,
+        "y": 3.006021423201,
+        "predicted": 3.0060214232048863,
+        "residual": -3.886224675397898e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 186,
+        "t_s": 105.0,
+        "x": 105.0,
+        "y": 3.00592254161,
+        "predicted": 3.0059225416136117,
+        "residual": -3.6117775437105593e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 187,
+        "t_s": 106.0,
+        "x": 106.0,
+        "y": 3.005837942885,
+        "predicted": 3.0058379428889,
+        "residual": -3.89999144090325e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 188,
+        "t_s": 107.0,
+        "x": 107.0,
+        "y": 3.00576416669,
+        "predicted": 3.0057641666940356,
+        "residual": -4.035438649907519e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 189,
+        "t_s": 108.0,
+        "x": 108.0,
+        "y": 3.005698958454,
+        "predicted": 3.0056989584573355,
+        "residual": -3.3355540551838203e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 190,
+        "t_s": 109.0,
+        "x": 109.0,
+        "y": 3.005640752117,
+        "predicted": 3.0056407521207285,
+        "residual": -3.728573005901126e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 191,
+        "t_s": 110.0,
+        "x": 110.0,
+        "y": 3.005588407279,
+        "predicted": 3.005588407281821,
+        "residual": -2.821298750177448e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 192,
+        "t_s": 111.0,
+        "x": 111.0,
+        "y": 3.0055410626,
+        "predicted": 3.005541062602767,
+        "residual": -2.76711986657574e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 193,
+        "t_s": 112.0,
+        "x": 112.0,
+        "y": 3.005498048092,
+        "predicted": 3.0054980480952813,
+        "residual": -3.2813751715821127e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 194,
+        "t_s": 113.0,
+        "x": 113.0,
+        "y": 3.005458829661,
+        "predicted": 3.005458829664027,
+        "residual": -3.027356143547877e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 195,
+        "t_s": 114.0,
+        "x": 114.0,
+        "y": 3.005422972482,
+        "predicted": 3.0054229724847303,
+        "residual": -2.730260462158185e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 196,
+        "t_s": 115.0,
+        "x": 115.0,
+        "y": 3.005390115972,
+        "predicted": 3.005390115974105,
+        "residual": -2.105426943899147e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 197,
+        "t_s": 116.0,
+        "x": 116.0,
+        "y": 3.00535995621,
+        "predicted": 3.005359956212261,
+        "residual": -2.2608581673466688e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 198,
+        "t_s": 117.0,
+        "x": 117.0,
+        "y": 3.005332233327,
+        "predicted": 3.005332233329669,
+        "residual": -2.6689761511988763e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 199,
+        "t_s": 118.0,
+        "x": 118.0,
+        "y": 3.005306722294,
+        "predicted": 3.0053067222960137,
+        "residual": -2.013500477460184e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 200,
+        "t_s": 119.0,
+        "x": 119.0,
+        "y": 3.00528322609,
+        "predicted": 3.0052832260919353,
+        "residual": -1.935340776526573e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 201,
+        "t_s": 120.0,
+        "x": 120.0,
+        "y": 3.005261570577,
+        "predicted": 3.0052615705785355,
+        "residual": -1.5356604876615165e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 202,
+        "t_s": 121.0,
+        "x": 121.0,
+        "y": 3.005241600591,
+        "predicted": 3.005241600592691,
+        "residual": -1.6910917111090384e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 203,
+        "t_s": 122.0,
+        "x": 122.0,
+        "y": 3.005223176935,
+        "predicted": 3.005223176937029,
+        "residual": -2.029043599804936e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 204,
+        "t_s": 123.0,
+        "x": 123.0,
+        "y": 3.005206174027,
+        "predicted": 3.0052061740289338,
+        "residual": -1.9335644196871726e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 205,
+        "t_s": 124.0,
+        "x": 124.0,
+        "y": 3.005190478038,
+        "predicted": 3.0051904780391667,
+        "residual": -1.1666223542761145e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 206,
+        "t_s": 125.0,
+        "x": 125.0,
+        "y": 3.005175985396,
+        "predicted": 3.005175985397295,
+        "residual": -1.2949641359227826e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 207,
+        "t_s": 126.0,
+        "x": 126.0,
+        "y": 3.005162601573,
+        "predicted": 3.0051626015743396,
+        "residual": -1.3393730569077889e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 208,
+        "t_s": 127.0,
+        "x": 127.0,
+        "y": 3.005150240076,
+        "predicted": 3.005150240076918,
+        "residual": -9.179323967600794e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 209,
+        "t_s": 128.0,
+        "x": 128.0,
+        "y": 3.005138821603,
+        "predicted": 3.0051388216044144,
+        "residual": -1.4144241333724494e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 210,
+        "t_s": 129.0,
+        "x": 129.0,
+        "y": 3.005128273332,
+        "predicted": 3.0051282733332534,
+        "residual": -1.2532197501968767e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 211,
+        "t_s": 130.0,
+        "x": 130.0,
+        "y": 3.0051185283,
+        "predicted": 3.0051185283014905,
+        "residual": -1.4903633882568101e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 212,
+        "t_s": 131.0,
+        "x": 131.0,
+        "y": 3.005109524873,
+        "predicted": 3.005109524873638,
+        "residual": -6.377121053446899e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 213,
+        "t_s": 132.0,
+        "x": 132.0,
+        "y": 3.005101206269,
+        "predicted": 3.0051012062705444,
+        "residual": -1.5445422718585178e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 214,
+        "t_s": 133.0,
+        "x": 133.0,
+        "y": 3.005093520152,
+        "predicted": 3.005093520152775,
+        "residual": -7.749356711883593e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 215,
+        "t_s": 134.0,
+        "x": 134.0,
+        "y": 3.005086418248,
+        "predicted": 3.0050864182486006,
+        "residual": -6.004086117172847e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 216,
+        "t_s": 135.0,
+        "x": 135.0,
+        "y": 3.005079856019,
+        "predicted": 3.0050798560196945,
+        "residual": -6.945555242054979e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 217,
+        "t_s": 136.0,
+        "x": 136.0,
+        "y": 3.005073792358,
+        "predicted": 3.0050737923591146,
+        "residual": -1.1146639167236572e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 218,
+        "t_s": 137.0,
+        "x": 137.0,
+        "y": 3.005068189316,
+        "predicted": 3.0050681893172433,
+        "residual": -1.2434497875801753e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 219,
+        "t_s": 138.0,
+        "x": 138.0,
+        "y": 3.005063011851,
+        "predicted": 3.005063011852203,
+        "residual": -1.2030376694838196e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 220,
+        "t_s": 139.0,
+        "x": 139.0,
+        "y": 3.005058227601,
+        "predicted": 3.0050582276018973,
+        "residual": -8.975042931069765e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 221,
+        "t_s": 140.0,
+        "x": 140.0,
+        "y": 3.005053806675,
+        "predicted": 3.00505380667531,
+        "residual": -3.099742684753437e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 222,
+        "t_s": 141.0,
+        "x": 141.0,
+        "y": 3.00504972146,
+        "predicted": 3.0050497214610674,
+        "residual": -1.0675904604795505e-12
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 223,
+        "t_s": 142.0,
+        "x": 142.0,
+        "y": 3.005045946451,
+        "predicted": 3.0050459464515784,
+        "residual": -5.782041512247815e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 224,
+        "t_s": 143.0,
+        "x": 143.0,
+        "y": 3.005042458081,
+        "predicted": 3.0050424580812747,
+        "residual": -2.7489122089718876e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 225,
+        "t_s": 144.0,
+        "x": 144.0,
+        "y": 3.005039234577,
+        "predicted": 3.00503923457769,
+        "residual": -6.901146321069973e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 226,
+        "t_s": 145.0,
+        "x": 145.0,
+        "y": 3.005036255824,
+        "predicted": 3.0050362558242427,
+        "residual": -2.4291679778798425e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 227,
+        "t_s": 146.0,
+        "x": 146.0,
+        "y": 3.005033503233,
+        "predicted": 3.005033503233731,
+        "residual": -7.314149286230531e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 228,
+        "t_s": 147.0,
+        "x": 147.0,
+        "y": 3.005030959631,
+        "predicted": 3.00503095963165,
+        "residual": -6.497025140106416e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 229,
+        "t_s": 148.0,
+        "x": 148.0,
+        "y": 3.005028609148,
+        "predicted": 3.0050286091485128,
+        "residual": -5.129230373768223e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 230,
+        "t_s": 149.0,
+        "x": 149.0,
+        "y": 3.00502643712,
+        "predicted": 3.0050264371204745,
+        "residual": -4.742872761198669e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 231,
+        "t_s": 150.0,
+        "x": 150.0,
+        "y": 3.005024429997,
+        "predicted": 3.005024429997572,
+        "residual": -5.719869022868806e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 232,
+        "t_s": 151.0,
+        "x": 151.0,
+        "y": 3.005022575259,
+        "predicted": 3.0050225752589963,
+        "residual": 3.552713678800501e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 233,
+        "t_s": 152.0,
+        "x": 152.0,
+        "y": 3.005020861335,
+        "predicted": 3.0050208613348395,
+        "residual": 1.603162047558726e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 234,
+        "t_s": 153.0,
+        "x": 153.0,
+        "y": 3.005019277534,
+        "predicted": 3.005019277533817,
+        "residual": 1.829647544582258e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 235,
+        "t_s": 154.0,
+        "x": 154.0,
+        "y": 3.005017813976,
+        "predicted": 3.005017813976499,
+        "residual": -4.991562718714704e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 236,
+        "t_s": 155.0,
+        "x": 155.0,
+        "y": 3.005016461533,
+        "predicted": 3.005016461533627,
+        "residual": -6.266098750984384e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 237,
+        "t_s": 156.0,
+        "x": 156.0,
+        "y": 3.005015211769,
+        "predicted": 3.005015211769127,
+        "residual": -1.270095140171179e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 238,
+        "t_s": 157.0,
+        "x": 157.0,
+        "y": 3.005014056887,
+        "predicted": 3.0050140568874615,
+        "residual": -4.614086890342151e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 239,
+        "t_s": 158.0,
+        "x": 158.0,
+        "y": 3.005012989685,
+        "predicted": 3.005012989684978,
+        "residual": 2.1760371282653068e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 240,
+        "t_s": 159.0,
+        "x": 159.0,
+        "y": 3.005012003505,
+        "predicted": 3.0050120035049623,
+        "residual": 3.774758283725532e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 241,
+        "t_s": 160.0,
+        "x": 160.0,
+        "y": 3.005011092196,
+        "predicted": 3.005011092196104,
+        "residual": -1.0436096431476471e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 242,
+        "t_s": 161.0,
+        "x": 161.0,
+        "y": 3.005010250074,
+        "predicted": 3.005010250074122,
+        "residual": -1.2168044349891716e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 243,
+        "t_s": 162.0,
+        "x": 162.0,
+        "y": 3.005009471886,
+        "predicted": 3.0050094718862974,
+        "residual": -2.9753977059954195e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 244,
+        "t_s": 163.0,
+        "x": 163.0,
+        "y": 3.005008752779,
+        "predicted": 3.005008752778711,
+        "residual": 2.8910207561239076e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 245,
+        "t_s": 164.0,
+        "x": 164.0,
+        "y": 3.005008088266,
+        "predicted": 3.0050080882659604,
+        "residual": 3.952393967665557e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 246,
+        "t_s": 165.0,
+        "x": 165.0,
+        "y": 3.005007474203,
+        "predicted": 3.005007474203181,
+        "residual": -1.8118839761882555e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 247,
+        "t_s": 166.0,
+        "x": 166.0,
+        "y": 3.00500690676,
+        "predicted": 3.005006906760192,
+        "residual": -1.9229062786507711e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 248,
+        "t_s": 167.0,
+        "x": 167.0,
+        "y": 3.005006382397,
+        "predicted": 3.005006382397602,
+        "residual": -6.017408793468348e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 249,
+        "t_s": 168.0,
+        "x": 168.0,
+        "y": 3.005005897845,
+        "predicted": 3.005005897844733,
+        "residual": 2.6689761511988763e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 250,
+        "t_s": 169.0,
+        "x": 169.0,
+        "y": 3.005005450079,
+        "predicted": 3.00500545007922,
+        "residual": -2.19824158875781e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 251,
+        "t_s": 170.0,
+        "x": 170.0,
+        "y": 3.005005036308,
+        "predicted": 3.005005036308157,
+        "residual": -1.5720758028692217e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 252,
+        "t_s": 171.0,
+        "x": 171.0,
+        "y": 3.005004653951,
+        "predicted": 3.005004653950677,
+        "residual": 3.228528555609955e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 253,
+        "t_s": 172.0,
+        "x": 172.0,
+        "y": 3.005004300622,
+        "predicted": 3.005004300621853,
+        "residual": 1.4699352846037073e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 254,
+        "t_s": 173.0,
+        "x": 173.0,
+        "y": 3.005003974118,
+        "predicted": 3.005003974117823,
+        "residual": 1.7674750552032492e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 255,
+        "t_s": 174.0,
+        "x": 174.0,
+        "y": 3.005003672402,
+        "predicted": 3.0050036724020432,
+        "residual": -4.3076653355456074e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 256,
+        "t_s": 175.0,
+        "x": 175.0,
+        "y": 3.005003393593,
+        "predicted": 3.0050033935925833,
+        "residual": 4.1655567883935873e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 257,
+        "t_s": 176.0,
+        "x": 176.0,
+        "y": 3.00500313595,
+        "predicted": 3.0050031359503917,
+        "residual": -3.9168668308775523e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 258,
+        "t_s": 177.0,
+        "x": 177.0,
+        "y": 3.005002897868,
+        "predicted": 3.005002897868444,
+        "residual": -4.440892098500626e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 259,
+        "t_s": 178.0,
+        "x": 178.0,
+        "y": 3.005002677862,
+        "predicted": 3.0050026778617243,
+        "residual": 2.757793993168889e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 260,
+        "t_s": 179.0,
+        "x": 179.0,
+        "y": 3.005002474558,
+        "predicted": 3.005002474557956,
+        "residual": 4.39648317751562e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 261,
+        "t_s": 180.0,
+        "x": 180.0,
+        "y": 3.005002286689,
+        "predicted": 3.0050022866890487,
+        "residual": -4.884981308350689e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 262,
+        "t_s": 181.0,
+        "x": 181.0,
+        "y": 3.005002113083,
+        "predicted": 3.0050021130831843,
+        "residual": -1.8429702208777599e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 263,
+        "t_s": 182.0,
+        "x": 182.0,
+        "y": 3.005001952657,
+        "predicted": 3.0050019526575102,
+        "residual": -5.102585021177219e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 264,
+        "t_s": 183.0,
+        "x": 183.0,
+        "y": 3.005001804411,
+        "predicted": 3.0050018044113838,
+        "residual": -3.836930773104541e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 265,
+        "t_s": 184.0,
+        "x": 184.0,
+        "y": 3.00500166742,
+        "predicted": 3.005001667420131,
+        "residual": -1.3100631690576847e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 266,
+        "t_s": 185.0,
+        "x": 185.0,
+        "y": 3.005001540829,
+        "predicted": 3.00500154082928,
+        "residual": -2.802202914153895e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 267,
+        "t_s": 186.0,
+        "x": 186.0,
+        "y": 3.005001423849,
+        "predicted": 3.005001423849231,
+        "residual": -2.3092638912203256e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 268,
+        "t_s": 187.0,
+        "x": 187.0,
+        "y": 3.00500131575,
+        "predicted": 3.0050013157503286,
+        "residual": -3.2862601528904634e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 269,
+        "t_s": 188.0,
+        "x": 188.0,
+        "y": 3.005001215858,
+        "predicted": 3.0050012158583157,
+        "residual": -3.157474282033945e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 270,
+        "t_s": 189.0,
+        "x": 189.0,
+        "y": 3.00500112355,
+        "predicted": 3.005001123550123,
+        "residual": -1.2301271112846734e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 271,
+        "t_s": 190.0,
+        "x": 190.0,
+        "y": 3.00500103825,
+        "predicted": 3.005001038249986,
+        "residual": 1.4210854715202004e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 272,
+        "t_s": 191.0,
+        "x": 191.0,
+        "y": 3.005000959426,
+        "predicted": 3.005000959425851,
+        "residual": 1.4876988529977098e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 273,
+        "t_s": 192.0,
+        "x": 192.0,
+        "y": 3.005000886586,
+        "predicted": 3.0050008865860596,
+        "residual": -5.950795411990839e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 274,
+        "t_s": 193.0,
+        "x": 193.0,
+        "y": 3.005000819276,
+        "predicted": 3.0050008192762787,
+        "residual": -2.788880237858393e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 275,
+        "t_s": 194.0,
+        "x": 194.0,
+        "y": 3.005000757077,
+        "predicted": 3.0050007570766692,
+        "residual": 3.3084646133829665e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 276,
+        "t_s": 195.0,
+        "x": 195.0,
+        "y": 3.005000699599,
+        "predicted": 3.005000699599266,
+        "residual": -2.660094367001875e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 277,
+        "t_s": 196.0,
+        "x": 196.0,
+        "y": 3.005000646486,
+        "predicted": 3.005000646485558,
+        "residual": 4.4231285301066237e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 278,
+        "t_s": 197.0,
+        "x": 197.0,
+        "y": 3.005000597404,
+        "predicted": 3.005000597404252,
+        "residual": -2.5224267119483557e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 279,
+        "t_s": 198.0,
+        "x": 198.0,
+        "y": 3.005000552049,
+        "predicted": 3.005000552049209,
+        "residual": -2.0872192862952943e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 280,
+        "t_s": 199.0,
+        "x": 199.0,
+        "y": 3.005000510138,
+        "predicted": 3.005000510137529,
+        "residual": 4.711786516509164e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 281,
+        "t_s": 200.0,
+        "x": 200.0,
+        "y": 3.005000471408,
+        "predicted": 3.0050004714077914,
+        "residual": 2.0872192862952943e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 282,
+        "t_s": 201.0,
+        "x": 201.0,
+        "y": 3.005000435618,
+        "predicted": 3.005000435618423,
+        "residual": -4.2321701698710967e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 283,
+        "t_s": 202.0,
+        "x": 202.0,
+        "y": 3.005000402546,
+        "predicted": 3.0050004025461905,
+        "residual": -1.9051427102567686e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 284,
+        "t_s": 203.0,
+        "x": 203.0,
+        "y": 3.005000371985,
+        "predicted": 3.0050003719848077,
+        "residual": 1.9229062786507711e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 285,
+        "t_s": 204.0,
+        "x": 204.0,
+        "y": 3.005000343744,
+        "predicted": 3.0050003437436508,
+        "residual": 3.490541189421492e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 286,
+        "t_s": 205.0,
+        "x": 205.0,
+        "y": 3.005000317647,
+        "predicted": 3.005000317646568,
+        "residual": 4.3209880118411093e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 287,
+        "t_s": 206.0,
+        "x": 206.0,
+        "y": 3.005000293531,
+        "predicted": 3.005000293530781,
+        "residual": 2.1893598045608087e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 288,
+        "t_s": 207.0,
+        "x": 207.0,
+        "y": 3.005000271246,
+        "predicted": 3.0050002712458688,
+        "residual": 1.3145040611561853e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 289,
+        "t_s": 208.0,
+        "x": 208.0,
+        "y": 3.005000250653,
+        "predicted": 3.0050002506528313,
+        "residual": 1.687538997430238e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 290,
+        "t_s": 209.0,
+        "x": 209.0,
+        "y": 3.005000231623,
+        "predicted": 3.005000231623221,
+        "residual": -2.2115642650533118e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 291,
+        "t_s": 210.0,
+        "x": 210.0,
+        "y": 3.005000214038,
+        "predicted": 3.0050002140383425,
+        "residual": -3.423927807943983e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 292,
+        "t_s": 211.0,
+        "x": 211.0,
+        "y": 3.005000197789,
+        "predicted": 3.0050001977885112,
+        "residual": 4.889422200449189e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 293,
+        "t_s": 212.0,
+        "x": 212.0,
+        "y": 3.005000182772,
+        "predicted": 3.00500018277237,
+        "residual": -3.6992631180510216e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 294,
+        "t_s": 213.0,
+        "x": 213.0,
+        "y": 3.005000168896,
+        "predicted": 3.0050001688962573,
+        "residual": -2.5712765250318625e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 295,
+        "t_s": 214.0,
+        "x": 214.0,
+        "y": 3.005000156074,
+        "predicted": 3.0050001560736215,
+        "residual": 3.7836400679225335e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 296,
+        "t_s": 215.0,
+        "x": 215.0,
+        "y": 3.005000144224,
+        "predicted": 3.005000144224483,
+        "residual": -4.827249711070181e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 297,
+        "t_s": 216.0,
+        "x": 216.0,
+        "y": 3.005000133275,
+        "predicted": 3.0050001332749328,
+        "residual": 6.705747068735946e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 298,
+        "t_s": 217.0,
+        "x": 217.0,
+        "y": 3.005000123157,
+        "predicted": 3.005000123156675,
+        "residual": 3.2507330161024584e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 299,
+        "t_s": 218.0,
+        "x": 218.0,
+        "y": 3.005000113807,
+        "predicted": 3.005000113806597,
+        "residual": 4.0323300254385686e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 300,
+        "t_s": 219.0,
+        "x": 219.0,
+        "y": 3.005000105166,
+        "predicted": 3.0050001051663786,
+        "residual": -3.788080960021034e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 301,
+        "t_s": 220.0,
+        "x": 220.0,
+        "y": 3.005000097182,
+        "predicted": 3.005000097182127,
+        "residual": -1.270095140171179e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 302,
+        "t_s": 221.0,
+        "x": 221.0,
+        "y": 3.005000089804,
+        "predicted": 3.005000089804042,
+        "residual": -4.1744385725905886e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 303,
+        "t_s": 222.0,
+        "x": 222.0,
+        "y": 3.005000082986,
+        "predicted": 3.005000082986102,
+        "residual": -1.0169642905566434e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 304,
+        "t_s": 223.0,
+        "x": 223.0,
+        "y": 3.005000076686,
+        "predicted": 3.0050000766857816,
+        "residual": 2.184918912462308e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 305,
+        "t_s": 224.0,
+        "x": 224.0,
+        "y": 3.005000070864,
+        "predicted": 3.0050000708637827,
+        "residual": 2.1715962361668062e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 306,
+        "t_s": 225.0,
+        "x": 225.0,
+        "y": 3.005000065484,
+        "predicted": 3.0050000654837907,
+        "residual": 2.091660178393795e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 307,
+        "t_s": 226.0,
+        "x": 226.0,
+        "y": 3.005000060512,
+        "predicted": 3.005000060512249,
+        "residual": -2.4868995751603507e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 308,
+        "t_s": 227.0,
+        "x": 227.0,
+        "y": 3.005000055918,
+        "predicted": 3.005000055918148,
+        "residual": -1.4788170688007085e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 309,
+        "t_s": 228.0,
+        "x": 228.0,
+        "y": 3.005000051673,
+        "predicted": 3.0050000516728312,
+        "residual": 1.687538997430238e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 310,
+        "t_s": 229.0,
+        "x": 229.0,
+        "y": 3.00500004775,
+        "predicted": 3.0050000477498204,
+        "residual": 1.794120407794253e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 311,
+        "t_s": 230.0,
+        "x": 230.0,
+        "y": 3.005000044125,
+        "predicted": 3.0050000441246447,
+        "residual": 3.552713678800501e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 312,
+        "t_s": 231.0,
+        "x": 231.0,
+        "y": 3.005000040775,
+        "predicted": 3.0050000407746937,
+        "residual": 3.064215547965432e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 313,
+        "t_s": 232.0,
+        "x": 232.0,
+        "y": 3.005000037679,
+        "predicted": 3.0050000376790713,
+        "residual": -7.149836278586008e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 314,
+        "t_s": 233.0,
+        "x": 233.0,
+        "y": 3.005000034818,
+        "predicted": 3.005000034818469,
+        "residual": -4.689582056016661e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 315,
+        "t_s": 234.0,
+        "x": 234.0,
+        "y": 3.005000032175,
+        "predicted": 3.0050000321750443,
+        "residual": -4.440892098500626e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 316,
+        "t_s": 235.0,
+        "x": 235.0,
+        "y": 3.005000029732,
+        "predicted": 3.005000029732309,
+        "residual": -3.090860900556436e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 317,
+        "t_s": 236.0,
+        "x": 236.0,
+        "y": 3.005000027475,
+        "predicted": 3.005000027475026,
+        "residual": -2.6201263381153694e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 318,
+        "t_s": 237.0,
+        "x": 237.0,
+        "y": 3.005000025389,
+        "predicted": 3.005000025389117,
+        "residual": -1.1679546219056647e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 319,
+        "t_s": 238.0,
+        "x": 238.0,
+        "y": 3.005000023462,
+        "predicted": 3.0050000234615704,
+        "residual": 4.2943426592501055e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 320,
+        "t_s": 239.0,
+        "x": 239.0,
+        "y": 3.00500002168,
+        "predicted": 3.0050000216803636,
+        "residual": -3.637090628672013e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 321,
+        "t_s": 240.0,
+        "x": 240.0,
+        "y": 3.005000020034,
+        "predicted": 3.0050000200343865,
+        "residual": -3.863576125695545e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 322,
+        "t_s": 241.0,
+        "x": 241.0,
+        "y": 3.005000018513,
+        "predicted": 3.005000018513372,
+        "residual": -3.7214675785435247e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 323,
+        "t_s": 242.0,
+        "x": 242.0,
+        "y": 3.005000017108,
+        "predicted": 3.0050000171078333,
+        "residual": 1.6653345369377348e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 324,
+        "t_s": 243.0,
+        "x": 243.0,
+        "y": 3.005000015809,
+        "predicted": 3.0050000158090033,
+        "residual": -3.552713678800501e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 325,
+        "t_s": 244.0,
+        "x": 244.0,
+        "y": 3.005000014609,
+        "predicted": 3.0050000146087807,
+        "residual": 2.1938006966593093e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 326,
+        "t_s": 245.0,
+        "x": 245.0,
+        "y": 3.0050000135,
+        "predicted": 3.0050000134996795,
+        "residual": 3.206324095117452e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 327,
+        "t_s": 246.0,
+        "x": 246.0,
+        "y": 3.005000012475,
+        "predicted": 3.005000012474781,
+        "residual": 2.1893598045608087e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 328,
+        "t_s": 247.0,
+        "x": 247.0,
+        "y": 3.005000011528,
+        "predicted": 3.0050000115276934,
+        "residual": 3.064215547965432e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 329,
+        "t_s": 248.0,
+        "x": 248.0,
+        "y": 3.005000010653,
+        "predicted": 3.005000010652509,
+        "residual": 4.911626660941693e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 330,
+        "t_s": 249.0,
+        "x": 249.0,
+        "y": 3.005000009844,
+        "predicted": 3.0050000098437684,
+        "residual": 2.318145675417327e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 331,
+        "t_s": 250.0,
+        "x": 250.0,
+        "y": 3.005000009096,
+        "predicted": 3.0050000090964275,
+        "residual": -4.276579090856103e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 332,
+        "t_s": 251.0,
+        "x": 251.0,
+        "y": 3.005000008406,
+        "predicted": 3.0050000084058253,
+        "residual": 1.745270594710746e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 333,
+        "t_s": 252.0,
+        "x": 252.0,
+        "y": 3.005000007768,
+        "predicted": 3.005000007767653,
+        "residual": 3.468336728928989e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 334,
+        "t_s": 253.0,
+        "x": 253.0,
+        "y": 3.005000007178,
+        "predicted": 3.0050000071779315,
+        "residual": 6.838973831690964e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 335,
+        "t_s": 254.0,
+        "x": 254.0,
+        "y": 3.005000006633,
+        "predicted": 3.0050000066329816,
+        "residual": 1.8207657603852567e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 336,
+        "t_s": 255.0,
+        "x": 255.0,
+        "y": 3.005000006129,
+        "predicted": 3.0050000061294044,
+        "residual": -4.0456527017340704e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 337,
+        "t_s": 256.0,
+        "x": 256.0,
+        "y": 3.005000005664,
+        "predicted": 3.005000005664059,
+        "residual": -5.906386491005833e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 338,
+        "t_s": 257.0,
+        "x": 257.0,
+        "y": 3.005000005234,
+        "predicted": 3.0050000052340424,
+        "residual": -4.263256414560601e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 339,
+        "t_s": 258.0,
+        "x": 258.0,
+        "y": 3.005000004837,
+        "predicted": 3.0050000048366727,
+        "residual": 3.2729374765949615e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 340,
+        "t_s": 259.0,
+        "x": 259.0,
+        "y": 3.005000004469,
+        "predicted": 3.005000004469472,
+        "residual": -4.716227408607665e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 341,
+        "t_s": 260.0,
+        "x": 260.0,
+        "y": 3.00500000413,
+        "predicted": 3.0050000041301486,
+        "residual": -1.4876988529977098e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 342,
+        "t_s": 261.0,
+        "x": 261.0,
+        "y": 3.005000003817,
+        "predicted": 3.005000003816587,
+        "residual": 4.1300296516055823e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 343,
+        "t_s": 262.0,
+        "x": 262.0,
+        "y": 3.005000003527,
+        "predicted": 3.005000003526831,
+        "residual": 1.687538997430238e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 344,
+        "t_s": 263.0,
+        "x": 263.0,
+        "y": 3.005000003259,
+        "predicted": 3.0050000032590733,
+        "residual": -7.327471962526033e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 345,
+        "t_s": 264.0,
+        "x": 264.0,
+        "y": 3.005000003012,
+        "predicted": 3.0050000030116437,
+        "residual": 3.561595462997502e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 346,
+        "t_s": 265.0,
+        "x": 265.0,
+        "y": 3.005000002783,
+        "predicted": 3.005000002782999,
+        "residual": 8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 347,
+        "t_s": 266.0,
+        "x": 266.0,
+        "y": 3.005000002572,
+        "predicted": 3.0050000025717134,
+        "residual": 2.864375403532904e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 348,
+        "t_s": 267.0,
+        "x": 267.0,
+        "y": 3.005000002376,
+        "predicted": 3.0050000023764682,
+        "residual": -4.68070027181966e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 349,
+        "t_s": 268.0,
+        "x": 268.0,
+        "y": 3.005000002196,
+        "predicted": 3.0050000021960463,
+        "residual": -4.618527782440651e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 350,
+        "t_s": 269.0,
+        "x": 269.0,
+        "y": 3.005000002029,
+        "predicted": 3.0050000020293224,
+        "residual": -3.2240876635114546e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 351,
+        "t_s": 270.0,
+        "x": 270.0,
+        "y": 3.005000001875,
+        "predicted": 3.005000001875256,
+        "residual": -2.5579538487363607e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 352,
+        "t_s": 271.0,
+        "x": 271.0,
+        "y": 3.005000001733,
+        "predicted": 3.0050000017328857,
+        "residual": 1.141309269314661e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 353,
+        "t_s": 272.0,
+        "x": 272.0,
+        "y": 3.005000001601,
+        "predicted": 3.0050000016013247,
+        "residual": -3.2462921240039577e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 354,
+        "t_s": 273.0,
+        "x": 273.0,
+        "y": 3.00500000148,
+        "predicted": 3.0050000014797518,
+        "residual": 2.48245868306185e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 355,
+        "t_s": 274.0,
+        "x": 274.0,
+        "y": 3.005000001367,
+        "predicted": 3.0050000013674087,
+        "residual": -4.085620730620576e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 356,
+        "t_s": 275.0,
+        "x": 275.0,
+        "y": 3.005000001264,
+        "predicted": 3.005000001263595,
+        "residual": 4.050093593832571e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 357,
+        "t_s": 276.0,
+        "x": 276.0,
+        "y": 3.005000001168,
+        "predicted": 3.0050000011676627,
+        "residual": 3.3706371027619753e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 358,
+        "t_s": 277.0,
+        "x": 277.0,
+        "y": 3.005000001079,
+        "predicted": 3.005000001079013,
+        "residual": -1.3322676295501878e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 359,
+        "t_s": 278.0,
+        "x": 278.0,
+        "y": 3.005000000997,
+        "predicted": 3.0050000009970943,
+        "residual": -9.414691248821327e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 360,
+        "t_s": 279.0,
+        "x": 279.0,
+        "y": 3.005000000921,
+        "predicted": 3.005000000921395,
+        "residual": -3.9479530755670567e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 361,
+        "t_s": 280.0,
+        "x": 280.0,
+        "y": 3.005000000851,
+        "predicted": 3.0050000008514424,
+        "residual": -4.4231285301066237e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 362,
+        "t_s": 281.0,
+        "x": 281.0,
+        "y": 3.005000000787,
+        "predicted": 3.0050000007868007,
+        "residual": 1.9939605522267811e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 363,
+        "t_s": 282.0,
+        "x": 282.0,
+        "y": 3.005000000727,
+        "predicted": 3.0050000007270667,
+        "residual": -6.661338147750939e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 364,
+        "t_s": 283.0,
+        "x": 283.0,
+        "y": 3.005000000672,
+        "predicted": 3.005000000671868,
+        "residual": 1.3233858453531866e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 365,
+        "t_s": 284.0,
+        "x": 284.0,
+        "y": 3.005000000621,
+        "predicted": 3.0050000006208593,
+        "residual": 1.4077627952246985e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 366,
+        "t_s": 285.0,
+        "x": 285.0,
+        "y": 3.005000000574,
+        "predicted": 3.0050000005737236,
+        "residual": 2.7622348852673895e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 367,
+        "t_s": 286.0,
+        "x": 286.0,
+        "y": 3.00500000053,
+        "predicted": 3.0050000005301665,
+        "residual": -1.6653345369377348e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 368,
+        "t_s": 287.0,
+        "x": 287.0,
+        "y": 3.00500000049,
+        "predicted": 3.005000000489916,
+        "residual": 8.393286066166183e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 369,
+        "t_s": 288.0,
+        "x": 288.0,
+        "y": 3.005000000453,
+        "predicted": 3.0050000004527213,
+        "residual": 2.788880237858393e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 370,
+        "t_s": 289.0,
+        "x": 289.0,
+        "y": 3.005000000418,
+        "predicted": 3.0050000004183506,
+        "residual": -3.503863865716994e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 371,
+        "t_s": 290.0,
+        "x": 290.0,
+        "y": 3.005000000387,
+        "predicted": 3.0050000003865893,
+        "residual": 4.107825191113079e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 372,
+        "t_s": 291.0,
+        "x": 291.0,
+        "y": 3.005000000357,
+        "predicted": 3.0050000003572395,
+        "residual": -2.3936408410918375e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 373,
+        "t_s": 292.0,
+        "x": 292.0,
+        "y": 3.00500000033,
+        "predicted": 3.005000000330118,
+        "residual": -1.1812772982011666e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 374,
+        "t_s": 293.0,
+        "x": 293.0,
+        "y": 3.005000000305,
+        "predicted": 3.0050000003050554,
+        "residual": -5.551115123125783e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 375,
+        "t_s": 294.0,
+        "x": 294.0,
+        "y": 3.005000000282,
+        "predicted": 3.0050000002818953,
+        "residual": 1.0480505352461478e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 376,
+        "t_s": 295.0,
+        "x": 295.0,
+        "y": 3.00500000026,
+        "predicted": 3.0050000002604937,
+        "residual": -4.938272013532696e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 377,
+        "t_s": 296.0,
+        "x": 296.0,
+        "y": 3.005000000241,
+        "predicted": 3.005000000240717,
+        "residual": 2.828848266744899e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 378,
+        "t_s": 297.0,
+        "x": 297.0,
+        "y": 3.005000000222,
+        "predicted": 3.005000000222442,
+        "residual": -4.418687638008123e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 379,
+        "t_s": 298.0,
+        "x": 298.0,
+        "y": 3.005000000206,
+        "predicted": 3.005000000205554,
+        "residual": 4.4586556668946287e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 380,
+        "t_s": 299.0,
+        "x": 299.0,
+        "y": 3.00500000019,
+        "predicted": 3.0050000001899484,
+        "residual": 5.1514348342607263e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 381,
+        "t_s": 300.0,
+        "x": 300.0,
+        "y": 3.005000000176,
+        "predicted": 3.0050000001755275,
+        "residual": 4.725109192804666e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 382,
+        "t_s": 301.0,
+        "x": 301.0,
+        "y": 3.005000000162,
+        "predicted": 3.0050000001622013,
+        "residual": -2.0117241206207837e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 383,
+        "t_s": 302.0,
+        "x": 302.0,
+        "y": 3.00500000015,
+        "predicted": 3.005000000149887,
+        "residual": 1.127986593019159e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 384,
+        "t_s": 303.0,
+        "x": 303.0,
+        "y": 3.005000000139,
+        "predicted": 3.0050000001385073,
+        "residual": 4.924949337237194e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 385,
+        "t_s": 304.0,
+        "x": 304.0,
+        "y": 3.005000000128,
+        "predicted": 3.0050000001279917,
+        "residual": 8.43769498715119e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 386,
+        "t_s": 305.0,
+        "x": 305.0,
+        "y": 3.005000000118,
+        "predicted": 3.0050000001182746,
+        "residual": -2.744471316873387e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 387,
+        "t_s": 306.0,
+        "x": 306.0,
+        "y": 3.005000000109,
+        "predicted": 3.005000000109295,
+        "residual": -2.9531932455029164e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 388,
+        "t_s": 307.0,
+        "x": 307.0,
+        "y": 3.005000000101,
+        "predicted": 3.0050000001009978,
+        "residual": 2.220446049250313e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 389,
+        "t_s": 308.0,
+        "x": 308.0,
+        "y": 3.005000000093,
+        "predicted": 3.0050000000933297,
+        "residual": -3.2951419370874646e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 390,
+        "t_s": 309.0,
+        "x": 309.0,
+        "y": 3.005000000086,
+        "predicted": 3.0050000000862442,
+        "residual": -2.4424906541753444e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 391,
+        "t_s": 310.0,
+        "x": 310.0,
+        "y": 3.00500000008,
+        "predicted": 3.0050000000796966,
+        "residual": 3.0331293032759277e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 392,
+        "t_s": 311.0,
+        "x": 311.0,
+        "y": 3.005000000074,
+        "predicted": 3.005000000073646,
+        "residual": 3.539391002504999e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 393,
+        "t_s": 312.0,
+        "x": 312.0,
+        "y": 3.005000000068,
+        "predicted": 3.005000000068055,
+        "residual": -5.46229728115577e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 394,
+        "t_s": 313.0,
+        "x": 313.0,
+        "y": 3.005000000063,
+        "predicted": 3.005000000062888,
+        "residual": 1.1235457009206584e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 395,
+        "t_s": 314.0,
+        "x": 314.0,
+        "y": 3.005000000058,
+        "predicted": 3.0050000000581134,
+        "residual": -1.1324274851176597e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 396,
+        "t_s": 315.0,
+        "x": 315.0,
+        "y": 3.005000000054,
+        "predicted": 3.0050000000537014,
+        "residual": 2.984279490192421e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 397,
+        "t_s": 316.0,
+        "x": 316.0,
+        "y": 3.00500000005,
+        "predicted": 3.0050000000496246,
+        "residual": 3.752553823233029e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 398,
+        "t_s": 317.0,
+        "x": 317.0,
+        "y": 3.005000000046,
+        "predicted": 3.005000000045857,
+        "residual": 1.4299672557172016e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 399,
+        "t_s": 318.0,
+        "x": 318.0,
+        "y": 3.005000000042,
+        "predicted": 3.0050000000423753,
+        "residual": -3.752553823233029e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 400,
+        "t_s": 319.0,
+        "x": 319.0,
+        "y": 3.005000000039,
+        "predicted": 3.0050000000391583,
+        "residual": -1.5853984791647235e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 401,
+        "t_s": 320.0,
+        "x": 320.0,
+        "y": 3.005000000036,
+        "predicted": 3.0050000000361856,
+        "residual": -1.8562928971732617e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 402,
+        "t_s": 321.0,
+        "x": 321.0,
+        "y": 3.005000000033,
+        "predicted": 3.005000000033438,
+        "residual": -4.3787196091216174e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 403,
+        "t_s": 322.0,
+        "x": 322.0,
+        "y": 3.005000000031,
+        "predicted": 3.0050000000308996,
+        "residual": 1.0036416142611415e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 404,
+        "t_s": 323.0,
+        "x": 323.0,
+        "y": 3.005000000029,
+        "predicted": 3.0050000000285535,
+        "residual": 4.4630965589931293e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 405,
+        "t_s": 324.0,
+        "x": 324.0,
+        "y": 3.005000000026,
+        "predicted": 3.005000000026386,
+        "residual": -3.859135233597044e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 406,
+        "t_s": 325.0,
+        "x": 325.0,
+        "y": 3.005000000024,
+        "predicted": 3.0050000000243826,
+        "residual": -3.82804898890754e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 407,
+        "t_s": 326.0,
+        "x": 326.0,
+        "y": 3.005000000023,
+        "predicted": 3.0050000000225316,
+        "residual": 4.685141163918161e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 408,
+        "t_s": 327.0,
+        "x": 327.0,
+        "y": 3.005000000021,
+        "predicted": 3.005000000020821,
+        "residual": 1.7896795156957523e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 409,
+        "t_s": 328.0,
+        "x": 328.0,
+        "y": 3.005000000019,
+        "predicted": 3.00500000001924,
+        "residual": -2.402522625288839e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 410,
+        "t_s": 329.0,
+        "x": 329.0,
+        "y": 3.005000000018,
+        "predicted": 3.0050000000177794,
+        "residual": 2.2071233729548112e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 411,
+        "t_s": 330.0,
+        "x": 330.0,
+        "y": 3.005000000016,
+        "predicted": 3.0050000000164294,
+        "residual": -4.2943426592501055e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 412,
+        "t_s": 331.0,
+        "x": 331.0,
+        "y": 3.005000000015,
+        "predicted": 3.0050000000151824,
+        "residual": -1.8252066524837574e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 413,
+        "t_s": 332.0,
+        "x": 332.0,
+        "y": 3.005000000014,
+        "predicted": 3.0050000000140296,
+        "residual": -2.9753977059954195e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 414,
+        "t_s": 333.0,
+        "x": 333.0,
+        "y": 3.005000000013,
+        "predicted": 3.0050000000129646,
+        "residual": 3.552713678800501e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 415,
+        "t_s": 334.0,
+        "x": 334.0,
+        "y": 3.005000000012,
+        "predicted": 3.00500000001198,
+        "residual": 1.9984014443252818e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 416,
+        "t_s": 335.0,
+        "x": 335.0,
+        "y": 3.005000000011,
+        "predicted": 3.0050000000110706,
+        "residual": -7.061018436615996e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 417,
+        "t_s": 336.0,
+        "x": 336.0,
+        "y": 3.00500000001,
+        "predicted": 3.00500000001023,
+        "residual": -2.3003821070233244e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 418,
+        "t_s": 337.0,
+        "x": 337.0,
+        "y": 3.005000000009,
+        "predicted": 3.0050000000094537,
+        "residual": -4.53859172466764e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 419,
+        "t_s": 338.0,
+        "x": 338.0,
+        "y": 3.005000000009,
+        "predicted": 3.0050000000087356,
+        "residual": 2.6423307986078726e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 420,
+        "t_s": 339.0,
+        "x": 339.0,
+        "y": 3.005000000008,
+        "predicted": 3.0050000000080725,
+        "residual": -7.238654120556021e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 421,
+        "t_s": 340.0,
+        "x": 340.0,
+        "y": 3.005000000007,
+        "predicted": 3.0050000000074597,
+        "residual": -4.596323321948148e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 422,
+        "t_s": 341.0,
+        "x": 341.0,
+        "y": 3.005000000007,
+        "predicted": 3.0050000000068935,
+        "residual": 1.0658141036401503e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 423,
+        "t_s": 342.0,
+        "x": 342.0,
+        "y": 3.005000000006,
+        "predicted": 3.00500000000637,
+        "residual": -3.6992631180510216e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 424,
+        "t_s": 343.0,
+        "x": 343.0,
+        "y": 3.005000000006,
+        "predicted": 3.0050000000058863,
+        "residual": 1.1368683772161603e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 425,
+        "t_s": 344.0,
+        "x": 344.0,
+        "y": 3.005000000005,
+        "predicted": 3.0050000000054395,
+        "residual": -4.39648317751562e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 426,
+        "t_s": 345.0,
+        "x": 345.0,
+        "y": 3.005000000005,
+        "predicted": 3.0050000000050265,
+        "residual": -2.6645352591003757e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 427,
+        "t_s": 346.0,
+        "x": 346.0,
+        "y": 3.005000000005,
+        "predicted": 3.005000000004645,
+        "residual": 3.5482727867020003e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 428,
+        "t_s": 347.0,
+        "x": 347.0,
+        "y": 3.005000000004,
+        "predicted": 3.005000000004292,
+        "residual": -2.922107000813412e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 429,
+        "t_s": 348.0,
+        "x": 348.0,
+        "y": 3.005000000004,
+        "predicted": 3.0050000000039665,
+        "residual": 3.3306690738754696e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 430,
+        "t_s": 349.0,
+        "x": 349.0,
+        "y": 3.005000000004,
+        "predicted": 3.0050000000036654,
+        "residual": 3.3439917501709715e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 431,
+        "t_s": 350.0,
+        "x": 350.0,
+        "y": 3.005000000003,
+        "predicted": 3.005000000003387,
+        "residual": -3.8680170177940454e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 432,
+        "t_s": 351.0,
+        "x": 351.0,
+        "y": 3.005000000003,
+        "predicted": 3.00500000000313,
+        "residual": -1.2967404927621828e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 433,
+        "t_s": 352.0,
+        "x": 352.0,
+        "y": 3.005000000003,
+        "predicted": 3.0050000000028922,
+        "residual": 1.0791367799356522e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 434,
+        "t_s": 353.0,
+        "x": 353.0,
+        "y": 3.005000000003,
+        "predicted": 3.0050000000026724,
+        "residual": 3.277378368693462e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 435,
+        "t_s": 354.0,
+        "x": 354.0,
+        "y": 3.005000000002,
+        "predicted": 3.0050000000024695,
+        "residual": -4.694022948115162e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 436,
+        "t_s": 355.0,
+        "x": 355.0,
+        "y": 3.005000000002,
+        "predicted": 3.005000000002282,
+        "residual": -2.8199664825478976e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 437,
+        "t_s": 356.0,
+        "x": 356.0,
+        "y": 3.005000000002,
+        "predicted": 3.005000000002109,
+        "residual": -1.0880185641326534e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 438,
+        "t_s": 357.0,
+        "x": 357.0,
+        "y": 3.005000000002,
+        "predicted": 3.0050000000019486,
+        "residual": 5.1514348342607263e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 439,
+        "t_s": 358.0,
+        "x": 358.0,
+        "y": 3.005000000002,
+        "predicted": 3.0050000000018007,
+        "residual": 1.9939605522267811e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 440,
+        "t_s": 359.0,
+        "x": 359.0,
+        "y": 3.005000000002,
+        "predicted": 3.005000000001664,
+        "residual": 3.361755318564974e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 441,
+        "t_s": 360.0,
+        "x": 360.0,
+        "y": 3.005000000002,
+        "predicted": 3.0050000000015378,
+        "residual": 4.622968674539152e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 442,
+        "t_s": 361.0,
+        "x": 361.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000001421,
+        "residual": -4.2099657093785936e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 443,
+        "t_s": 362.0,
+        "x": 362.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000001313,
+        "residual": -3.1308289294429414e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 444,
+        "t_s": 363.0,
+        "x": 363.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000012136,
+        "residual": -2.1360690993788012e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 445,
+        "t_s": 364.0,
+        "x": 364.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000001121,
+        "residual": -1.212363542890671e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 446,
+        "t_s": 365.0,
+        "x": 365.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000001036,
+        "residual": -3.597122599785507e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 447,
+        "t_s": 366.0,
+        "x": 366.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000009573,
+        "residual": 4.263256414560601e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 448,
+        "t_s": 367.0,
+        "x": 367.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000000885,
+        "residual": 1.1501910535116622e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 449,
+        "t_s": 368.0,
+        "x": 368.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000008175,
+        "residual": 1.8252066524837574e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 450,
+        "t_s": 369.0,
+        "x": 369.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000007553,
+        "residual": 2.446931546273845e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 451,
+        "t_s": 370.0,
+        "x": 370.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000000698,
+        "residual": 3.019806626980426e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 452,
+        "t_s": 371.0,
+        "x": 371.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000000645,
+        "residual": 3.5482727867020003e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 453,
+        "t_s": 372.0,
+        "x": 372.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000005963,
+        "residual": 4.036770917537069e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 454,
+        "t_s": 373.0,
+        "x": 373.0,
+        "y": 3.005000000001,
+        "predicted": 3.005000000000551,
+        "residual": 4.489741911584133e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 455,
+        "t_s": 374.0,
+        "x": 374.0,
+        "y": 3.005000000001,
+        "predicted": 3.0050000000005093,
+        "residual": 4.907185768843192e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 456,
+        "t_s": 375.0,
+        "x": 375.0,
+        "y": 3.005,
+        "predicted": 3.00500000000047,
+        "residual": -4.702904732312163e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 457,
+        "t_s": 376.0,
+        "x": 376.0,
+        "y": 3.005,
+        "predicted": 3.0050000000004347,
+        "residual": -4.347633364432113e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 458,
+        "t_s": 377.0,
+        "x": 377.0,
+        "y": 3.005,
+        "predicted": 3.005000000000402,
+        "residual": -4.0190073491430667e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 459,
+        "t_s": 378.0,
+        "x": 378.0,
+        "y": 3.005,
+        "predicted": 3.005000000000371,
+        "residual": -3.7125857943465235e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 460,
+        "t_s": 379.0,
+        "x": 379.0,
+        "y": 3.005,
+        "predicted": 3.005000000000343,
+        "residual": -3.432809592140984e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 461,
+        "t_s": 380.0,
+        "x": 380.0,
+        "y": 3.005,
+        "predicted": 3.005000000000317,
+        "residual": -3.170796958329447e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 462,
+        "t_s": 381.0,
+        "x": 381.0,
+        "y": 3.005,
+        "predicted": 3.005000000000293,
+        "residual": -2.9309887850104133e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 463,
+        "t_s": 382.0,
+        "x": 382.0,
+        "y": 3.005,
+        "predicted": 3.005000000000271,
+        "residual": -2.708944180085382e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 464,
+        "t_s": 383.0,
+        "x": 383.0,
+        "y": 3.005,
+        "predicted": 3.00500000000025,
+        "residual": -2.5002222514558525e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 465,
+        "t_s": 384.0,
+        "x": 384.0,
+        "y": 3.005,
+        "predicted": 3.0050000000002313,
+        "residual": -2.313704783318826e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 466,
+        "t_s": 385.0,
+        "x": 385.0,
+        "y": 3.005,
+        "predicted": 3.0050000000002135,
+        "residual": -2.1360690993788012e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 467,
+        "t_s": 386.0,
+        "x": 386.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001975,
+        "residual": -1.9761969838327786e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 468,
+        "t_s": 387.0,
+        "x": 387.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001824,
+        "residual": -1.8252066524837574e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 469,
+        "t_s": 388.0,
+        "x": 388.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001686,
+        "residual": -1.687538997430238e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 470,
+        "t_s": 389.0,
+        "x": 389.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001558,
+        "residual": -1.5587531265737198e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 471,
+        "t_s": 390.0,
+        "x": 390.0,
+        "y": 3.005,
+        "predicted": 3.005000000000144,
+        "residual": -1.438849039914203e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 472,
+        "t_s": 391.0,
+        "x": 391.0,
+        "y": 3.005,
+        "predicted": 3.005000000000133,
+        "residual": -1.3322676295501878e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 473,
+        "t_s": 392.0,
+        "x": 392.0,
+        "y": 3.005,
+        "predicted": 3.005000000000123,
+        "residual": -1.2301271112846734e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 474,
+        "t_s": 393.0,
+        "x": 393.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001136,
+        "residual": -1.1368683772161603e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 475,
+        "t_s": 394.0,
+        "x": 394.0,
+        "y": 3.005,
+        "predicted": 3.0050000000001047,
+        "residual": -1.0480505352461478e-13
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 476,
+        "t_s": 395.0,
+        "x": 395.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000967,
+        "residual": -9.681144774731365e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 477,
+        "t_s": 396.0,
+        "x": 396.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000896,
+        "residual": -8.970602038971265e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 478,
+        "t_s": 397.0,
+        "x": 397.0,
+        "y": 3.005,
+        "predicted": 3.005000000000083,
+        "residual": -8.304468224196171e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 479,
+        "t_s": 398.0,
+        "x": 398.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000763,
+        "residual": -7.638334409421077e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 480,
+        "t_s": 399.0,
+        "x": 399.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000705,
+        "residual": -7.061018436615996e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 481,
+        "t_s": 400.0,
+        "x": 400.0,
+        "y": 3.005,
+        "predicted": 3.005000000000065,
+        "residual": -6.52811138479592e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 482,
+        "t_s": 401.0,
+        "x": 401.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000603,
+        "residual": -6.039613253960852e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 483,
+        "t_s": 402.0,
+        "x": 402.0,
+        "y": 3.005,
+        "predicted": 3.005000000000056,
+        "residual": -5.595524044110789e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 484,
+        "t_s": 403.0,
+        "x": 403.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000514,
+        "residual": -5.1514348342607263e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 485,
+        "t_s": 404.0,
+        "x": 404.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000474,
+        "residual": -4.75175454539567e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 486,
+        "t_s": 405.0,
+        "x": 405.0,
+        "y": 3.005,
+        "predicted": 3.005000000000044,
+        "residual": -4.39648317751562e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 487,
+        "t_s": 406.0,
+        "x": 406.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000407,
+        "residual": -4.085620730620576e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 488,
+        "t_s": 407.0,
+        "x": 407.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000376,
+        "residual": -3.774758283725532e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 489,
+        "t_s": 408.0,
+        "x": 408.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000345,
+        "residual": -3.4638958368304884e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 490,
+        "t_s": 409.0,
+        "x": 409.0,
+        "y": 3.005,
+        "predicted": 3.005000000000032,
+        "residual": -3.197442310920451e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 491,
+        "t_s": 410.0,
+        "x": 410.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000296,
+        "residual": -2.9753977059954195e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 492,
+        "t_s": 411.0,
+        "x": 411.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000274,
+        "residual": -2.7533531010703882e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 493,
+        "t_s": 412.0,
+        "x": 412.0,
+        "y": 3.005,
+        "predicted": 3.005000000000025,
+        "residual": -2.531308496145357e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 494,
+        "t_s": 413.0,
+        "x": 413.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000234,
+        "residual": -2.353672812205332e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 495,
+        "t_s": 414.0,
+        "x": 414.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000217,
+        "residual": -2.1760371282653068e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 496,
+        "t_s": 415.0,
+        "x": 415.0,
+        "y": 3.005,
+        "predicted": 3.00500000000002,
+        "residual": -1.9984014443252818e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 497,
+        "t_s": 416.0,
+        "x": 416.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000185,
+        "residual": -1.865174681370263e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 498,
+        "t_s": 417.0,
+        "x": 417.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000168,
+        "residual": -1.687538997430238e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 499,
+        "t_s": 418.0,
+        "x": 418.0,
+        "y": 3.005,
+        "predicted": 3.005000000000016,
+        "residual": -1.5987211554602254e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 500,
+        "t_s": 419.0,
+        "x": 419.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000145,
+        "residual": -1.4654943925052066e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 501,
+        "t_s": 420.0,
+        "x": 420.0,
+        "y": 3.005,
+        "predicted": 3.005000000000013,
+        "residual": -1.3322676295501878e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 502,
+        "t_s": 421.0,
+        "x": 421.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000123,
+        "residual": -1.2434497875801753e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 503,
+        "t_s": 422.0,
+        "x": 422.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000114,
+        "residual": -1.1546319456101628e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 504,
+        "t_s": 423.0,
+        "x": 423.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000106,
+        "residual": -1.0658141036401503e-14
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 505,
+        "t_s": 424.0,
+        "x": 424.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000097,
+        "residual": -9.769962616701378e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 506,
+        "t_s": 425.0,
+        "x": 425.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000088,
+        "residual": -8.881784197001252e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 507,
+        "t_s": 426.0,
+        "x": 426.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000083,
+        "residual": -8.43769498715119e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 508,
+        "t_s": 427.0,
+        "x": 427.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000074,
+        "residual": -7.549516567451064e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 509,
+        "t_s": 428.0,
+        "x": 428.0,
+        "y": 3.005,
+        "predicted": 3.005000000000007,
+        "residual": -7.105427357601002e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 510,
+        "t_s": 429.0,
+        "x": 429.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000066,
+        "residual": -6.661338147750939e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 511,
+        "t_s": 430.0,
+        "x": 430.0,
+        "y": 3.005,
+        "predicted": 3.005000000000006,
+        "residual": -6.217248937900877e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 512,
+        "t_s": 431.0,
+        "x": 431.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000057,
+        "residual": -5.773159728050814e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 513,
+        "t_s": 432.0,
+        "x": 432.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000052,
+        "residual": -5.329070518200751e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 514,
+        "t_s": 433.0,
+        "x": 433.0,
+        "y": 3.005,
+        "predicted": 3.005000000000005,
+        "residual": -4.884981308350689e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 515,
+        "t_s": 434.0,
+        "x": 434.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000043,
+        "residual": -4.440892098500626e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 516,
+        "t_s": 435.0,
+        "x": 435.0,
+        "y": 3.005,
+        "predicted": 3.005000000000004,
+        "residual": -3.9968028886505635e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 517,
+        "t_s": 436.0,
+        "x": 436.0,
+        "y": 3.005,
+        "predicted": 3.005000000000004,
+        "residual": -3.9968028886505635e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 518,
+        "t_s": 437.0,
+        "x": 437.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000034,
+        "residual": -3.552713678800501e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 519,
+        "t_s": 438.0,
+        "x": 438.0,
+        "y": 3.005,
+        "predicted": 3.005000000000003,
+        "residual": -3.1086244689504383e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 520,
+        "t_s": 439.0,
+        "x": 439.0,
+        "y": 3.005,
+        "predicted": 3.005000000000003,
+        "residual": -3.1086244689504383e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 521,
+        "t_s": 440.0,
+        "x": 440.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000026,
+        "residual": -2.6645352591003757e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 522,
+        "t_s": 441.0,
+        "x": 441.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000026,
+        "residual": -2.6645352591003757e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 523,
+        "t_s": 442.0,
+        "x": 442.0,
+        "y": 3.005,
+        "predicted": 3.005000000000002,
+        "residual": -2.220446049250313e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 524,
+        "t_s": 443.0,
+        "x": 443.0,
+        "y": 3.005,
+        "predicted": 3.005000000000002,
+        "residual": -2.220446049250313e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 525,
+        "t_s": 444.0,
+        "x": 444.0,
+        "y": 3.005,
+        "predicted": 3.005000000000002,
+        "residual": -2.220446049250313e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 526,
+        "t_s": 445.0,
+        "x": 445.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000017,
+        "residual": -1.7763568394002505e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 527,
+        "t_s": 446.0,
+        "x": 446.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000017,
+        "residual": -1.7763568394002505e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 528,
+        "t_s": 447.0,
+        "x": 447.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000017,
+        "residual": -1.7763568394002505e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 529,
+        "t_s": 448.0,
+        "x": 448.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000012,
+        "residual": -1.3322676295501878e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 530,
+        "t_s": 449.0,
+        "x": 449.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000012,
+        "residual": -1.3322676295501878e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 531,
+        "t_s": 450.0,
+        "x": 450.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000012,
+        "residual": -1.3322676295501878e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 532,
+        "t_s": 451.0,
+        "x": 451.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000012,
+        "residual": -1.3322676295501878e-15
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 533,
+        "t_s": 452.0,
+        "x": 452.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 534,
+        "t_s": 453.0,
+        "x": 453.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 535,
+        "t_s": 454.0,
+        "x": 454.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 536,
+        "t_s": 455.0,
+        "x": 455.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 537,
+        "t_s": 456.0,
+        "x": 456.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 538,
+        "t_s": 457.0,
+        "x": 457.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 539,
+        "t_s": 458.0,
+        "x": 458.0,
+        "y": 3.005,
+        "predicted": 3.005000000000001,
+        "residual": -8.881784197001252e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 540,
+        "t_s": 459.0,
+        "x": 459.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 541,
+        "t_s": 460.0,
+        "x": 460.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 542,
+        "t_s": 461.0,
+        "x": 461.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 543,
+        "t_s": 462.0,
+        "x": 462.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 544,
+        "t_s": 463.0,
+        "x": 463.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 545,
+        "t_s": 464.0,
+        "x": 464.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 546,
+        "t_s": 465.0,
+        "x": 465.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 547,
+        "t_s": 466.0,
+        "x": 466.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 548,
+        "t_s": 467.0,
+        "x": 467.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 549,
+        "t_s": 468.0,
+        "x": 468.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 550,
+        "t_s": 469.0,
+        "x": 469.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 551,
+        "t_s": 470.0,
+        "x": 470.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 552,
+        "t_s": 471.0,
+        "x": 471.0,
+        "y": 3.005,
+        "predicted": 3.0050000000000003,
+        "residual": -4.440892098500626e-16
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 553,
+        "t_s": 472.0,
+        "x": 472.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 554,
+        "t_s": 473.0,
+        "x": 473.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 555,
+        "t_s": 474.0,
+        "x": 474.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 556,
+        "t_s": 475.0,
+        "x": 475.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 557,
+        "t_s": 476.0,
+        "x": 476.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 558,
+        "t_s": 477.0,
+        "x": 477.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 559,
+        "t_s": 478.0,
+        "x": 478.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 560,
+        "t_s": 479.0,
+        "x": 479.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 561,
+        "t_s": 480.0,
+        "x": 480.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 562,
+        "t_s": 481.0,
+        "x": 481.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 563,
+        "t_s": 482.0,
+        "x": 482.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 564,
+        "t_s": 483.0,
+        "x": 483.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 565,
+        "t_s": 484.0,
+        "x": 484.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 566,
+        "t_s": 485.0,
+        "x": 485.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 567,
+        "t_s": 486.0,
+        "x": 486.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 568,
+        "t_s": 487.0,
+        "x": 487.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 569,
+        "t_s": 488.0,
+        "x": 488.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 570,
+        "t_s": 489.0,
+        "x": 489.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 571,
+        "t_s": 490.0,
+        "x": 490.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 572,
+        "t_s": 491.0,
+        "x": 491.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 573,
+        "t_s": 492.0,
+        "x": 492.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 574,
+        "t_s": 493.0,
+        "x": 493.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 575,
+        "t_s": 494.0,
+        "x": 494.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 576,
+        "t_s": 495.0,
+        "x": 495.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 577,
+        "t_s": 496.0,
+        "x": 496.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 578,
+        "t_s": 497.0,
+        "x": 497.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 579,
+        "t_s": 498.0,
+        "x": 498.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 580,
+        "t_s": 499.0,
+        "x": 499.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 581,
+        "t_s": 500.0,
+        "x": 500.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 582,
+        "t_s": 501.0,
+        "x": 501.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 583,
+        "t_s": 502.0,
+        "x": 502.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 584,
+        "t_s": 503.0,
+        "x": 503.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 585,
+        "t_s": 504.0,
+        "x": 504.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 586,
+        "t_s": 505.0,
+        "x": 505.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 587,
+        "t_s": 506.0,
+        "x": 506.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 588,
+        "t_s": 507.0,
+        "x": 507.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 589,
+        "t_s": 508.0,
+        "x": 508.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 590,
+        "t_s": 509.0,
+        "x": 509.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 591,
+        "t_s": 510.0,
+        "x": 510.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 592,
+        "t_s": 511.0,
+        "x": 511.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 593,
+        "t_s": 512.0,
+        "x": 512.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 594,
+        "t_s": 513.0,
+        "x": 513.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 595,
+        "t_s": 514.0,
+        "x": 514.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 596,
+        "t_s": 515.0,
+        "x": 515.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 597,
+        "t_s": 516.0,
+        "x": 516.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 598,
+        "t_s": 517.0,
+        "x": 517.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 599,
+        "t_s": 518.0,
+        "x": 518.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 600,
+        "t_s": 519.0,
+        "x": 519.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 601,
+        "t_s": 520.0,
+        "x": 520.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 602,
+        "t_s": 521.0,
+        "x": 521.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 603,
+        "t_s": 522.0,
+        "x": 522.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 604,
+        "t_s": 523.0,
+        "x": 523.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 605,
+        "t_s": 524.0,
+        "x": 524.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 606,
+        "t_s": 525.0,
+        "x": 525.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 607,
+        "t_s": 526.0,
+        "x": 526.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 608,
+        "t_s": 527.0,
+        "x": 527.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 609,
+        "t_s": 528.0,
+        "x": 528.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 610,
+        "t_s": 529.0,
+        "x": 529.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 611,
+        "t_s": 530.0,
+        "x": 530.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 612,
+        "t_s": 531.0,
+        "x": 531.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 613,
+        "t_s": 532.0,
+        "x": 532.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 614,
+        "t_s": 533.0,
+        "x": 533.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 615,
+        "t_s": 534.0,
+        "x": 534.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 616,
+        "t_s": 535.0,
+        "x": 535.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 617,
+        "t_s": 536.0,
+        "x": 536.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 618,
+        "t_s": 537.0,
+        "x": 537.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 619,
+        "t_s": 538.0,
+        "x": 538.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 620,
+        "t_s": 539.0,
+        "x": 539.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 621,
+        "t_s": 540.0,
+        "x": 540.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 622,
+        "t_s": 541.0,
+        "x": 541.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 623,
+        "t_s": 542.0,
+        "x": 542.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 624,
+        "t_s": 543.0,
+        "x": 543.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 625,
+        "t_s": 544.0,
+        "x": 544.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 626,
+        "t_s": 545.0,
+        "x": 545.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 627,
+        "t_s": 546.0,
+        "x": 546.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 628,
+        "t_s": 547.0,
+        "x": 547.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 629,
+        "t_s": 548.0,
+        "x": 548.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 630,
+        "t_s": 549.0,
+        "x": 549.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 631,
+        "t_s": 550.0,
+        "x": 550.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 632,
+        "t_s": 551.0,
+        "x": 551.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 633,
+        "t_s": 552.0,
+        "x": 552.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 634,
+        "t_s": 553.0,
+        "x": 553.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 635,
+        "t_s": 554.0,
+        "x": 554.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 636,
+        "t_s": 555.0,
+        "x": 555.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 637,
+        "t_s": 556.0,
+        "x": 556.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 638,
+        "t_s": 557.0,
+        "x": 557.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 639,
+        "t_s": 558.0,
+        "x": 558.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 640,
+        "t_s": 559.0,
+        "x": 559.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 641,
+        "t_s": 560.0,
+        "x": 560.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 642,
+        "t_s": 561.0,
+        "x": 561.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 643,
+        "t_s": 562.0,
+        "x": 562.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 644,
+        "t_s": 563.0,
+        "x": 563.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 645,
+        "t_s": 564.0,
+        "x": 564.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 646,
+        "t_s": 565.0,
+        "x": 565.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 647,
+        "t_s": 566.0,
+        "x": 566.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 648,
+        "t_s": 567.0,
+        "x": 567.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 649,
+        "t_s": 568.0,
+        "x": 568.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 650,
+        "t_s": 569.0,
+        "x": 569.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 651,
+        "t_s": 570.0,
+        "x": 570.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 652,
+        "t_s": 571.0,
+        "x": 571.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 653,
+        "t_s": 572.0,
+        "x": 572.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 654,
+        "t_s": 573.0,
+        "x": 573.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 655,
+        "t_s": 574.0,
+        "x": 574.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 656,
+        "t_s": 575.0,
+        "x": 575.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 657,
+        "t_s": 576.0,
+        "x": 576.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 658,
+        "t_s": 577.0,
+        "x": 577.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 659,
+        "t_s": 578.0,
+        "x": 578.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 660,
+        "t_s": 579.0,
+        "x": 579.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 661,
+        "t_s": 580.0,
+        "x": 580.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 662,
+        "t_s": 581.0,
+        "x": 581.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 663,
+        "t_s": 582.0,
+        "x": 582.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 664,
+        "t_s": 583.0,
+        "x": 583.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 665,
+        "t_s": 584.0,
+        "x": 584.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 666,
+        "t_s": 585.0,
+        "x": 585.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 667,
+        "t_s": 586.0,
+        "x": 586.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 668,
+        "t_s": 587.0,
+        "x": 587.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 669,
+        "t_s": 588.0,
+        "x": 588.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 670,
+        "t_s": 589.0,
+        "x": 589.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 671,
+        "t_s": 590.0,
+        "x": 590.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 672,
+        "t_s": 591.0,
+        "x": 591.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 673,
+        "t_s": 592.0,
+        "x": 592.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 674,
+        "t_s": 593.0,
+        "x": 593.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 675,
+        "t_s": 594.0,
+        "x": 594.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 676,
+        "t_s": 595.0,
+        "x": 595.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 677,
+        "t_s": 596.0,
+        "x": 596.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 678,
+        "t_s": 597.0,
+        "x": 597.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 679,
+        "t_s": 598.0,
+        "x": 598.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 680,
+        "t_s": 599.0,
+        "x": 599.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      },
+      {
+        "test": "GITT_finite",
+        "step": 1,
+        "row": 681,
+        "t_s": 600.0,
+        "x": 600.0,
+        "y": 3.005,
+        "predicted": 3.005,
+        "residual": 0.0
+      }
+    ],
+    "decisions": [
+      {
+        "target": "脉冲 1",
+        "route": "finite_slab",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，稳定窗 17/28，短时估算 Fo 0.785，静置通过，反演留出误差 1.86e-10",
+        "limits": "表观值，复查单相假设",
+        "next_experiment": "在同一荷电状态改变脉宽，保留早期脉冲和完整弛豫，检查能否由同一 D 预测。"
+      }
+    ]
+  },
+  "status": "ready",
+  "method_basis": {
+    "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+    "url": "https://search.worldcat.org/isbn/9780471043720",
+    "sections": "1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)",
+    "review": "核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。",
+    "supplemental": [
+      {
+        "label": "Weppner & Huggins (1977), GITT",
+        "url": "https://doi.org/10.1149/1.2133112"
+      },
+      {
+        "label": "Kang & Chueh, GITT 误差分析",
+        "url": "https://doi.org/10.1149/1945-7111/ac3940"
+      }
+    ]
+  },
+  "run_id": "e0d3841b4c7456d400073edd",
+  "created_at": "2026-12-31T15:32:34.566707+00:00",
+  "parent_id": null,
+  "source_kind": "synthetic",
+  "link": {
+    "status": "synthetic",
+    "can_write": false,
+    "fields": [],
+    "candidate_ids": []
+  },
+  "note": "",
+  "artifacts": [
+    "result.json",
+    "plot.png",
+    "analysis.xlsx",
+    "report.html",
+    "series.csv"
+  ]
+}

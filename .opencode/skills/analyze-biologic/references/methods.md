@@ -35,12 +35,19 @@
 - 横线表示串联，RC 为 R 并联 C，RQ 为 R 并联 Q(jω)^n 对应的 CPE。Z_W = W/√(jω)。Randles 表示 (R + Z_W) 并联 CPE。L 为串联电感，仅在相应模型出现。本程序采用 Z_W = W/√(jω)，教材式 10.2.27 采用 Z_W = σ(1−j)/√ω，故 σ = W/√2。含 W 的电路在 eis 表输出 sigma_ohm_s-0.5（Ω·s⁻⁰·⁵）。这是同一参数的换算，拟合自由度不变。不可直接从 σ 得出材料扩散系数。自动选择基于有限电路集合，需复核拓扑和未覆盖的频段。没有承诺复现 ZFit 默认电路、权重和优化器。
 - KK 是带串联电阻、电感、逆频项和正负 Debye 支路的线性一致性筛查。时间常数按频率上下限倒数在对数域分布，M 从约每十倍频 2 支起至 min(50,N−4)，μ 低于 0.85 时止。起点经过调整，不能宣称等同其他软件的标准实现。少于 10 点或跨不到一个数量级时不判。RMS 超 2% 或单点超 5% 提醒复核。未通过时不据此删点或推断唯一机理。
 
+## 新增的模型和限制
+
+- 详细边界条件、级数方程、正则化和误差尺度见仓库 Science.md。Agent 的逐段判读指南在技能目录 references/science.md。不要把有限反演前的候选线性窗 R² 当成有限模型本身的拟合优度。有限模型读取 inverse 中的训练误差、留出误差和可辨识性。
+- GITT 和 PITT 仅针对局部线性、常 D 的单相平板。diffusion_model=auto 先检验解析假设，不满足且具备条件时反演有限平板。使用 analytic 或 finite_slab 可指定模型。相变或界面动力学干扰时设置 phase_risk 或 kinetic_risk，停止定量。无可靠时钟时不作 PITT 有限反演。
+- EIS 查 eis 表的 conditional_check、holdout_rms_pct、delta_aicc、drt_status 与 drt_peak_Hz。留频点在 impedance 表，三档敏感性在 drt 表。CV 读 branches 的 baseline_stable 和 cv_scaling 的 b，半积分需 cv_semiintegral=true。GCPL 用 cycles、ica 表，电流正负由 charge_sign 指定。无电芯电压依据时不推算全电池能量。
+- 每个判断的适用性、限制和下一步实验见 decisions。中等置信度、数据质量提示和人工确认优先于数值筛查。
+
 ## GITT、PITT 与脉冲
 
 - system 支持 unknown、insertion_half、three_electrode、full_cell、li_li、li_cu、blocking、other。仅已确认嵌入半电池或已选单电极的三电极体系、平板单相近似成立且有效长度有依据时计算 Dapp。锂金属沉积/剥离、LFP 两相平台、复合多孔电极等情形慎用。三电极时间域取 Ewe，不能用阻抗通道选项更换其电位。有效长度由用户确认。不要把涂布层总厚度、粒径、半径或几何面积任意代换。
-- GITT 以静置段最后 20%（至少 3 点）中位电位估计 E0 和 E1。记录首点跳变、采样间隔、外推截距与电流极化。跳变包含瞬态和采样延迟，不等同纯欧姆降。以 E 对 √t 斜率 k 拟合，默认脉冲时长 τ 的 10%–65%，可指定 gitt_window_s。Dapp = 4/π × [L(E1−E0)/(τ k)]²，L 用 cm。平板等效长度可按活性物体积/有效界面面积计算并换算为 μm。检查静置漂移、极性、点数、恒流性、R² 和 Dτ/L²。首点作为时间原点，只有可信的 step time 才做补偿。采样延迟影响大时不要引用 D。
+- GITT 以静置段最后 20%（至少 3 点）中位电位估计 E0 和 E1。记录首点跳变、采样间隔、外推截距与电流极化。跳变包含瞬态和采样延迟，不等同纯欧姆降。以 E 对 √t 斜率 k 拟合，默认比较最多 28 个脉冲内候选窗，可指定 gitt_window_s。短时筛查通过后再检查该斜率能否预测弛豫。Dapp = 4/π × [L(E1−E0)/(τ k)]²，L 用 cm。平板等效长度可按活性物体积/有效界面面积计算并换算为 μm。检查静置漂移、极性、点数、恒流性、R² 和 Dτ/L²。首点作为时间原点，只有可信的 step time 才做补偿。采样延迟影响大时不要引用 D。
 - PITT 用逐步背景校正后的 ln|I/mA| 对时间回归，默认每阶的 45%–90%，可指定 pitt_window_s、background_mA、noise_mA。单面扩散、背面阻挡平板 Dapp = −4L² × slope/π²，衰减时间常数为 −1/slope。首阶需 initial_V。核对小阶跃、拟合电位稳定、噪声、同号、长时区和衰减跨度。界面动力学或副反应主导时不作本征扩散解释。
-- 默认筛查含 6 点、R² ≥ 0.98、静置漂移 ≤ 0.1 mV/min、|ΔEs| ≥ 0.2 mV、GITT Fo ≤ 0.1、PITT 阶跃 ≤ 30 mV。用户可按仪器量程和已验证协议修改。除明确指定方法外，自动识别的滴定用 confirm_titration 确认。planar_confirmed 必须由人确认。segments 按一基序号覆盖单步参数。
+- 解析扩散窗至少 8 点，默认 R² ≥ 0.98、静置漂移 ≤ 0.1 mV/min、|ΔEs| ≥ 0.2 mV、GITT Fo ≤ 0.1、PITT 阶跃 ≤ 30 mV。用户可按仪器量程和已验证协议修改。所有滴定均需 confirm_titration 确认，指定方法不代表确认实验。planar_confirmed 必须由人确认。segments 按一基序号覆盖单步参数。
 - HPPC 仅输出脉冲基线、极化与观测窗内指定时刻的 ΔV/ΔI。按首个可见脉冲点计时，必要时用 step time。默认 1、10、30 s 线性插值。没有完整 HPPC 规程、SOC 标定和温度信息时不报功率能力。
 
 ## CA 与 Cottrell 窗口

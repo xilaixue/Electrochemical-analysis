@@ -4,7 +4,8 @@ import html,base64,csv,re,threading,os,json
 import numpy as np
 from analysis_engine import clean,dump,LABELS
 
-TABLE={'conditions':'逐谱条件与字典','global_fit':'全局拟合','eis':'阻抗谱','parameters':'拟合参数','circuits':'候选电路','impedance':'逐频残差','steps':'工步',
+TABLE={'decisions':'依据和后续实验','drt':'DRT','cycles':'循环汇总','ica':'增量容量','cv_scaling':'扫速标度',
+'semi_integral':'半积分','conditions':'逐谱条件与字典','global_fit':'全局拟合','eis':'阻抗谱','parameters':'拟合参数','circuits':'候选电路','impedance':'逐频残差','steps':'工步',
 'pulses':'脉冲','pitt':'电位阶跃','fit_points':'回归点','branches':'扫描分支','peaks':'候选峰','pairs':'峰间距','tafel':'Tafel','cottrell':'Cottrell'}
 STATUS={'needs_input':'等候用户补充','ready':'分析完成','review':'待复核','blocked':'对照异常，暂停拟合','inspected':'已识别'}
 DB={'synthetic':'合成数据 · 禁止入库','missing':'待补录','matched':'已关联','ambiguous':'候选待确认','conflict':'编号冲突','unavailable':'查询不可用','unconfigured':'未接入'}
@@ -30,7 +31,12 @@ def render(r,d,folder):
           'text.parse_math':True,'legend.frameon':False,'legend.fontsize':9})
         t=r['tables'];a=d.a;m=r['classification']['method'];c=r['settings'];num=c['plot_segment']
         isE='eis' in t
-        fig,ax=plt.subplots(2,2,figsize=(11.6,7.3)) if isE or 'fit_points' in t else plt.subplots(1,2,figsize=(11.6,4.35))
+        focus=num or (t['eis'][0]['spectrum'] if isE else None)
+        drt=[item for item in t.get('drt',[]) if item['spectrum']==focus]
+        extra=drt and ('global_fit' not in t or num)
+        if extra:fig,ax=plt.subplots(3,2,figsize=(11.6,10.3))
+        elif isE or 'fit_points' in t or 'cycles' in t:fig,ax=plt.subplots(2,2,figsize=(11.6,7.3))
+        else:fig,ax=plt.subplots(1,2,figsize=(11.6,4.35))
         try:
             ax=ax.ravel();A,B=ax[:2]
             title=c['chart_title'] or m+'   /   '+r['classification']['instrument']
@@ -81,7 +87,42 @@ def render(r,d,folder):
                     axis.semilogx(f,fn(p),color=orange)
                     pair(axis,tag,'Frequency / Hz',unit)
                 if np.any(abs(z)>0):ax[2].set_yscale('log')
+                if extra:
+                    tau=[item['tau_s'] for item in drt]
+                    for key,color,label in [('low_lambda_gamma',gray,'0.0001'),('high_lambda_gamma',orange,'0.01'),
+                                            ('gamma_ohm_per_ln_tau',green,'0.001')]:
+                        ax[4].semilogx(tau,[item[key] for item in drt],color=color,lw=1.7,label=label)
+                    stable=[item for item in drt if item['stable_peak']]
+                    for item in stable:ax[4].plot(item['tau_s'],item['gamma_ohm_per_ln_tau'],'o',color=green,ms=5)
+                    ax[4].legend(title='λ')
+                    pair(ax[4],'DRT    /    regularization sensitivity','Time constant / s','γ / Ω per ln τ')
+                    held=[pt for pt in sub if 'holdout_error_pct' in pt]
+                    if held:
+                        ax[5].semilogx([pt['f_Hz'] for pt in held],[pt['holdout_error_pct'] for pt in held],
+                                       'o-',color=orange,ms=4,lw=1.2)
+                        ax[5].set_ylim(bottom=0)
+                    else:ax[5].text(.2,.5,'No conditional refit')
+                    pair(ax[5],'Held-out frequencies    /    fixed topology','Frequency / Hz','Prediction error / %')
                 title+=f'    ·    Spectrum {num}'
+            elif t.get('cycles'):
+                rows=t['cycles'];seq=[v['sequence'] for v in rows]
+                for axis,labels in [(A,[('charge_mAh','Charge'),('discharge_mAh','Discharge')]),
+                                    (B,[('CE_pct','Coulombic'),('energy_efficiency_pct','Energy')]),
+                                    (ax[2],[('retention_pct','Capacity retention')])]:
+                    for (name,label),color in zip(labels,(green,orange)):
+                        axis.plot(seq,[v.get(name,np.nan) for v in rows],'o-',ms=4,label=label,color=color)
+                    axis.legend()
+                pair(A,'Capacity','Cycle sequence','Q / mAh')
+                pair(B,'Efficiency','Cycle sequence','Efficiency / %')
+                pair(ax[2],'Relative to first valid discharge','Cycle sequence','Retention / %')
+                if t.get('ica'):
+                    sets={}
+                    for v in t['ica']:sets.setdefault((v['sequence'],v['first']),[]).append(v)
+                    for (seqno,_),vs in list(sets.items())[:20]:
+                        ax[3].plot([v['E_V'] for v in vs],[v['dQ_dV_mAh_V'] for v in vs],
+                                   color=plt.get_cmap('viridis')(seqno/(len(rows)+1)))
+                    pair(ax[3],'Incremental capacity','E / V','dQ/dV (mAh/V)')
+                else:ax[3].plot(a['t'],a['E'],color=green);pair(ax[3],'Potential','Time / s','E / V')
             elif m in ('CV','LSV') and 'I' in a:
                 A.plot(a['E'],a['I'],color=green,lw=1.2)
                 for q in t.get('peaks',[]):
@@ -114,6 +155,7 @@ def render(r,d,folder):
                             'PITT':('Time / s','ln(|I − Ibg| / mA)','Residual'),
                             'CA':('1/√t / (1/√s)','I / mA','Residual / mA')}
                     xlabel,ylabel,residual=labels[m]
+                    if pts and pts[0]['test']=='GITT_finite':xlabel='Time since pulse onset / s'
                     pair(ax[2],f'Fit window   ·   Step {num}',xlabel,ylabel)
                     pair(ax[3],'Fit residuals','Time / s',residual)
                     ax[3].axhline(0,lw=.8,color=gray)
@@ -200,7 +242,7 @@ def save(r,d,folder):
         for label,value in basis_rows(r):
             content+=f'<p><b>{esc(label)}</b>　{esc(value)}</p>'
         content+='</section>'
-    tabs=list(r['tables'].items())
+    tabs=sorted(r['tables'].items(),key=lambda item:item[0]!='decisions')
     if r.get('comparison'):tabs.insert(0,('文件对照 '+r['comparison']['status'],r['comparison']['fields']))
     for k,rows in tabs:
         if not rows:continue

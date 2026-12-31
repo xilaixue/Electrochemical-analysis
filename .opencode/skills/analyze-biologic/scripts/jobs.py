@@ -27,13 +27,13 @@ def change(base,patch):
     return validate(cfg)
 def difference(old,new):
     report=[]
-    for tab in ('eis','pulses','pitt','cottrell','pairs','peaks','steps'):
-        tag={'eis':'spectrum','pairs':'cycle','peaks':'branch'}.get(tab,'step')
+    for tab in ('eis','pulses','pitt','cottrell','pairs','peaks','steps','cycles'):
+        tag={'eis':'spectrum','pairs':'cycle','peaks':'branch','cycles':'sequence'}.get(tab,'step')
         before=old['tables'].get(tab,[]);after=new['tables'].get(tab,[])
         for r in after:
             g=[v for v in before if v[tag]==r[tag]]
             if len(g)!=1 or sum(x[tag]==r[tag] for x in after)>1:continue
-            for key in ('model','n','excluded','R0_ohm','rms_pct','KK_rms_pct','fit_n','r2','slope','slope_mA_sqrt_s','intercept_mA','D_app_cm2_s','E_peak_V','delta_Ep_mV','Q_mAh','review'):
+            for key in ('model','n','excluded','R0_ohm','rms_pct','KK_rms_pct','fit_n','r2','slope','slope_mA_sqrt_s','intercept_mA','D_app_cm2_s','E_peak_V','delta_Ep_mV','Q_mAh','CE_pct','retention_pct','route','holdout_rms_pct','review'):
                 if r.get(key)!=g[0].get(key):report.append({'table':tab,tag:r[tag],'key':key,'before':g[0].get(key),'after':r.get(key)})
             if len(report)>100:break
     prev={(r['spectrum'],r['model'],r['parameter']):r['value'] for r in old['tables'].get('parameters',[])}
@@ -66,8 +66,8 @@ class Store:
         if kind=='synthetic':
             # Generate fresh input on each initial call, then keep the exact bytes with the run.
             from verify import samples
-            names={'EIS':'DEMO-01_PEIS.mpr','EIS_MULTI':'DEMO-06_PEIS.mpr','GITT':'DEMO-02_GITT.mpt','PITT':'DEMO-03_PITT.mpt','CV':'DEMO-04_CV.mpt','CA':'DEMO-05_CA.mpt'}
-            if s.get('sample') not in names:raise ValueError('请选择 EIS、EIS_MULTI、GITT、PITT、CV 或 CA 合成样本')
+            names={'EIS':'DEMO-01_PEIS.mpr','EIS_MULTI':'DEMO-06_PEIS.mpr','GITT':'DEMO-02_GITT.mpt','PITT':'DEMO-03_PITT.mpt','CV':'DEMO-04_CV.mpt','CA':'DEMO-05_CA.mpt','GITT_FINITE':'DEMO-07_GITT-finite.mpt','CYCLING':'DEMO-08_GCPL.mpt'}
+            if s.get('sample') not in names:raise ValueError('请选择 EIS、EIS_MULTI、GITT、GITT_FINITE、PITT、CV、CA 或 CYCLING 合成样本')
             name=names[s['sample']];p=folder/name
             samples(folder)
             if p.suffix=='.mpr':ref=p.with_suffix('.mpt')
@@ -241,7 +241,7 @@ class Store:
         meta['cell_id']=normalize(meta['cell_id'])
         if link.get('requested_id')!=meta['cell_id'] and state=='missing':
             raise ValueError('电芯号变更后，请先用新编号重新查询')
-        tables={k:v for k,v in r['tables'].items() if k not in ('impedance','fit_points','circuits')}
+        tables={k:v for k,v in r['tables'].items() if k not in ('impedance','fit_points','circuits','drt','ica','semi_integral')}
         data=dict(run_id=x,parent_id=r['parent_id'],source_sha256=r['sha256'],source_file_id=self.info(x).get('file_id'),
              source_name=r['name'],engine_version=r['version'],classification=r['classification'],metadata=meta,
              dictionary_version=link.get('dictionary_version'),action='add_result' if state=='matched' else 'register_and_add_result',

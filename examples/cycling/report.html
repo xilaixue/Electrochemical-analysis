@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电化学分析</title><style>
+    body{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#193650;max-width:1130px;margin:auto;padding:35px 5%}
+    header{border-top:5px solid #08786e;padding-top:20px}small{color:#08786e;letter-spacing:1px}h1{font-size:29px;overflow-wrap:anywhere}h2{font-size:18px;margin:26px 0 12px}
+    p{margin:8px 0}article{padding:10px 18px;background:#f1f7f8}div{overflow:auto;max-height:430px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid #dae4e7}
+    th{position:sticky;top:0;background:#163652;color:white}img{width:100%}footer{font-size:12px;color:#526477;overflow-wrap:anywhere;margin-top:24px}summary{cursor:pointer}pre{white-space:pre-wrap}</style><header><small>EC-LAB　 /　 GCPL　 /　 分析完成</small><h1>GCPL　DEMO-08_GCPL.mpt</h1></header><p>966 个数据点　 ·　MPT utf-8-sig · header 5　 ·　合成数据 · 禁止入库　</p><article><p>循环测试标记及双向大跨度充放电段</p><p>合成数据，仅作流程验证，已隔离 Archive。</p><p>仅有全电池电压列，时域分析使用 Ecell，不能当作独立参比下的工作电极电位。</p></article><details><summary>文件原始测试信息</summary><pre>{
+  &quot;technique&quot;: &quot;GCPL&quot;,
+  &quot;measured&quot;: {
+    &quot;time_s&quot;: {
+      &quot;min&quot;: 0.0,
+      &quot;median&quot;: 10694.5,
+      &quot;max&quot;: 21175.16,
+      &quot;count&quot;: 966,
+      &quot;source&quot;: &quot;time/s&quot;
+    },
+    &quot;Ecell_V&quot;: {
+      &quot;min&quot;: 3.010091105119,
+      &quot;median&quot;: 3.5,
+      &quot;max&quot;: 3.989908894881,
+      &quot;count&quot;: 966,
+      &quot;source&quot;: &quot;Ecell/V&quot;
+    },
+    &quot;current_mA&quot;: {
+      &quot;min&quot;: -1.0,
+      &quot;median&quot;: 0.0,
+      &quot;max&quot;: 1.0,
+      &quot;count&quot;: 966,
+      &quot;source&quot;: &quot;I/mA&quot;
+    },
+    &quot;cycle&quot;: {
+      &quot;min&quot;: 1.0,
+      &quot;median&quot;: 2.0,
+      &quot;max&quot;: 3.0,
+      &quot;count&quot;: 966,
+      &quot;source&quot;: &quot;cycle number&quot;
+    }
+  }
+}</pre></details><img alt="分析曲线" src="plot.png"><section style="overflow-wrap:anywhere"><h2>方法依据</h2><p><b>复核要点</b>　核实工步边界及电流方向，积分电量仅覆盖已记录的时间。</p><p><b>理论背景</b>　A. J. Bard &amp; L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9</p><p><b>相关章节</b>　§1.3.4, 8.1 (pp. 24–28, 305–307)</p><p><b>出版信息</b>　https://search.worldcat.org/isbn/9780471043720</p></section><h2>依据和后续实验　<small>3 条</small></h2><div><table><thead><tr><th>target</th><th>route</th><th>verdict</th><th>evidence</th><th>limits</th><th>next_experiment</th></tr></thead><tbody><tr><td>循环 1</td><td>GCPL</td><td>descriptive</td><td>CE 98%，容量保持率 100%</td><td>已积分，需核对截止条件</td><td>在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。</td></tr><tr><td>循环 2</td><td>GCPL</td><td>descriptive</td><td>CE 98%，容量保持率 99%</td><td>已积分，需核对截止条件</td><td>在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。</td></tr><tr><td>循环 3</td><td>GCPL</td><td>descriptive</td><td>CE 98%，容量保持率 98%</td><td>已积分，需核对截止条件</td><td>在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。</td></tr></tbody></table></div><h2>工步　<small>6 条</small></h2><div><table><thead><tr><th>step</th><th>kind</th><th>first</th><th>last</th><th>duration_s</th><th>start_V</th><th>end_V</th><th>min_V</th><th>max_V</th><th>tail_mV_min</th><th>cycle</th><th>mean_mA</th><th>last_mA</th><th>Q_mAh</th></tr></thead><tbody><tr><td>1</td><td>GCPL</td><td>1</td><td>161</td><td>3600</td><td>3.09009</td><td>3.98991</td><td>3.09009</td><td>3.98991</td><td>13.4376</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>GCPL</td><td>162</td><td>322</td><td>3528</td><td>3.90991</td><td>3.01009</td><td>3.01009</td><td>3.90991</td><td>-13.7118</td><td>1</td><td>-1</td><td>-1</td><td>-0.98</td></tr><tr><td>3</td><td>GCPL</td><td>323</td><td>483</td><td>3564</td><td>3.09009</td><td>3.98991</td><td>3.09009</td><td>3.98991</td><td>13.5733</td><td>2</td><td>1</td><td>1</td><td>0.99</td></tr><tr><td>4</td><td>GCPL</td><td>484</td><td>644</td><td>3492.72</td><td>3.90991</td><td>3.01009</td><td>3.01009</td><td>3.90991</td><td>-13.8504</td><td>2</td><td>-1</td><td>-1</td><td>-0.9702</td></tr><tr><td>5</td><td>GCPL</td><td>645</td><td>805</td><td>3528</td><td>3.09009</td><td>3.98991</td><td>3.09009</td><td>3.98991</td><td>13.7118</td><td>3</td><td>1</td><td>1</td><td>0.98</td></tr><tr><td>6</td><td>GCPL</td><td>806</td><td>966</td><td>3457.44</td><td>3.90991</td><td>3.01009</td><td>3.01009</td><td>3.90991</td><td>-13.9917</td><td>3</td><td>-1</td><td>-1</td><td>-0.9604</td></tr></tbody></table></div><h2>循环汇总　<small>3 条</small></h2><div><table><thead><tr><th>sequence</th><th>cycle</th><th>origin</th><th>first</th><th>last</th><th>capacity_source</th><th>charge_mAh</th><th>charge_mWh</th><th>discharge_mAh</th><th>discharge_mWh</th><th>CE_pct</th><th>energy_efficiency_pct</th><th>baseline_sequence</th><th>retention_pct</th><th>review</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>instrument</td><td>1</td><td>322</td><td>trapezoid</td><td>1</td><td>3.54</td><td>0.98</td><td>3.3908</td><td>98</td><td>95.7853</td><td>1</td><td>100</td><td>已积分，需核对截止条件</td></tr><tr><td>2</td><td>2</td><td>instrument</td><td>323</td><td>644</td><td>trapezoid</td><td>0.99</td><td>3.5046</td><td>0.9702</td><td>3.35689</td><td>98</td><td>95.7853</td><td>1</td><td>99</td><td>已积分，需核对截止条件</td></tr><tr><td>3</td><td>3</td><td>instrument</td><td>645</td><td>966</td><td>trapezoid</td><td>0.98</td><td>3.4692</td><td>0.9604</td><td>3.32298</td><td>98</td><td>95.7853</td><td>1</td><td>98</td><td>已积分，需核对截止条件</td></tr></tbody></table></div><h2>增量容量　<small>534 条</small></h2><div><table><thead><tr><th>sequence</th><th>cycle</th><th>branch</th><th>first</th><th>E_V</th><th>dQ_dV_mAh_V</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.09509</td><td>1.24783</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.10509</td><td>1.24742</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.11509</td><td>1.24693</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.12509</td><td>1.24634</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.13509</td><td>1.24565</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.14509</td><td>1.24483</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.15509</td><td>1.24386</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.16509</td><td>1.2427</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.17509</td><td>1.24133</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.18509</td><td>1.23972</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.19509</td><td>1.23781</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.20509</td><td>1.23556</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.21509</td><td>1.23292</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.22509</td><td>1.22982</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.23509</td><td>1.22618</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.24509</td><td>1.22195</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.25509</td><td>1.21702</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.26509</td><td>1.21132</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.27509</td><td>1.20475</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.28509</td><td>1.19724</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.29509</td><td>1.1887</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.30509</td><td>1.17907</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.31509</td><td>1.1683</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.32509</td><td>1.15625</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.33509</td><td>1.14256</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.34509</td><td>1.12815</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.35509</td><td>1.11273</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.36509</td><td>1.09647</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.37509</td><td>1.0787</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.38509</td><td>1.0602</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.39509</td><td>1.04234</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.40509</td><td>1.02363</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.41509</td><td>1.0044</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.42509</td><td>0.987412</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.43509</td><td>0.968442</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.44509</td><td>0.952939</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.45509</td><td>0.936491</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.46509</td><td>0.923127</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.47509</td><td>0.909426</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.48509</td><td>0.899285</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.49509</td><td>0.888731</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.50509</td><td>0.881742</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.51509</td><td>0.875766</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.52509</td><td>0.871861</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.53509</td><td>0.870009</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.54509</td><td>0.870028</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.55509</td><td>0.871898</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.56509</td><td>0.875893</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.57509</td><td>0.881831</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.58509</td><td>0.888957</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.59509</td><td>0.89942</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.60509</td><td>0.909574</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.61509</td><td>0.923459</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.62509</td><td>0.936671</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.63509</td><td>0.953323</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.64509</td><td>0.968642</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.65509</td><td>0.987824</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.66509</td><td>1.00482</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.67509</td><td>1.02384</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.68509</td><td>1.04274</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.69509</td><td>1.06059</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.70509</td><td>1.07889</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.71509</td><td>1.09683</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.72509</td><td>1.11306</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.73509</td><td>1.12845</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.74509</td><td>1.14283</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.75509</td><td>1.15637</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.76509</td><td>1.16853</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.77509</td><td>1.17927</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.78509</td><td>1.18888</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.79509</td><td>1.1974</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.80509</td><td>1.20489</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.81509</td><td>1.21143</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.82509</td><td>1.21712</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.83509</td><td>1.22203</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.84509</td><td>1.22625</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.85509</td><td>1.22988</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.86509</td><td>1.23297</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.87509</td><td>1.23561</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.88509</td><td>1.23785</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.89509</td><td>1.23975</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.90509</td><td>1.24136</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.91509</td><td>1.24272</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.92509</td><td>1.24387</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.93509</td><td>1.24484</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.94509</td><td>1.24566</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.95509</td><td>1.24635</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.96509</td><td>1.24693</td></tr><tr><td>1</td><td>1</td><td>charge</td><td>1</td><td>3.97509</td><td>1.24742</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.90491</td><td>-1.22287</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.89491</td><td>-1.22247</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.88491</td><td>-1.22199</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.87491</td><td>-1.22142</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.86491</td><td>-1.22074</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.85491</td><td>-1.21993</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.84491</td><td>-1.21898</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.83491</td><td>-1.21785</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.82491</td><td>-1.21651</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.81491</td><td>-1.21493</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.80491</td><td>-1.21306</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.79491</td><td>-1.21085</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.78491</td><td>-1.20826</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.77491</td><td>-1.20522</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.76491</td><td>-1.20166</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.75491</td><td>-1.19751</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.74491</td><td>-1.19268</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.73491</td><td>-1.18709</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.72491</td><td>-1.18066</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.71491</td><td>-1.1733</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.70491</td><td>-1.16493</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.69491</td><td>-1.15549</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.68491</td><td>-1.14494</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.67491</td><td>-1.13312</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.66491</td><td>-1.11971</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.65491</td><td>-1.10558</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.64491</td><td>-1.09048</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.63491</td><td>-1.07454</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.62491</td><td>-1.05713</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.61491</td><td>-1.039</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.60491</td><td>-1.02149</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.59491</td><td>-1.00316</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.58491</td><td>-0.984316</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.57491</td><td>-0.967664</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.56491</td><td>-0.949073</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.55491</td><td>-0.93388</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.54491</td><td>-0.917761</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.53491</td><td>-0.904665</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.52491</td><td>-0.891237</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.51491</td><td>-0.8813</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.50491</td><td>-0.870956</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.49491</td><td>-0.864107</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.48491</td><td>-0.858251</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.47491</td><td>-0.854424</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.46491</td><td>-0.852609</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.45491</td><td>-0.852627</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.44491</td><td>-0.85446</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.43491</td><td>-0.858375</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.42491</td><td>-0.864194</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.41491</td><td>-0.871178</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.40491</td><td>-0.881432</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.39491</td><td>-0.891382</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.38491</td><td>-0.904989</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.37491</td><td>-0.917938</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.36491</td><td>-0.934257</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.35491</td><td>-0.94927</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.34491</td><td>-0.968068</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.33491</td><td>-0.984725</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.32491</td><td>-1.00336</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.31491</td><td>-1.02189</td></tr><tr><td>1</td><td>1</td><td>discharge</td><td>162</td><td>3.30491</td><td>-1.03938</td></tr></tbody></table></div><p>预览前 150 条。完整数据见 result.json。</p><details><summary>计算设置与列来源</summary><pre>[
+  {
+    &quot;diffusion_model&quot;: &quot;auto&quot;,
+    &quot;phase_risk&quot;: false,
+    &quot;kinetic_risk&quot;: false,
+    &quot;pitt_delay_s&quot;: null,
+    &quot;drt&quot;: &quot;auto&quot;,
+    &quot;cv_semiintegral&quot;: false,
+    &quot;charge_sign&quot;: &quot;positive&quot;,
+    &quot;ica_bin_mV&quot;: 10.0,
+    &quot;method&quot;: &quot;auto&quot;,
+    &quot;system&quot;: &quot;unknown&quot;,
+    &quot;channel&quot;: &quot;we&quot;,
+    &quot;model&quot;: &quot;auto&quot;,
+    &quot;weight&quot;: &quot;modulus&quot;,
+    &quot;fmin_Hz&quot;: 0.0,
+    &quot;fmax_Hz&quot;: 1000000000000.0,
+    &quot;exclude_Hz&quot;: [],
+    &quot;spectra&quot;: [],
+    &quot;rows&quot;: null,
+    &quot;segments&quot;: {},
+    &quot;length_um&quot;: null,
+    &quot;planar_confirmed&quot;: false,
+    &quot;confirm_titration&quot;: false,
+    &quot;rest_mA&quot;: null,
+    &quot;min_r2&quot;: 0.98,
+    &quot;max_drift_mV_min&quot;: 0.1,
+    &quot;min_dEs_mV&quot;: 0.2,
+    &quot;max_Fo&quot;: 0.1,
+    &quot;gitt_window_s&quot;: null,
+    &quot;pitt_window_s&quot;: null,
+    &quot;step_mV&quot;: 2.0,
+    &quot;hold_tolerance_mV&quot;: 2.0,
+    &quot;max_step_mV&quot;: 30.0,
+    &quot;initial_V&quot;: null,
+    &quot;background_mA&quot;: 0.0,
+    &quot;noise_mA&quot;: 1e-08,
+    &quot;pulse_times_s&quot;: [
+      1,
+      10,
+      30
+    ],
+    &quot;baseline&quot;: &quot;none&quot;,
+    &quot;smooth&quot;: 9,
+    &quot;prominence_mA&quot;: null,
+    &quot;oxidation_V&quot;: null,
+    &quot;reduction_V&quot;: null,
+    &quot;anodic_V&quot;: null,
+    &quot;cathodic_V&quot;: null,
+    &quot;chart_title&quot;: &quot;&quot;,
+    &quot;plot_segment&quot;: null,
+    &quot;voltammetry_sign&quot;: &quot;anodic_positive&quot;,
+    &quot;cottrell_window_s&quot;: null,
+    &quot;ca_delay_s&quot;: null,
+    &quot;initial&quot;: {},
+    &quot;bounds&quot;: {},
+    &quot;fixed&quot;: {},
+    &quot;confirm_fixed&quot;: false,
+    &quot;shared&quot;: [],
+    &quot;joint&quot;: false,
+    &quot;inspect_only&quot;: false,
+    &quot;prior_mode&quot;: &quot;auto&quot;,
+    &quot;sample_context&quot;: {},
+    &quot;profile_id&quot;: &quot;&quot;,
+    &quot;same_cell&quot;: false
+  },
+  {
+    &quot;t&quot;: &quot;time/s&quot;,
+    &quot;Ecell&quot;: &quot;Ecell/V&quot;,
+    &quot;I&quot;: &quot;I/mA&quot;,
+    &quot;cyc&quot;: &quot;cycle number&quot;,
+    &quot;E&quot;: &quot;Ecell/V&quot;
+  }
+]</pre></details><footer>输入 SHA256　88d95634a12aeea278ac5c0c5d3c2b69a0c40123cf902053f2f806875708f957　·　分析版本 1.4.0　·　09e123cb43d6e1aa91f1aea4</footer></html>

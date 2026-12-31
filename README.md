@@ -1,9 +1,23 @@
 # Electrochemical-analysis
-An AI-powered electrochemical analysis skill for OpenCode, supporting EIS, CV, GITT, PITT, and more. Automatically identifies experimental techniques, processes BioLogic EC-Lab files, performs physics-based fitting, and generates scientific visualizations through natural language interaction.
+Analyze BioLogic EC-Lab files inside Codex or OpenCode. Ask which model the measurements support, inspect the fit and its limitations, then revise a window or plan a follow-up experiment in the same chat.
 
 [Windows x64 offline package](https://github.com/xilaixue/Electrochemical-analysis/releases) · [Worked examples](examples/README.md) · [中文快速上手](#中文快速上手) · [Methods](Methods.md) · [Chat integration](Chat_Integration.md) · [Validation](Verification.md)
 
-## Same-cell EIS series · v1.3.0
+## v1.4.0 · Scientific decisions in chat
+
+A GITT pulse can look linear in √t and still violate the short-time approximation. In the [finite diffusion example](examples/gitt-finite/result.json), the candidate line gives Fo ≈ 0.785. Joint inversion of the pulse and relaxation gives Fo ≈ 0.800 and recovers the simulated D of 8.00 × 10⁻⁹ cm²/s. A request to use only the short-time formula returns a reason for withholding D.
+
+[Decision rules and open-source comparisons](Science.md) · [Codex entry](.agents/skills/electrochemistry/SKILL.md) · [OpenCode entry](.opencode/skills/analyze-biologic/SKILL.md) · [Offline ZIP and checksum](https://github.com/xilaixue/Electrochemical-analysis/releases/tag/v1.4.0)
+
+| Host | Start in your existing conversation |
+|---|---|
+| Codex CLI / IDE | Open the project, select `electrochemistry` in `/skills` or type `$electrochemistry`. The trusted local fallback uses the same Python implementation as MCP. |
+| OpenCode | Use a natural-language request or `/electrochem 跑一组合成有限扩散 GITT` after registration. |
+| Other agents | Use [stdio MCP or the local HTTP interface](Chat_Integration.md) and [tool schema](examples/tool.json). Render the returned message and attachments inline. |
+
+For a Windows project that uses only Codex, run `py -3.11 -I -B -X utf8 install.py --codex-only --project "D:\Research"` from the extracted offline package. Replace the example path with an existing project. For a trusted checkout, use `--runtime-only` and open the package root. Use the Python 3.11 environment below on Linux.
+
+## Same-cell EIS series
 
 Read measurement conditions directly from EC-Lab files, use reviewed material and temperature ranges to seed a fit, and estimate explicitly shared parameters in one complex least-squares problem. The same chat can request missing inputs, ask for confirmation before locking parameters and compare versions.
 
@@ -24,6 +38,8 @@ Each analysis with result tables provides a short review prompt and a section gu
 | Prompt in an existing chat | What to check | Output |
 |---|---|---|
 | 跑一组合成 EIS，给我拟合图和参数。 | Compare the two files, then inspect residuals | [Initial fit](examples/turn1) · [Refit](examples/turn2) |
+| 跑一组合成有限扩散 GITT。 | Compare the short-time screen with a finite slab fit | [Pulse and relaxation](examples/gitt-finite) |
+| 跑一组合成循环。 | Inspect capacity, efficiency, retention and incremental capacity | [Three cycles](examples/cycling) |
 | 跑一组合成 GITT。 | See why the apparent diffusion coefficient is withheld until assumptions are confirmed | [Initial](examples/gitt) · [Planar example](examples/gitt-slab) |
 | 跑一组合成 PITT。 | Check the decay window, electrode geometry and the potential before the first step | [Initial](examples/pitt) · [Planar example](examples/pitt-slab) |
 | 跑一组合成 CV。 | Examine both cycles, peak positions and separation | [Peak analysis](examples/cv) |
@@ -55,10 +71,11 @@ Inspect the [original result](examples/turn1/result.json) and the [revised resul
 
 | Technique | Output |
 |---|---|
-| PEIS / GEIS | Complex nonlinear least squares, circuit candidates, frequency exclusions, residuals and a linear consistency check |
-| GITT / PITT | Pulse and step segmentation, regression windows, polarization or decay, conditional apparent diffusivity |
-| CV / LSV | Sweep branches, polarity-aware peak detection, peak separation and optional Tafel windows |
-| HPPC / GCPL / CA / CP / OCV | Pulse resistance, step summaries, integrated charge or an optional CA Cottrell fit |
+| PEIS / GEIS | Complex nonlinear least squares, circuit candidates, frequency exclusions, linear consistency, regularized DRT and conditional frequency holdout |
+| GITT / PITT | Pulse and step segmentation, regression windows, equilibrium and time-scale tests, finite slab inversion and explicit refusal cases |
+| CV / LSV | Sweep branches, polarity-aware peak detection, baseline sensitivity, scan-rate scaling, optional semi-integrals and Tafel windows |
+| GCPL | Cycle boundaries, charge, energy when cell voltage is available, efficiency, retention and dQ/dV |
+| HPPC / CA / CP / OCV | Pulse resistance, step summaries, integrated charge or an optional CA Cottrell fit |
 
 Technique labels and waveform evidence are reported together. Ambiguous protocols need review. A paired-file mismatch blocks fitting. Diffusion coefficients require a compatible experiment, geometry and numerical checks. Impedance arcs need independent evidence for physical attribution.
 
@@ -73,6 +90,8 @@ python3.11 -m venv .venv
 .venv/bin/python -I -B check_chat.py
 .venv/bin/python -I -B check_api.py
 .venv/bin/python -I -B check_joint.py
+.venv/bin/python -I -B check_science.py
+.venv/bin/python -I -B check_install.py
 ~~~
 
 For direct analysis, leave the original measurement unchanged and supply its full MPT export when available.
@@ -88,14 +107,16 @@ python prepare_wheels.py
 python prepare_wheels.py --check
 ~~~
 
-Copy the whole source tree, including the generated wheels directory and the hidden .opencode directory, to the offline machine. Run **install.cmd** with CPython 3.11 x64 installed. Choose the existing OpenCode project, then reload that project. The source tree excludes the third-party wheel binaries.
+Copy the whole source tree, including the generated wheels directory and the hidden .opencode and .agents directories, to the offline machine. Run **install.cmd** with CPython 3.11 x64 installed. Choose the existing OpenCode project, then reload that project. The source tree excludes the third-party wheel binaries.
 
 ## 中文快速上手
+
+Codex 可用 `/skills` 选择 `electrochemistry`，OpenCode 可用 `/electrochem`，两端也可直接提问。例如“跑一组合成有限扩散 GITT，先判断能不能报 D，再解释原因。”接着问“保持同一数据，强制只用解析公式，指出哪一项假设失败。”详细操作与验证边界见 [Science.md](Science.md)。
 
 已有项目用离线包内的 **upgrade.cmd**。新项目用 **install.cmd**。在对话中指定共享项、逐谱初值和边界。需要固定时，程序等待本人提供数值并另行确认。多文件身份冲突会阻止合并。[多谱使用说明及后端字段](Joint_EIS.md) 提供可直接复用的对话示例。
 
 1. 使用 [Releases](https://github.com/xilaixue/Electrochemical-analysis/releases) 的 Windows x64 离线 ZIP 时，解压后直接进入第 2 步。仅下载源码时，在联网准备机执行 `python prepare_wheels.py`。已有离线依赖包时，改用 `python prepare_wheels.py --from-dir "D:\BioLogicChat\wheels"`。
-2. 把包含 wheels 和隐藏目录 .opencode 的完整项目复制到已有 CPython 3.11 x64 的 Windows 离线机。双击 `install.cmd`，填入实际运行 OpenCode 的项目目录。详见[安装说明](START.txt)。
+2. 把包含 wheels 和隐藏目录 .opencode、.agents 的完整项目复制到已有 CPython 3.11 x64 的 Windows 离线机。双击 `install.cmd`，填入实际运行 OpenCode 的项目目录。详见[安装说明](START.txt)。
 3. 在原对话发“跑一组合成 EIS，给我拟合图和参数”，随后说“只保留 1–10000 Hz，改成等权，和上次比较”。实测文件可通过原聊天附件入口提交，配对时使用同次 MPR 和全量 MPT。
 4. 有自研前端时，将工具返回的 Markdown、图和下载附件放入同一条助手消息。示例见[聊天接入说明](Chat_Integration.md)和[消息渲染代码](examples/inline.mjs)。
 

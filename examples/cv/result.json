@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "DEMO-04_CV.mpt",
   "sha256": "e305eb15f7108f97c11eb52f784218a5aaacdd8b25f84519cca09bf22de18345",
   "layout": "MPT utf-8-sig · header 5",
@@ -55,6 +55,14 @@
     ]
   },
   "settings": {
+    "diffusion_model": "auto",
+    "phase_risk": false,
+    "kinetic_risk": false,
+    "pitt_delay_s": null,
+    "drt": "auto",
+    "cv_semiintegral": false,
+    "charge_sign": "positive",
+    "ica_bin_mV": 10.0,
     "method": "auto",
     "system": "unknown",
     "channel": "we",
@@ -127,7 +135,11 @@
         "scan_mV_s": 2.0000000000000004,
         "Q_mAh": 0.011816359006036621,
         "n_peaks": 1,
-        "review": "唯一候选峰"
+        "review": "唯一候选峰",
+        "alternate_peak_count": 1,
+        "scan_linear_r2": 1.0,
+        "baseline_stable": true,
+        "alternate_shift_mV": 0.0
       },
       {
         "cycle": 1,
@@ -138,7 +150,11 @@
         "scan_mV_s": 1.997146932952925,
         "Q_mAh": -0.011816359006036623,
         "n_peaks": 1,
-        "review": "唯一候选峰"
+        "review": "唯一候选峰",
+        "alternate_peak_count": 1,
+        "scan_linear_r2": 0.9999999655090664,
+        "baseline_stable": true,
+        "alternate_shift_mV": 0.0
       },
       {
         "cycle": 2,
@@ -149,7 +165,11 @@
         "scan_mV_s": 1.997146932952925,
         "Q_mAh": 0.011816359006036623,
         "n_peaks": 1,
-        "review": "唯一候选峰"
+        "review": "唯一候选峰",
+        "alternate_peak_count": 1,
+        "scan_linear_r2": 0.9999999655090664,
+        "baseline_stable": true,
+        "alternate_shift_mV": 0.0
       },
       {
         "cycle": 2,
@@ -160,7 +180,11 @@
         "scan_mV_s": 1.997146932952925,
         "Q_mAh": -0.011816359006036623,
         "n_peaks": 1,
-        "review": "唯一候选峰"
+        "review": "唯一候选峰",
+        "alternate_peak_count": 1,
+        "scan_linear_r2": 0.9999999655090664,
+        "baseline_stable": true,
+        "alternate_shift_mV": 0.0
       }
     ],
     "peaks": [
@@ -230,6 +254,40 @@
         "midpoint_V": 3.5,
         "review": "按圈次和窗口配对，需确认同一反应"
       }
+    ],
+    "decisions": [
+      {
+        "target": "分支 1",
+        "route": "CV",
+        "verdict": "descriptive",
+        "evidence": "峰数 1，备选基线峰数 1，位移 0 mV",
+        "limits": "峰匹配与可逆性须独立验证",
+        "next_experiment": "保持电极和历史一致，采集至少三档扫速检验峰电流标度。"
+      },
+      {
+        "target": "分支 2",
+        "route": "CV",
+        "verdict": "descriptive",
+        "evidence": "峰数 1，备选基线峰数 1，位移 0 mV",
+        "limits": "峰匹配与可逆性须独立验证",
+        "next_experiment": "保持电极和历史一致，采集至少三档扫速检验峰电流标度。"
+      },
+      {
+        "target": "分支 3",
+        "route": "CV",
+        "verdict": "descriptive",
+        "evidence": "峰数 1，备选基线峰数 1，位移 0 mV",
+        "limits": "峰匹配与可逆性须独立验证",
+        "next_experiment": "保持电极和历史一致，采集至少三档扫速检验峰电流标度。"
+      },
+      {
+        "target": "分支 4",
+        "route": "CV",
+        "verdict": "descriptive",
+        "evidence": "峰数 1，备选基线峰数 1，位移 0 mV",
+        "limits": "峰匹配与可逆性须独立验证",
+        "next_experiment": "保持电极和历史一致，采集至少三档扫速检验峰电流标度。"
+      }
     ]
   },
   "status": "ready",
@@ -240,8 +298,8 @@
     "review": "检查充电背景和未补偿电阻。峰对需对应同一反应，峰间距本身不能判定可逆性。",
     "supplemental": []
   },
-  "run_id": "aef76db503c15780614fc653",
-  "created_at": "2026-12-31T10:33:55.310444+00:00",
+  "run_id": "8377a43a6c2449d554dc08cd",
+  "created_at": "2026-12-31T15:33:02.349640+00:00",
   "parent_id": null,
   "source_kind": "synthetic",
   "link": {

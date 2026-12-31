@@ -84,7 +84,9 @@ def test():
             patch=req(a+'/suggest',{'prompt':'第 2 段改用 10 到 60 秒拟合'})['patch']
             rev=req(a+'/revise',{'patch':patch},202)
             r=wait(rev['run_id'])['result']
-            expect('window',r['tables']['pulses'][1]['end_s']==60 and r['tables']['pulses'][0]['end_s']==65)
+            orig=wait(x)['result']['tables']['pulses'];new=r['tables']['pulses']
+            expect('window',len(new)==3 and new[0]==orig[0] and new[2]==orig[2] and
+                   new[1]['manual_window'] and (new[1]['start_s'],new[1]['end_s'])==(10,60))
             post={'values':{'cell_id':'DEMO-02','project':'demo','sample_type':'demo'}}
             d=req(a+'/drafts',post,201);expect('pending only',store.db.nwrite==0)
             endpoint='drafts/'+d['draft_id']+'/commit'

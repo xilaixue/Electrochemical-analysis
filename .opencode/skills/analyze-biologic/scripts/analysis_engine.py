@@ -3,13 +3,18 @@ import json,re,math
 from pathlib import Path
 import numpy as np
 from eclab_io import read,check,LABELS
+import decisions
+from impedance_review import impedance_checks
+from electro_features import cv_checks,cycling
 from domain import describe,pulses,pitt,cv,basic
 from eis import ALL,spectra,fit_spectrum,fit_group,window
 from measurement import summary
 from fit_context import ADVANCED,validate_extra,build
 
 from method_basis import VERSION,method_basis
-DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='modulus',
+DEFAULT=dict(diffusion_model='auto',phase_risk=False,kinetic_risk=False,pitt_delay_s=None,
+    drt='auto',cv_semiintegral=False,charge_sign='positive',ica_bin_mV=10.,
+    method='auto',system='unknown',channel='we',model='auto',weight='modulus',
     fmin_Hz=0.,fmax_Hz=1e12,exclude_Hz=[],spectra=[],rows=None,segments={},
     length_um=None,planar_confirmed=False,confirm_titration=False,rest_mA=None,
     min_r2=.98,max_drift_mV_min=.1,min_dEs_mV=.2,max_Fo=.1,gitt_window_s=None,
@@ -18,7 +23,7 @@ DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='mo
     prominence_mA=None,oxidation_V=None,reduction_V=None,anodic_V=None,cathodic_V=None,
     chart_title='',plot_segment=None,voltammetry_sign='anodic_positive',
     cottrell_window_s=None,ca_delay_s=None,**ADVANCED)
-ENUM={'method':['auto','GITT','PITT','EIS','CV','LSV','CA','CP','GCPL','HPPC','OCV','MIXED'],
+ENUM={'diffusion_model':['auto','analytic','finite_slab'],'drt':['auto','off','on'],'charge_sign':['positive','negative'],'method':['auto','GITT','PITT','EIS','CV','LSV','CA','CP','GCPL','HPPC','OCV','MIXED'],
       'system':['unknown','insertion_half','three_electrode','full_cell','li_li','li_cu','blocking','other'],
       'voltammetry_sign':['anodic_positive','cathodic_positive'],
       'channel':['we','ce','cell'],'model':['auto']+ALL,'weight':['modulus','uniform'],'baseline':['none','linear']}
@@ -45,9 +50,9 @@ def validate(p):
         elif k=='segments':
             if not isinstance(v,dict) or len(v)>500:raise ValueError('segments 无效')
             for n,u in v.items():
-                if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA','initial','bounds','sample_context','profile_id'}:raise ValueError('段号或分段修改字段无效')
+                if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA','initial','bounds','sample_context','profile_id','diffusion_model','phase_risk','kinetic_risk','drt'}:raise ValueError('段号或分段修改字段无效')
                 validate({**c,'segments':{},**u})
-        elif k in ['confirm_titration','planar_confirmed']:
+        elif k in ['confirm_titration','planar_confirmed','phase_risk','kinetic_risk','cv_semiintegral']:
             if type(v)!=bool:raise ValueError(k+' 应为布尔值')
         elif k=='chart_title':
             if not isinstance(v,str) or len(v)>80 or any(ord(q)<32 for q in v):raise ValueError('请输入不超过 80 字的单行标题')
@@ -57,6 +62,7 @@ def validate(p):
             if v is not None and (type(v)!=int or v<1):raise ValueError('plot_segment 应为正整数')
         elif v is None and DEFAULT[k] is None:continue
         elif not finite(v) or (k not in ['initial_V','background_mA'] and v<0):raise ValueError('数值无效 '+k)
+    if not .1<=c['ica_bin_mV']<=500 or not 0<c['max_Fo']<=.1:raise ValueError('请使用 0.1 至 500 mV 电压分箱，短时 Fo 阈值应在 (0, 0.1] 内')
     if c['length_um']==0 or c['fmin_Hz']>=c['fmax_Hz'] or not (0<c['min_r2']<=1) or not (0<c['max_Fo']<=1) or c['step_mV']==0:raise ValueError('请核对长度、步长、频率范围、R² 和 Fo')
     return c
 
@@ -118,6 +124,10 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
     if decision['confidence']=='medium':
         result['status']='review';d.notes.append('按波形推断，须复核技术与实验目的。')
     tables=result['tables']
+    if c['diffusion_model']!='auto' and m not in ('GITT','PITT'):raise ValueError('扩散模型选项仅用于 GITT 或 PITT')
+    if c['drt']=='on' and m not in ('EIS','MIXED'):raise ValueError('DRT 需要完整阻抗谱')
+    if c['cv_semiintegral'] and m!='CV':raise ValueError('CV 半积分只在循环伏安扫描上执行')
+    if c['pitt_delay_s'] is not None and m!='PITT':raise ValueError('阶跃延迟仅用于 PITT')
     if c['cottrell_window_s'] and m!='CA':
         raise ValueError('Cottrell 窗口仅用于 CA。先核实实验类型，必要时明确指定 CA。')
     if m in ('CV','LSV'):
@@ -160,6 +170,7 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
                 for pt in points:pt.update(file_index=ctx['file_index'],source_row=pt['row']-source['offset'])
             if ctx.get('issues'):d.notes.append('警告：'+ ' / '.join(ctx['issues']))
             for k,items in [('eis',[row]),('parameters',pars),('circuits',options),('impedance',points)]:tables.setdefault(k,[]).extend(items)
+        impedance_checks(d,gs,ids,plans,tables)
         d.notes.append('无支路约束时按峰频降序编号。受约束的支路保留参数身份。电路不能自动归属 SEI 或电荷转移。')
         if m=='MIXED':d.notes.append('频扫已单独拟合，非频扫工步列在 steps，指定 rows 可单独重算。')
     if m not in ('EIS','ZIR','UNKNOWN'):
@@ -174,6 +185,8 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
             elif m=='PITT':tables.update(pitt(d,c))
             elif m=='CV':tables.update(cv(d,c))
             else:tables.update(basic(d,c,m))
+            if m=='CV':cv_checks(d,c,tables)
+            if m=='GCPL':tables.update(cycling(d,c))
     tables={k:v for k,v in tables.items() if v}
     if offset:
         for items in tables.values():
@@ -202,10 +215,12 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
         used={str(r[k]) for name in ['eis','pulses','pitt','branches'] for r in tables.get(name,[]) for k in ('spectrum','step','branch') if k in r}
         if set(c['segments'])-used:raise ValueError('指定的分段编号在本次选择范围内不存在')
     if c['plot_segment'] and not any(r.get('spectrum',r.get('step',r.get('branch')))==c['plot_segment'] for name in ['eis','pulses','pitt','branches','steps'] for r in tables.get(name,[])):raise ValueError('所选绘图段不存在')
+    tables['decisions']=decisions.describe(m,tables)
+    if any(q['verdict'] in ('review','withheld') for q in tables['decisions']):result['status']='review'
     return clean(result),d
 
 def brief(r,limit=8):
     q={k:v for k,v in r.items() if k not in ('tables','columns','settings')}
     q['table_counts']={k:len(v) for k,v in r['tables'].items()}
-    q['tables']={k:v[:limit] for k,v in r['tables'].items() if k not in ('fit_points','impedance')}
+    q['tables']={k:v[:limit] for k,v in r['tables'].items() if k not in ('fit_points','impedance','drt','ica','semi_integral')}
     return q

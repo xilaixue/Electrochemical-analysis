@@ -99,7 +99,9 @@ def run(root,quick):
     ok('local input',g['meta']['method']=='GITT' and g['meta']['status']=='review')
     shifted=b.tool(dict(action='revise',params={'segments':{'2':{'gitt_window_s':[10,60]}}}),reply_to=g['meta']['run_id'])
     pulses=b.store.result(shifted['meta']['run_id'])['tables']['pulses']
-    ok('selected pulse only',[e['end_s'] for e in pulses]==[65,60,65])
+    original=b.store.result(g['meta']['run_id'])['tables']['pulses']
+    ok('selected pulse only',len(pulses)==3 and pulses[0]==original[0] and pulses[2]==original[2]
+       and pulses[1]['manual_window'] and (pulses[1]['start_s'],pulses[1]['end_s'])==(10,60))
     (folder/'DEMO-02_GITT.mpt').write_bytes(b'changed')
     refused('changed source',lambda:b.tool(dict(action='revise',params={'smooth':5}),reply_to=g['meta']['run_id']))
 if __name__=='__main__':

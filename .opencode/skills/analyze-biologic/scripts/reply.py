@@ -118,7 +118,20 @@ def render(r,previous=None):
             out.append(table(['谱','电路','有效点','R₀ / Ω','RMS / %'],[(q['spectrum'],q.get('model'),q.get('n'),q.get('R0_ohm'),q.get('rms_pct')) for q in slice_rows(spectra,i,'spectrum')]))
             flagged=sum(not q.get('review','').startswith('数值筛查') for q in spectra)
             if flagged:notes.append(f'{flagged} 个谱需复核，详见导出明细。')
+    if t.get('decisions'):
+        verdict={'conditional':'有条件采用','descriptive':'描述性','review':'待复核','withheld':'暂不定量'}
+        routes={'early_sqrt':'短时 √t','long_time':'长时尾段','finite_slab':'有限平板反演','withheld':'未采用'}
+        target=None
+        evidence=t['decisions'][:4]
+        if focus:
+            target=next((v for v in t['decisions'] if v['target'].split()[-1]==str(focus)),None)
+            if target and target not in evidence:evidence=evidence[:3]+[target]
+        out.append(table(['对象','方法','判断','证据','局限'],[
+            [v['target'],routes.get(v['route'],v['route']),verdict[v['verdict']],v['evidence'],v['limits']] for v in evidence]))
+        out.append('**建议下一步**　'+' '.join(dict.fromkeys(literal(v['next_experiment']) for v in evidence)))
     groups=[
+      ('cycles','sequence',[('cycle','圈次'),('charge_mAh','充电 / mAh'),('discharge_mAh','放电 / mAh'),('CE_pct','CE / %'),('energy_efficiency_pct','能量效率 / %'),('retention_pct','保持率 / %')]),
+      ('cv_scaling','direction',[('direction','扫描方向'),('n','分支数'),('b','峰电流幂指数'),('r2','R²')]),
       ('pulses','step',[('step','脉冲'),('polarization_mV','极化 / mV'),('R_10s_ohm','R 10 s / Ω'),('start_s','起点 / s'),('end_s','终点 / s'),('r2','R²'),('D_app_cm2_s','D表观 / cm²·s⁻¹')]),
       ('pitt','step',[('step','阶跃'),('E_V','电位 / V'),('start_s','起点 / s'),('end_s','终点 / s'),('tau_decay_s','τ / s'),('r2','R²'),('D_app_cm2_s','D表观 / cm²·s⁻¹')]),
       ('pairs','cycle',[('cycle','圈次'),('Epa_V','氧化峰 / V'),('Epc_V','还原峰 / V'),('delta_Ep_mV','峰间距 / mV')]),
@@ -128,7 +141,7 @@ def render(r,previous=None):
       ('steps','step',[('step','工步'),('kind','标记'),('duration_s','时长 / s'),('end_V','末电位 / V'),('Q_mAh','电量 / mAh'),('tail_mV_min','尾段 / mV·min⁻¹')])]
     for key,ident,fields in groups:
         rows=t.get(key,[])
-        if not rows:continue
+        if not rows or (key=='steps' and t.get('cycles')):continue
         selected=slice_rows(rows,focus,ident)
         if kind=='HPPC':fields=[(k,v) for k,v in fields if k in ['step','polarization_mV','R_10s_ohm']]
         out.append(table([col for k,col in fields],[[z.get(k) for k,col in fields] for z in selected]))
@@ -140,7 +153,7 @@ def render(r,previous=None):
     if previous and not t.get('eis') and r['status'] not in ('blocked','needs_input'):
         diffs=r.get('changes',[])
         if diffs:
-            out.append(table(['段号','变化项','上次','本次'],[(v.get('step',v.get('branch',v.get('cycle'))),v['key'],v['before'],v['after']) for v in diffs[:6]]))
+            out.append(table(['段号','变化项','上次','本次'],[(v.get('step',v.get('branch',v.get('cycle',v.get('sequence')))),v['key'],v['before'],v['after']) for v in diffs[:6]]))
         else:out.append('未检出可逐项比较的数值变化，请查看本次分段和窗口。')
     if r['status']=='blocked':out.append('已停止拟合。请核对是否来自同次测试、导出是否包含全行及列单位。')
     if state=='matched':out.append('已关联电芯 **'+literal(link['cell']['id'])+'**，未提交入库。')
@@ -158,6 +171,9 @@ def render(r,previous=None):
     artifacts=[{'name':f,'role':'image' if f=='plot.png' else 'file'} for f in r['artifacts']]
     meta=dict(run_id=r['run_id'],parent_id=r.get('parent_id'),synthetic=demo,method=kind,status=r['status'],link_status=state,
               comparison=(check or {}).get('status'),changed_settings=r.get('changed_settings',{}))
+    if t.get('decisions'):
+        meta['decisions']=t['decisions'][:32]
+        if focus and target and target not in meta['decisions']:meta['decisions'][-1]=target
     if data:meta['measurement']={k:v for k,v in data.items() if k not in ('files','scans')}
     if t.get('conditions'):meta['conditions']=t['conditions'][:32]
     if r.get('questions'):meta.update(questions=r['questions'],awaiting_fixed=bool(r.get('fixed_proposal')))

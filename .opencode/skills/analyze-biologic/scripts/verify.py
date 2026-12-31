@@ -25,12 +25,16 @@ def samples(path):
         return b'MODULE'+name.ljust(10)+b'example'.ljust(25)+struct.pack('<IIII',0xffffffff,len(body),0,ver)+b'02/01/25'+body
     header=struct.pack('<IHHHH',len(f),3,32,37,38).ljust(1007,b'\0')
     (path/'DEMO-01_PEIS.mpr').write_bytes(b'BIO-LOGIC MODULAR FILE\x1a'.ljust(48)+bytes(4)+mod(b'VMP Set',bytes([29,0]),10)+mod(b'VMP data',header+vals.tobytes(),11))
-    rows=[]
-    for j in range(4):
-        v=3.0+.002*j
-        for _ in range(80):rows.append([len(rows),v,0])
-        if j<3:
-            for t in range(101):rows.append([len(rows),v+.003+.001*np.sqrt(t),1])
+    rows=[[float(j),3.,0.] for j in range(80)]
+    # Exact constant-flux diffusion series, sampled through the return to equilibrium.
+    modes=(np.arange(1,180)*np.pi)**2
+    def step(u):return u+1/3-2*np.sum(np.exp(-modes*u)/modes) if u else 0.
+    Fo=4/np.pi*(.002/.1)**2*100
+    for j in range(3):
+        v=3.0+.002*j;start=rows[-1][0]+1
+        for t in range(101):rows.append([start+t,v+.003+.002*step(Fo*t/100)/Fo,1])
+        for dt in np.r_[np.linspace(1,150,40),np.linspace(200,6500,40)]:
+            rows.append([start+100+dt,v+.002*(step(Fo*(1+dt/100))-step(Fo*dt/100))/Fo,0])
     write(path/'DEMO-02_GITT.mpt','Galvanostatic Cycling with Potential Limitation',nam,rows)
     rows=[]
     for j in range(3):
@@ -47,6 +51,22 @@ def samples(path):
     # A known diffusion-like transient plus a small, constant background (mA).
     write(path/'DEMO-05_CA.mpt','Chronoamperometry',nam+['step time/s'],
           np.column_stack([elapsed+2,np.full_like(elapsed,3.3),.12/np.sqrt(elapsed)+.005,elapsed]))
+
+    rows=[[float(j),3.,0.] for j in range(80)]
+    fo=.8
+    for t in range(101):rows.append([80+t,3.001+.005*step(fo*t/100)/fo,1])
+    for s in range(1,501):rows.append([180+s,3+.005*(step(fo*(1+s/100))-step(fo*s/100))/fo,0])
+    write(path/'DEMO-07_GITT-finite.mpt','GITT',nam,rows)
+    rows=[]
+    for j in range(3):
+        for sign in [1,-1]:
+            start=rows[-1][0]+1 if rows else 0.
+            for x in np.linspace(0,1,161):
+                f=x if sign>0 else 1-x
+                rows.append([start+3600*x*(1-.01*j)*(1 if sign>0 else .98),
+                             3.1+.8*f+.05*np.tanh((f-.5)*7)+.04*sign,sign,j+1])
+    write(path/'DEMO-08_GCPL.mpt','Galvanostatic Cycling with Potential Limitation',
+          ['time/s','Ecell/V','I/mA','cycle number'],rows)
 
 def example(store):
     out=store.home/'inbox'/'demo';samples(out)

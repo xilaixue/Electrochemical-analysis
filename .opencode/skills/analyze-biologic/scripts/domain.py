@@ -2,6 +2,7 @@
 import numpy as np
 from scipy.signal import find_peaks,savgol_filter
 from eis import spectra
+import transport
 
 def blocks(tag):
     return [g for g in np.split(np.arange(len(tag)),np.where(tag[1:]!=tag[:-1])[0]+1) if len(g)]
@@ -55,6 +56,12 @@ def describe(d,c):
                     dec=sum(abs(a['I'][g[0]])>abs(a['I'][g[-1]])*1.3 for g in plateau)
                     if np.ptp(ev)>=c['step_mV']*1e-3 and dec>=2:
                         method='PITT';choices=['PITT','CA'];confidence='medium';why.append('多次电位阶跃，电流衰减，需确认是否滴定')
+            elif tech in ('GCPL','BCD') and all(
+                    any(ss[g[0]]==s and len(g)>=10 and np.ptp(a['E'][g])>.15 and
+                        ('cyc' in a or np.ptp(a['t'][g])>=300) for g in gs) for s in (1,-1)):
+                method='GCPL';confidence='high' if 'cyc' in a else 'medium'
+                why.append('循环测试标记及双向大跨度充放电段')
+                if 'cyc' not in a:why.append('缺仪器圈号，先核对循环边界和电流符号')
             elif len(triplets)>=2:
                 sign={ss[g[0]] for g in triplets};dur=np.array([np.ptp(a['t'][g]) for g in triplets])
                 method='GITT' if (len(sign)==1 or np.median(dur)>=60) else 'HPPC'
@@ -96,15 +103,6 @@ def integral(t,I):
 
 def by_id(c,i):
     return {**c,**c['segments'].get(str(i),{})}
-def gate(c,bad,d):
-    if c['system']=='three_electrode' and d.cell_voltage_only:
-        bad.append('三电极分析缺 Ewe，不能用 Ecell 推算单电极扩散系数')
-    if c['system'] not in ('insertion_half','three_electrode'):bad.append('未确认单电极嵌入体系')
-    if not c['planar_confirmed']:bad.append('未确认单相平板近似及几何参数')
-    if not c['length_um']:bad.append('缺有效扩散长度')
-    if c['method']=='auto' and not c['confirm_titration']:bad.append('需确认滴定协议')
-    return False if bad else True
-
 def regress(tag,j,g,t,x,y,mask,r,pts,bad):
     ok=mask & np.isfinite(x)&np.isfinite(y)
     r['fit_n']=ok.sum()
@@ -147,32 +145,39 @@ def pulses(d,c,method):
               off_jump_mV=(v[-1]-E[post[0]])*1000)
         elif method=='GITT':bad.append('缺后静置')
         if method=='GITT':
-            r['D_app_cm2_s']=None
-            if len(pre) and len(post):
-                de=e1-e0;r.update(delta_Es_mV=de*1000)
-                if not(np.isfinite(d0+d1) and max(abs(d0),abs(d1))<=cfg['max_drift_mV_min']):bad.append('静置末端漂移过大或点数不足')
-                if abs(de)*1000<cfg['min_dEs_mV']:bad.append('平衡电位差太小，检查平坦区或相变')
-            lo,hi=cfg['gitt_window_s'] or [.10*tau,.65*tau]
-            k=regress('GITT',j,g,t,np.sqrt(t),v,(t>=lo)&(t<=hi)&(t>0),r,pts,bad)
-            if k is not None:
-                if r['r2']<cfg['min_r2'] or abs(k)<1e-12:bad.append('E–√t 线性不足')
-                if 'E0_V' in r:r['jump_extrap_mV']=(r['intercept']-r['E0_V'])*1000
-                if len(pre) and len(post) and k*de<=0:bad.append('斜率与准平衡变化方向矛盾')
-                if gate(cfg,bad,d):
-                    L=cfg['length_um']*1e-4
-                    D=4/np.pi*(L*de/(tau*k))**2
-                    r['Fo_pulse']=D*tau/L**2
-                    if r['Fo_pulse']>cfg['max_Fo']:bad.append('脉冲超出短时近似')
-                    elif np.isfinite(D) and D>0:r['D_app_cm2_s']=D
+            if len(pre) and len(post):r.update(delta_Es_mV=(e1-e0)*1000)
+            (lo,hi),diagnostics=transport.select_window(t,v,cfg)
+            r.update(diagnostics)
+            check=[]
+            k=regress('GITT',j,g,t,np.sqrt(t),v,(t>=lo)&(t<=hi)&(t>0),r,pts,check)
+            r['window_checks']=check
+            transport.gitt(d,cfg,r,t,v,pre,post,bad,k)
+            if r['route']=='finite_slab':
+                fo=r['inverse']['Fo_fit']
+                # Store predictions for the pulse AND open-circuit validation, not the rejected line.
+                pts[:]=[pt for pt in pts if pt['step']!=j]
+                dt=T[post]-T[g[-1]]
+                h_on=transport.flux_step(fo*t/tau)/fo
+                h_off=(transport.flux_step(fo*(1+dt/tau))-transport.flux_step(fo*dt/tau))/fo
+                predictions=np.r_[e0+(e1-e0)*h_on+r['inverse']['offset_mV']/1000,e0+(e1-e0)*h_off]
+                for idx,elapsed,yhat in zip(np.r_[g,post],np.r_[t,tau+dt],predictions):
+                    pts.append(dict(test='GITT_finite',step=j,row=idx+1,t_s=elapsed,x=elapsed,y=E[idx],
+                        predicted=yhat,residual=E[idx]-yhat))
         r['review']=' / '.join(bad) or ('表观值，复查单相假设' if method=='GITT' else '采样点与插值结果')
     return {'pulses':out,'fit_points':pts}
 
 def pitt(d,c):
     a=d.a;T,E,I=a['t'],a['E'],a['I'];out=[];pts=[]
     groups=vsteps(a,c)
+    if c['pitt_delay_s'] is not None and 'ts' in a:raise ValueError('已有工步时间，不能重复加延迟')
     for h,g in enumerate(groups):
         if 'mode' in a and np.all(a['mode'][g]==3):continue
         j=len(out)+1;cfg=by_id(c,j);bad=[];t=T[g]-T[g[0]]
+        clock=False
+        if 'ts' in a and np.all(np.isfinite(a['ts'][g])) and min(a['ts'][g])>=0 and np.allclose(np.diff(t),np.diff(a['ts'][g]),rtol=.01,atol=.01):
+            t=a['ts'][g];clock=True
+        elif cfg['pitt_delay_s'] is not None:
+            t=t+cfg['pitt_delay_s'];clock=True
         v=E[g];raw=I[g];ii=raw-cfg['background_mA'];dur=t[-1]
         row=dict(step=j,first=g[0]+1,last=g[-1]+1,E_V=np.median(v),duration_s=dur,
                  I0_mA=raw[0],I_end_mA=raw[-1],Q_mAh=integral(t,raw),D_app_cm2_s=None)
@@ -186,6 +191,10 @@ def pitt(d,c):
             if abs(row['delta_E_mV'])>cfg['max_step_mV']:bad.append('首阶电位变化过大')
         else:bad.append('缺阶跃前电位')
         if abs(row.get('delta_E_mV',np.inf))<.01:bad.append('未检出电位增量')
+        if not np.all(np.isfinite(ii)):bad.append('电流缺失')
+        if np.any(np.diff(t)<=0):bad.append('时间不递增')
+        if 'ts' in a and not clock:bad.append('工步时间异常')
+        fixed_bad=bad;bad=[]
         lo,hi=cfg['pitt_window_s'] or [dur*.45,dur*.9]
         region=(t>=lo)&(t<=hi)
         mask=region&(abs(ii)>cfg['noise_mA'])
@@ -200,7 +209,23 @@ def pitt(d,c):
             if k<0:
                 row['tau_decay_s']=-1/k;row['Fo_start']=-4*k*row['start_s']/np.pi**2
                 if row['Fo_start']<.2:bad.append('未进入平板长时区')
-            if gate(cfg,bad,d):row['D_app_cm2_s']=-4*k*(cfg['length_um']*1e-4)**2/np.pi**2
+        if mask.any() and k is not None and mask.sum()>=8:
+            ids=np.flatnonzero(mask)
+            fits=[lin(t[s],y[s]) for s in np.array_split(ids,2)]
+            if all(fits):
+                row['slope_split_fraction']=abs(fits[0]['slope']-fits[1]['slope'])/max(abs(k),1e-15)
+                if row['slope_split_fraction']>.20:bad.append('对数尾段斜率不稳定')
+        if k is not None and mask.sum()<8:bad.append('长时尾段不足 8 点')
+        if np.any(np.diff(np.sign(ii[abs(ii)>5*cfg['noise_mA']]))):fixed_bad.append('阶跃响应电流变号')
+        row['window_checks']=bad.copy()
+        transport.pitt_route(d,cfg,row,t,ii,v,fixed_bad,bad,k,clock)
+        bad=fixed_bad
+        if row['route']=='finite_slab':
+            pts[:]=[pt for pt in pts if pt['step']!=j]
+            x=np.flatnonzero(mask & (t>0)&(abs(ii)>5*cfg['noise_mA'])) if cfg['pitt_window_s'] else np.flatnonzero((t>0)&(abs(ii)>5*cfg['noise_mA']))
+            predicted=transport.log_pitt(row['inverse']['Fo_fit']*t[x]/t[-1])+row['inverse']['offset_log_mA']
+            for pos,yhat in zip(x,predicted):
+                pts.append(dict(test='PITT_finite',step=j,row=g[pos]+1,t_s=t[pos],x=t[pos],y=y[pos],predicted=yhat,residual=y[pos]-yhat))
         row['review']=' / '.join(bad) or '表观值，复查界面动力学与背景'
     return {'pitt':out,'fit_points':pts}
 

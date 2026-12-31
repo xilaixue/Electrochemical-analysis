@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "name": "DEMO-03_PITT.mpt",
   "sha256": "8fb0e46cbbdb74d1d59716c84243eb4d229ba6330d63d1e59d29ef39e9b7590d",
   "layout": "MPT utf-8-sig · header 5",
@@ -51,6 +51,14 @@
     ]
   },
   "settings": {
+    "diffusion_model": "auto",
+    "phase_risk": false,
+    "kinetic_risk": false,
+    "pitt_delay_s": null,
+    "drt": "auto",
+    "cv_semiintegral": false,
+    "charge_sign": "positive",
+    "ica_bin_mV": 10.0,
     "method": "auto",
     "system": "insertion_half",
     "channel": "we",
@@ -135,6 +143,9 @@
         "rmse": 1.2039637395641783e-13,
         "tau_decay_s": 50.000000000003695,
         "Fo_start": 0.43770751333486685,
+        "slope_split_fraction": 1.0928757898654692e-13,
+        "window_checks": [],
+        "route": "long_time",
         "review": "表观值，复查界面动力学与背景"
       },
       {
@@ -158,6 +169,9 @@
         "rmse": 1.2039637395641783e-13,
         "tau_decay_s": 50.000000000003695,
         "Fo_start": 0.43770751333486685,
+        "slope_split_fraction": 1.0928757898654692e-13,
+        "window_checks": [],
+        "route": "long_time",
         "review": "表观值，复查界面动力学与背景"
       },
       {
@@ -181,6 +195,9 @@
         "rmse": 1.2039637395641783e-13,
         "tau_decay_s": 50.000000000003695,
         "Fo_start": 0.43770751333486685,
+        "slope_split_fraction": 1.0928757898654692e-13,
+        "window_checks": [],
+        "route": "long_time",
         "review": "表观值，复查界面动力学与背景"
       }
     ],
@@ -1835,6 +1852,32 @@
         "predicted": -3.0762907318741375,
         "residual": 9.059419880941277e-14
       }
+    ],
+    "decisions": [
+      {
+        "target": "阶跃 1",
+        "route": "long_time",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，尾窗起点 Fo 0.438",
+        "limits": "表观值，复查界面动力学与背景",
+        "next_experiment": "记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。"
+      },
+      {
+        "target": "阶跃 2",
+        "route": "long_time",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，尾窗起点 Fo 0.438",
+        "limits": "表观值，复查界面动力学与背景",
+        "next_experiment": "记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。"
+      },
+      {
+        "target": "阶跃 3",
+        "route": "long_time",
+        "verdict": "conditional",
+        "evidence": "候选窗 R² 1，尾窗起点 Fo 0.438",
+        "limits": "表观值，复查界面动力学与背景",
+        "next_experiment": "记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。"
+      }
     ]
   },
   "status": "review",
@@ -1850,9 +1893,9 @@
       }
     ]
   },
-  "run_id": "07640c8d992df443a37fa85c",
-  "created_at": "2026-12-31T10:33:54.515108+00:00",
-  "parent_id": "022485e2dabc2a325bca72d3",
+  "run_id": "1e251057a96126ed4624a741",
+  "created_at": "2026-12-31T15:33:01.708422+00:00",
+  "parent_id": "3ec7d60155a2ac8eb28b9306",
   "source_kind": "synthetic",
   "link": {
     "status": "synthetic",
@@ -1894,6 +1937,13 @@
     {
       "table": "pitt",
       "step": 1,
+      "key": "route",
+      "before": "withheld",
+      "after": "long_time"
+    },
+    {
+      "table": "pitt",
+      "step": 1,
       "key": "review",
       "before": "缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
       "after": "表观值，复查界面动力学与背景"
@@ -1908,6 +1958,13 @@
     {
       "table": "pitt",
       "step": 2,
+      "key": "route",
+      "before": "withheld",
+      "after": "long_time"
+    },
+    {
+      "table": "pitt",
+      "step": 2,
       "key": "review",
       "before": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
       "after": "表观值，复查界面动力学与背景"
@@ -1918,6 +1975,13 @@
       "key": "D_app_cm2_s",
       "before": null,
       "after": 8.105694691386423e-09
+    },
+    {
+      "table": "pitt",
+      "step": 3,
+      "key": "route",
+      "before": "withheld",
+      "after": "long_time"
     },
     {
       "table": "pitt",

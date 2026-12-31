@@ -1,9 +1,11 @@
 # 在现有对话复算合成样本
 
-每个目录都有同一轮对话的 `message.json`、`result.json`、`series.csv`、`plot.png`、`analysis.xlsx` 和离线 `report.html`。示例 HTML 引用同目录的 plot.png，请一起下载。实际运行时的报告内嵌图片，可单独打开。消息中的附件地址演示宿主路由。直接查看时请用下表的文件链接。所有输入由 [生成函数](../.opencode/skills/analyze-biologic/scripts/verify.py) 构造，[demo](../demo) 保存了 1 个 MPR 和 5 个 MPT。不要将样例当作实测数据上传或登记。
+每个目录都有同一轮对话的 `message.json`、`result.json`、`series.csv`、`plot.png`、`analysis.xlsx` 和离线 `report.html`。示例 HTML 引用同目录的 plot.png，请一起下载。实际运行时的报告内嵌图片，可单独打开。消息中的附件地址演示宿主路由。直接查看时请用下表的文件链接。所有输入由 [生成函数](../.opencode/skills/analyze-biologic/scripts/verify.py) 构造，[demo](../demo) 保存了 2 个 MPR 和 8 个 MPT。不要将样例当作实测数据上传或登记。
 
 | 输入到原对话框的内容 | 预期结果 | 复核文件 |
 |---|---|---|
+| 跑一组合成有限扩散 GITT。 | 短时近似不成立。已知 10 μm 平板的反演值约 8.00 × 10⁻⁹ cm²/s | [图](gitt-finite/plot.png) · [JSON](gitt-finite/result.json) · [消息](gitt-finite/message.json) |
+| 跑一组合成循环。 | 三圈 CE 均约 98%，第 3 圈放电容量保持率约 98% | [图](cycling/plot.png) · [JSON](cycling/result.json) · [消息](cycling/message.json) |
 | 跑一组合成多谱 EIS 联合拟合。 | 159 个频点，共享 n1，三个温度工况独立估计 R0 | [图](joint/plot.png) · [JSON](joint/result.json) · [消息](joint/message.json) |
 | 跑一组合成 EIS，给我拟合图和参数。 | 67 个频点，MPR/MPT 一致，R₀ 约 4.20005 Ω | [图](turn1/plot.png) · [Excel](turn1/analysis.xlsx) · [消息](turn1/message.json) |
 | 只保留 1–10000 Hz，改成等权，和上次比较。 | 保留 38 点，排除 29 点。权重和窗口均改变，不可凭 RMS 直接认定结果更好。 | [图](turn2/plot.png) · [Excel](turn2/analysis.xlsx) · [消息](turn2/message.json) |

@@ -91,3 +91,10 @@ renderAnalysis(assistantMessageBody, message,
 - [项目常驻指令](https://opencode.ai/docs/instructions/)
 - [OpenCode MCP 配置](https://opencode.ai/docs/mcp-servers/)
 - [MCP 工具结果](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)
+
+## v1.4 对话结果
+
+- 现有服务继续用 POST /api/v1/chat 或 MCP analyze，工具定义与 openapi.json 和 examples/tool.json 同步。直接调用进程用 chat.py --once，单个 UTF-8 JSON 对象从标准输入传入。Codex 项目入口见 [.agents](.agents/skills/electrochemistry/SKILL.md)。OpenCode 可用 [/electrochem](.opencode/commands/electrochem.md)。
+- “跑一组合成有限扩散 GITT”映射为 `{"action":"demo","sample":"GITT_FINITE"}`。继承上次返回的 meta.run_id，用 `{"action":"revise","run_id":"<上一条 ID>","params":{"diffusion_model":"analytic"}}` 检验强制短时公式会拒报。循环演示传 CYCLING。
+- 在当前气泡显示 markdown、图片和附件。读取 meta.decisions 的 target、route、verdict、evidence、limits、next_experiment。该摘要最多 32 行，完整结果用 result.json。存在 needs_input 时等用户回复。不得把 review、withheld 或空值渲染成通过或零。
+- 结果中的 drt、ica、semi_integral 和逐点曲线仅在完整导出中获取。不要将这些数组回填到聊天上下文或草稿。对话历史只需保留 run_id、版本关系与必要的结果摘要。

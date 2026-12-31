@@ -18,6 +18,8 @@ def demo_request(prompt,previous=None):
     text=unicodedata.normalize('NFKC',prompt).strip().upper()
     text=re.sub(r'[\s,。.!]+$','',text)
     text=re.sub(r'[\s,]','',text).replace('–','-').replace('—','-')
+    if text in ('跑一组合成有限扩散GITT','跑一组合成GITT有限扩散'):return dict(action='demo',sample='GITT_FINITE')
+    if text in ('跑一组合成循环','跑一组合成CYCLING'):return dict(action='demo',sample='CYCLING')
     if text in ('跑一组合成多谱EIS联合拟合','跑一组合成EIS多谱联合拟合','合成多谱EIS联合拟合'):
         return dict(action='demo',sample='EIS_MULTI')
     m=re.fullmatch(r'(?:请)?(?:帮我)?(?:跑|做|分析|测试|生成)(?:一组|一次|一个)?合成(?:数据)?(EIS|GITT|PITT|CV|CA)(?:数据)?(?:给我拟合图和参数|给我拟合图和残差|并拟合|测试)?',text)
