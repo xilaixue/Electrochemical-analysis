@@ -14,6 +14,7 @@ def write(p,tech,names,data):
 
 def samples(path):
     path.mkdir(parents=True,exist_ok=True)
+    multi_sample(path)
     nam=['time/s','Ewe/V','I/mA']
     f=np.logspace(5,-2,67);w=2j*np.pi*f
     z=4.2+32/(1+32*.00016*w**.88)
@@ -185,3 +186,29 @@ def selftest():
         except ValueError:passed.append('Reject unknown circuit')
         else:raise AssertionError('unrecognized circuit accepted')
     return {'passed':len(passed),'checks':passed,'data':'synthetic only'}
+
+
+def multi_sample(path,cell='DEMO-06',scans=(0,1,2),filename='DEMO-06_PEIS'):
+    """Synthetic PEIS with one exponent shared across nonidentical frequency grids."""
+    root=path/filename
+    def module(name,body,version):
+        return b'MODULE'+name.ljust(10)+b'example'.ljust(25)+struct.pack('<IIII',0xffffffff,len(body),0,version)+b'02/01/25'+body
+    settings=bytearray(640);settings[0]=29
+    for i,text in [(7,f'cell_id={cell}; cathode=POS-A; anode=NEG-B'),(286,'POS-A'),(448,'EL-DEMO')]:
+        raw=text.encode();settings[i]=len(raw);settings[i+1:i+1+len(raw)]=raw
+    log=bytearray(960);struct.pack_into('<d',log,585,45689.5)
+    columns=(32,37,38,206,24,6,4,33)
+    record=struct.Struct('<ffffdfdf')
+    rows=[]
+    for j in scans:
+        f=np.logspace(4,-1,51+2*j)
+        r0=[.008,.006,.005][j];r1=[.024,.016,.010][j]
+        z=r0+r1/(1+r1*0.14*(2j*np.pi*f)**.86)
+        rng=np.random.default_rng(713+j)
+        z+=abs(z)*.0007*(rng.normal(size=len(f))+1j*rng.normal(size=len(f)))
+        for hz,w in zip(f,z):rows.append(record.pack(hz,w.real,-w.imag,[5,25,45][j],j+1,3.4+j*.2,len(rows)*2,.005))
+    head=struct.pack('<IH'+'H'*len(columns),len(rows),len(columns),*columns).ljust(1007,b'\0')
+    root.with_suffix('.mpr').write_bytes(b'BIO-LOGIC MODULAR FILE\x1a'.ljust(48)+bytes(4)+module(b'VMP Set',settings,10)+module(b'VMP data',head+b''.join(rows),11)+module(b'VMP LOG',log,10))
+    write(root.with_suffix('.mpt'),'Potentio Electrochemical Impedance Spectroscopy',
+          ['freq/Hz','Re(Z)/Ohm','-Im(Z)/Ohm','Temperature/°C','cycle number','Ewe/V','time/s','|Ewe|/V'],
+          [record.unpack(row) for row in rows])

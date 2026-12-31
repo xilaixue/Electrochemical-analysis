@@ -4,6 +4,7 @@
 
 | 输入到原对话框的内容 | 预期结果 | 复核文件 |
 |---|---|---|
+| 跑一组合成多谱 EIS 联合拟合。 | 159 个频点，共享 n1，三个温度工况独立估计 R0 | [图](joint/plot.png) · [JSON](joint/result.json) · [消息](joint/message.json) |
 | 跑一组合成 EIS，给我拟合图和参数。 | 67 个频点，MPR/MPT 一致，R₀ 约 4.20005 Ω | [图](turn1/plot.png) · [Excel](turn1/analysis.xlsx) · [消息](turn1/message.json) |
 | 只保留 1–10000 Hz，改成等权，和上次比较。 | 保留 38 点，排除 29 点。权重和窗口均改变，不可凭 RMS 直接认定结果更好。 | [图](turn2/plot.png) · [Excel](turn2/analysis.xlsx) · [消息](turn2/message.json) |
 | 跑一组合成 GITT。 | 3 个脉冲，缺少体系、几何与协议确认时保留空值 | [图](gitt/plot.png) · [JSON](gitt/result.json) |

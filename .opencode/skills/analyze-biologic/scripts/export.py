@@ -4,9 +4,9 @@ import html,base64,csv,re,threading,os,json
 import numpy as np
 from analysis_engine import clean,dump,LABELS
 
-TABLE={'eis':'阻抗谱','parameters':'拟合参数','circuits':'候选电路','impedance':'逐频残差','steps':'工步',
+TABLE={'conditions':'逐谱条件与字典','global_fit':'全局拟合','eis':'阻抗谱','parameters':'拟合参数','circuits':'候选电路','impedance':'逐频残差','steps':'工步',
 'pulses':'脉冲','pitt':'电位阶跃','fit_points':'回归点','branches':'扫描分支','peaks':'候选峰','pairs':'峰间距','tafel':'Tafel','cottrell':'Cottrell'}
-STATUS={'ready':'分析完成','review':'待复核','blocked':'对照异常，暂停拟合','inspected':'已识别'}
+STATUS={'needs_input':'等候用户补充','ready':'分析完成','review':'待复核','blocked':'对照异常，暂停拟合','inspected':'已识别'}
 DB={'synthetic':'合成数据 · 禁止入库','missing':'待补录','matched':'已关联','ambiguous':'候选待确认','conflict':'编号冲突','unavailable':'查询不可用','unconfigured':'未接入'}
 LOCK=threading.Lock()
 def show(x):
@@ -37,7 +37,31 @@ def render(r,d,folder):
             if r.get('source_kind')=='synthetic':title='合成数据    ·    '+title
             def pair(axis,title,x,y):
                 axis.set_title(title,pad=10);axis.set_xlabel(x);axis.set_ylabel(y)
-            if isE:
+            if isE and 'global_fit' in t and not num:
+                styles=plt.get_cmap('viridis')
+                all_specs=t['eis']
+                for j,row in enumerate(all_specs):
+                    i=row['spectrum'];pts=[q for q in t['impedance'] if q['spectrum']==i and q['used']]
+                    typ=next(q for q in t['conditions'] if q['spectrum']==i)
+                    color=styles((j+.25)/(len(all_specs)+.5))
+                    tag=f'#{i}'+('   '+show(typ['temperature_C'])+' °C' if 'temperature_C' in typ else '')
+                    tag+=('   SOC '+show(typ['soc_pct'])+'%' if 'soc_pct' in typ else '')
+                    vals=lambda name:np.array([q[name] for q in pts],float)
+                    f=vals('f_Hz');z=vals('Re_ohm')+1j*vals('Im_ohm');p=vals('fit_Re')+1j*vals('fit_Im')
+                    A.plot(z.real,-z.imag,'o',mfc='white',mec=color,ms=4)
+                    A.plot(p.real,-p.imag,color=color,lw=1.6,label=tag)
+                    B.semilogx(f,np.hypot(vals('res_Re_pct'),vals('res_Im_pct')),color=color,lw=1,marker='.',ms=3)
+                    for axis,fn in [(ax[2],abs),(ax[3],lambda x:np.angle(x,deg=True))]:
+                        axis.semilogx(f,fn(z),'o',mfc='white',mec=color,ms=3.5)
+                        axis.semilogx(f,fn(p),color=color,lw=1.35)
+                if len(all_specs)<=8:A.legend(loc='best')
+                A.set_aspect('equal',adjustable='datalim')
+                pair(A,'Nyquist    /    points + global fit','Re Z / Ω','−Im Z / Ω')
+                pair(B,'Complex residual magnitude','Frequency / Hz','|ΔZ| / |Z|   (%)')
+                pair(ax[2],'Bode magnitude','Frequency / Hz','|Z| / Ω');ax[2].set_yscale('log')
+                pair(ax[3],'Bode phase','Frequency / Hz','Phase / °')
+                title+=f"    ·    Joint fit    /    {len(all_specs)} spectra    /    Shared: "+', '.join(c['shared'])
+            elif isE:
                 num=num or t['eis'][0]['spectrum']
                 sub=[k for k in t['impedance'] if k['spectrum']==num]
                 col=lambda k:np.array([x[k] for x in sub],float)
@@ -139,6 +163,8 @@ def excel(r,folder):
           '关联':r.get('link',{}).get('status'),'电芯编号':r.get('link',{}).get('cell',{}).get('id'),
           '表格范围':'每张明细表前 80000 条，全部结果见 result.json。数据行从 1 起，时间单位 s。'}
     table('分析信息',[{'项目':k,'内容':v} for k,v in meta.items()])
+    table('测试记录',[{'项目':k,'内容':v} for k,v in r.get('measurement',{}).items()])
+    table('待确认',[{'问题':v} for v in r.get('questions',[])])
     table('方法依据',[{'项目':k,'内容':v} for k,v in basis_rows(r)])
     for k,v in r['tables'].items():table(TABLE[k],v)
     if r['comparison']:table('文件对照',r['comparison']['fields'])
@@ -150,12 +176,12 @@ def excel(r,folder):
 def save(r,d,folder):
     dump(folder/'result.json',r)
     fields=[k for k in LABELS if k in d.a]
-    if d.cell_voltage_only:fields.remove('E')
+    if d.cell_voltage_only and 'E' in fields:fields.remove('E')
     with (folder/'series.csv').open('w',newline='',encoding='utf-8-sig') as file:
         w=csv.writer(file);w.writerow(['row']+[LABELS[k] for k in fields])
         for i,v in enumerate(zip(*(d.a[k] for k in fields)),r['offset']+1):
             w.writerow([i]+[x if np.isfinite(x) else '' for x in v])
-    if r['status']!='blocked':render(r,d,folder)
+    if r['status'] not in ('blocked','needs_input','inspected'):render(r,d,folder)
     excel(r,folder)
     esc=lambda x:html.escape(show(x));cls=r['classification']
     content='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电化学分析</title><style>
@@ -166,6 +192,8 @@ def save(r,d,folder):
     content+=f"<header><small>EC-LAB　 /　 {esc(cls['instrument'])}　 /　 {esc(STATUS[r['status']])}</small><h1>{esc(cls['method'])}　{esc(r['name'])}</h1></header>"
     link=r.get('link',{});content+=f"<p>{r['n']:,} 个数据点　 ·　{esc(r['layout'])}　 ·　{esc(DB.get(link.get('status'),'本地分析'))}　{esc(link.get('cell',{}).get('id',''))}</p>"
     content+='<article>'+''.join('<p>'+esc(q)+'</p>' for q in cls['evidence']+r['notes'])+'</article>'
+    if r.get('questions'):content+='<article>'+''.join('<p>'+esc(q)+'</p>' for q in r['questions'])+'</article>'
+    content+='<details><summary>文件原始测试信息</summary><pre>'+esc(json.dumps(r.get('measurement',{}),ensure_ascii=False,indent=2))+'</pre></details>'
     if (folder/'plot.png').is_file():content+='<img alt="分析曲线" src="data:image/png;base64,'+base64.b64encode((folder/'plot.png').read_bytes()).decode()+'">'
     if basis_rows(r):
         content+='<section style="overflow-wrap:anywhere"><h2>方法依据</h2>'

@@ -1,9 +1,9 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 2 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 3 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 1 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 2 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 3 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 3 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/6de6e5b3a76c76cbba3caa74/files/plot.png)\n\n[result.json](/agent/results/6de6e5b3a76c76cbba3caa74/files/result.json)　·　[analysis.xlsx](/agent/results/6de6e5b3a76c76cbba3caa74/files/analysis.xlsx)　·　[report.html](/agent/results/6de6e5b3a76c76cbba3caa74/files/report.html)　·　[series.csv](/agent/results/6de6e5b3a76c76cbba3caa74/files/series.csv)",
+  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 622 s\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 2 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n| 3 | 13 | 6.16228 | 10 | 65 | 1 | 5.09296e-10 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 1 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 2 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n| 3 | D\\_app\\_cm2\\_s | — | 5.09296e-10 |\n| 3 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查单相假设 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/7f20f0c4c3bad46b2777fbcd/files/plot.png)\n\n[result.json](/agent/results/7f20f0c4c3bad46b2777fbcd/files/result.json)　·　[analysis.xlsx](/agent/results/7f20f0c4c3bad46b2777fbcd/files/analysis.xlsx)　·　[report.html](/agent/results/7f20f0c4c3bad46b2777fbcd/files/report.html)　·　[series.csv](/agent/results/7f20f0c4c3bad46b2777fbcd/files/series.csv)",
   "meta": {
-    "run_id": "6de6e5b3a76c76cbba3caa74",
-    "parent_id": "fac824feda446f04056b1d65",
+    "run_id": "7f20f0c4c3bad46b2777fbcd",
+    "parent_id": "1cd1980768ec7fde1f0a502f",
     "synthetic": true,
     "method": "GITT",
     "status": "review",
@@ -27,6 +27,32 @@
         "after": true
       }
     },
+    "measurement": {
+      "technique": "GCPL",
+      "measured": {
+        "time_s": {
+          "min": 0.0,
+          "median": 311.0,
+          "max": 622.0,
+          "count": 623,
+          "source": "time/s"
+        },
+        "Ewe_V": {
+          "min": 3.0,
+          "median": 3.006,
+          "max": 3.017,
+          "count": 623,
+          "source": "Ewe/V"
+        },
+        "current_mA": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "count": 623,
+          "source": "I/mA"
+        }
+      }
+    },
     "method_basis": {
       "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
       "url": "https://search.worldcat.org/isbn/9780471043720",
@@ -48,27 +74,27 @@
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/6de6e5b3a76c76cbba3caa74/files/result.json"
+      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/6de6e5b3a76c76cbba3caa74/files/plot.png"
+      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/6de6e5b3a76c76cbba3caa74/files/analysis.xlsx"
+      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/6de6e5b3a76c76cbba3caa74/files/report.html"
+      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/6de6e5b3a76c76cbba3caa74/files/series.csv"
+      "url": "/agent/results/7f20f0c4c3bad46b2777fbcd/files/series.csv"
     }
   ]
 }

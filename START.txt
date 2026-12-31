@@ -1,7 +1,10 @@
-﻿BioLogic 对话分析 1.2.0　Windows x64 / CPython 3.11 / 离线安装
+﻿BioLogic 对话分析 1.3.0　Windows x64 / CPython 3.11 / 离线安装
 
 Windows 离线 ZIP 已含 wheels，解压后直接安装。仅下载源码时，请在联网准备机先执行 python prepare_wheels.py，再复制整个项目到离线设备。
 源代码与说明见 README.md。
+
+原项目升级时改用 upgrade.cmd，选择原项目目录。已有配置文件不覆盖。先核对 settings.json 的 anode 字段映射。
+可在对话中发“跑一组合成多谱 EIS 联合拟合”。字典、固定值与多文件用法见 Joint_EIS.md。
 
 用户怎么用
 在现有 Agent 对话框直接发这两句。第二句保持在同一个会话。

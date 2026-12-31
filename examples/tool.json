@@ -1,6 +1,6 @@
 {
   "name": "analyze",
-  "description": "处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT、CV 或 CA，上传 MPR / MPT 要求分析，或追问改频段、等权、换电路、重算某段、调峰窗、指定 Cottrell 时间窗或改伏安电流符号时，直接调用本工具。普通原理问答无需调用。示例 {\"action\":\"demo\",\"sample\":\"EIS\"}。在当前对话回复结果，保留图片和附件。禁止自动入库。",
+  "description": "处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT、CV 或 CA，上传 MPR / MPT 要求分析，或追问改频段、等权、换电路、重算某段、调峰窗、指定 Cottrell 时间窗或改伏安电流符号时，直接调用本工具。普通原理问答无需调用。示例 {\"action\":\"demo\",\"sample\":\"EIS\"}。在当前对话回复结果，保留图片和附件。禁止自动入库。 同电芯多温度、多 SOC、多循环跨文件用 collection。单文件多谱直接传 joint=true 和 shared。等待补充时逐项询问本人。",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -25,12 +25,13 @@
         "type": "string",
         "enum": [
           "EIS",
+          "EIS_MULTI",
           "GITT",
           "PITT",
           "CV",
           "CA"
         ],
-        "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。"
+        "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。"
       },
       "source": {
         "type": "object",
@@ -45,7 +46,8 @@
             "enum": [
               "local",
               "upload",
-              "archive"
+              "archive",
+              "collection"
             ]
           },
           "path": {
@@ -65,6 +67,47 @@
           },
           "file_id": {
             "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 32,
+            "items": {
+              "type": "object",
+              "description": "仅 analyze。宿主提供的文件引用，禁止臆造。",
+              "required": [
+                "kind"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "upload",
+                    "archive"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "upload_id": {
+                  "type": "string"
+                },
+                "reference_upload_id": {
+                  "type": "string"
+                },
+                "cell_id": {
+                  "type": "string"
+                },
+                "file_id": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       },
@@ -75,7 +118,7 @@
       "params": {
         "type": "object",
         "additionalProperties": true,
-        "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。"
+        "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。"
       },
       "run_id": {
         "type": "string",

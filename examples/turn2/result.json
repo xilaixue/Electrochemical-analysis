@@ -1,10 +1,30 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "DEMO-01_PEIS.mpr",
   "sha256": "73ad2ea4ee6eb6a2036647bb431026252eb74486720742bff4a350cfc2a33b35",
   "layout": "MPR v11 · 0x1D · 3 labels",
   "n": 67,
   "offset": 0,
+  "measurement": {
+    "technique": "PEIS",
+    "measured": {
+      "frequency_Hz": {
+        "min": 0.009999999776482582,
+        "median": 31.62277603149414,
+        "max": 100000.0,
+        "count": 67,
+        "source": "MPR id 32"
+      }
+    },
+    "values": {
+      "settings_version": 10
+    },
+    "sources": {
+      "settings_version": "VMP Set"
+    },
+    "conflicts": [],
+    "spectrum_count": 1
+  },
   "columns": {
     "f": "MPR id 32",
     "zr": "MPR id 37",
@@ -65,7 +85,18 @@
     "plot_segment": null,
     "voltammetry_sign": "anodic_positive",
     "cottrell_window_s": null,
-    "ca_delay_s": null
+    "ca_delay_s": null,
+    "initial": {},
+    "bounds": {},
+    "fixed": {},
+    "confirm_fixed": false,
+    "shared": [],
+    "joint": false,
+    "inspect_only": false,
+    "prior_mode": "auto",
+    "sample_context": {},
+    "profile_id": "",
+    "same_cell": false
   },
   "comparison": {
     "source": "DEMO-01_PEIS.mpr",
@@ -112,9 +143,23 @@
   },
   "notes": [
     "合成数据，仅作流程验证，已隔离 Archive。",
-    "弧按峰频编号。电路参数不自动归为 SEI 或电荷转移。"
+    "无支路约束时按峰频降序编号。受约束的支路保留参数身份。电路不能自动归属 SEI 或电荷转移。"
   ],
   "tables": {
+    "conditions": [
+      {
+        "spectrum": 1,
+        "file_index": 1,
+        "origin": {},
+        "dictionary_version": null,
+        "profile_id": null,
+        "dictionary_status": "no_profiles",
+        "model": "auto",
+        "initial": {},
+        "bounds": {},
+        "manual_overrides": {}
+      }
+    ],
     "eis": [
       {
         "spectrum": 1,
@@ -137,6 +182,7 @@
         "rms_pct": 0.042974948342125154,
         "aicc": -1228.1859926905397,
         "condition": 13.615274231560466,
+        "Rp_ohm": 32.00314386896575,
         "arc1_peak_Hz": 63.820437538671406,
         "review": "数值筛查通过，归属待确认"
       }
@@ -147,28 +193,48 @@
         "model": "R0-RQ",
         "parameter": "R0_ohm",
         "value": 4.199911727205584,
-        "local_se": 0.0017485716090163991
+        "local_se": 0.0017485716090163991,
+        "scope": "local",
+        "initial": 4.286402702331543,
+        "lower": 1e-18,
+        "upper": 1000000000000000.0,
+        "at_bound": false
       },
       {
         "spectrum": 1,
         "model": "R0-RQ",
         "parameter": "R1_ohm",
         "value": 32.00314386896575,
-        "local_se": 0.002908002740822577
+        "local_se": 0.002908002740822577,
+        "scope": "local",
+        "initial": 31.737351417541504,
+        "lower": 1e-18,
+        "upper": 1000000000000000.0,
+        "at_bound": false
       },
       {
         "spectrum": 1,
         "model": "R0-RQ",
         "parameter": "Q1_S_s^n",
         "value": 0.00016001119441158736,
-        "local_se": 9.419044697274046e-08
+        "local_se": 9.419044697274046e-08,
+        "scope": "local",
+        "initial": 0.00018815765908440266,
+        "lower": 1e-18,
+        "upper": 1000000000000000.0,
+        "at_bound": false
       },
       {
         "spectrum": 1,
         "model": "R0-RQ",
         "parameter": "n1",
         "value": 0.8799593187056853,
-        "local_se": 0.00010247816513506742
+        "local_se": 0.00010247816513506742,
+        "scope": "local",
+        "initial": 0.85,
+        "lower": 0.15,
+        "upper": 1.0,
+        "at_bound": false
       }
     ],
     "circuits": [
@@ -1175,9 +1241,9 @@
       }
     ]
   },
-  "run_id": "e284574ff82350086f888a76",
-  "created_at": "2026-12-31T04:04:41.636732+00:00",
-  "parent_id": "74e5cadcfd19545e5c32ab1d",
+  "run_id": "ae64aecd7ca44b001a22b71f",
+  "created_at": "2026-12-31T10:33:50.597426+00:00",
+  "parent_id": "e27f2d4dec2cb7fc8d22d343",
   "source_kind": "synthetic",
   "link": {
     "status": "synthetic",

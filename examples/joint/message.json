@@ -1,0 +1,230 @@
+{
+  "type": "analysis",
+  "markdown": "**合成数据 · EIS**　DEMO-06\\_PEIS.mpr　·　分析完成\n\n**3 张谱联合拟合**，共 159 个有效频点。第 1 谱按 **R0-RQ** 拟合，采用模值加权，纳入 **51** 个频点。R₀ 为 **0.00799733 Ω**，相对 RMS 为 **0.0892163%**。\n\n有效频率与复阻抗，识别 3 段频扫。\n\n**文件记录**　电芯 DEMO-06　·　采集时间 2025-02-01T12:00:00.000　·　电极材料（未分极性） POS-A　·　电解液 EL-DEMO　·　正极 POS-A　·　负极 NEG-B　·　实测温度 5 至 45 °C　·　Ewe 3.4 至 3.8 V　·　记录时间 0 至 316 s　·　3 张谱　·　频率 0.1 至 10000 Hz\n\n| 谱 | 文件 | 温度 / °C | SOC / % | 循环 | 电解液 | 正极 | 负极 | 字典条目 |\n|---|---|---|---|---|---|---|---|---|\n| 1 | 1 | 5 | — | 1 | EL-DEMO | POS-A | NEG-B | 无范围表 |\n| 2 | 1 | 25 | — | 2 | EL-DEMO | POS-A | NEG-B | 无范围表 |\n| 3 | 1 | 45 | — | 3 | EL-DEMO | POS-A | NEG-B | 无范围表 |\n\n**联合拟合**　3 张谱，共享 n1，共 10 个自由参数，雅可比秩 10。\n\n| 谱 | 参数 | 估值 / SI | 局部标准误 | 范围 |\n|---|---|---|---|---|\n| 1 | R0\\_ohm | 0.00799733 | 1.84661e-06 | 逐谱 |\n| 1 | R1\\_ohm | 0.0239987 | 4.64731e-06 | 逐谱 |\n| 1 | Q1\\_S\\_s^n | 0.140025 | 0.000167322 | 逐谱 |\n| 1 | n1 | 0.859976 | 0.000160672 | 共享 |\n| 2 | R0\\_ohm | 0.00600102 | 1.48076e-06 | 逐谱 |\n| 2 | R1\\_ohm | 0.0160007 | 3.12858e-06 | 逐谱 |\n| 2 | Q1\\_S\\_s^n | 0.140052 | 0.000175373 | 逐谱 |\n| 2 | n1 | 0.859976 | 0.000160672 | 共享 |\n| 3 | R0\\_ohm | 0.00499889 | 1.30846e-06 | 逐谱 |\n| 3 | R1\\_ohm | 0.0100002 | 2.1678e-06 | 逐谱 |\n| 3 | Q1\\_S\\_s^n | 0.140023 | 0.000185745 | 逐谱 |\n| 3 | n1 | 0.859976 | 0.000160672 | 共享 |\n\nMPR 与 MPT 的 6 个核对字段共 159 行，对照 **PASS**。\n\n第 1 谱，已选 3 谱。实际入选 0.1–10000 Hz。\n\n| 指标 | 本次 |\n|---|---|\n| 电路 | R0-RQ |\n| 权重 | 模值加权 |\n| 有效点 / 排除点 | 51 / 0 |\n| 相对 RMS / % | 0.0892163 |\n| KK RMS / % | 0.0800119 |\n| R0 / Ω | 0.00799733 |\n| R1 / Ω | 0.0239987 |\n| Q1 / S·sⁿ | 0.140025 |\n| n1 | 0.859976 |\n| Rp（支路和）/ Ω | 0.0239987 |\n\n| 谱 | 电路 | 有效点 | R₀ / Ω | RMS / % |\n|---|---|---|---|---|\n| 1 | R0-RQ | 51 | 0.00799733 | 0.0892163 |\n| 2 | R0-RQ | 53 | 0.00600102 | 0.0935026 |\n| 3 | R0-RQ | 55 | 0.00499889 | 0.0990378 |\n\n**复核提示**\n\n- 联合求解保留每谱残差和独立参数，共享关系由用户指定。共享假设须结合温度、SOC 和循环验证。\n- 无支路约束时按峰频降序编号。受约束的支路保留参数身份。电路不能自动归属 SEI 或电荷转移。\n- 数值筛查通过，归属待确认\n\n**方法复核**　核实扰动幅度、稳态和电极接线。拟合的串联电阻未必等于未补偿电阻。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 10.1–10.4 (pp. 24–28, 368–388)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/ca9a8d0eb98aa1b38abd601b/files/plot.png)\n\n[result.json](/agent/results/ca9a8d0eb98aa1b38abd601b/files/result.json)　·　[analysis.xlsx](/agent/results/ca9a8d0eb98aa1b38abd601b/files/analysis.xlsx)　·　[report.html](/agent/results/ca9a8d0eb98aa1b38abd601b/files/report.html)　·　[series.csv](/agent/results/ca9a8d0eb98aa1b38abd601b/files/series.csv)",
+  "meta": {
+    "run_id": "ca9a8d0eb98aa1b38abd601b",
+    "parent_id": null,
+    "synthetic": true,
+    "method": "EIS",
+    "status": "ready",
+    "link_status": "synthetic",
+    "comparison": "PASS",
+    "changed_settings": {},
+    "measurement": {
+      "technique": "PEIS",
+      "measured": {
+        "time_s": {
+          "min": 0.0,
+          "median": 158.0,
+          "max": 316.0,
+          "count": 159,
+          "source": "MPR id 4"
+        },
+        "Ewe_V": {
+          "min": 3.4000000953674316,
+          "median": 3.5999999046325684,
+          "max": 3.799999952316284,
+          "count": 159,
+          "source": "MPR id 6"
+        },
+        "temperature_C": {
+          "min": 5.0,
+          "median": 25.0,
+          "max": 45.0,
+          "count": 159,
+          "source": "MPR id 206"
+        },
+        "frequency_Hz": {
+          "min": 0.10000000149011612,
+          "median": 31.62277603149414,
+          "max": 10000.0,
+          "count": 159,
+          "source": "MPR id 32"
+        },
+        "cycle": {
+          "min": 1.0,
+          "median": 2.0,
+          "max": 3.0,
+          "count": 159,
+          "source": "MPR id 24"
+        },
+        "abs_Ewe_V": {
+          "min": 0.004999999888241291,
+          "median": 0.004999999888241291,
+          "max": 0.004999999888241291,
+          "count": 159,
+          "source": "MPR id 33"
+        }
+      },
+      "values": {
+        "settings_version": 10,
+        "electrode_material": "POS-A",
+        "electrolyte": "EL-DEMO",
+        "cell_id": "DEMO-06",
+        "cathode": "POS-A",
+        "anode": "NEG-B",
+        "acquisition_local": "2025-02-01T12:00:00.000"
+      },
+      "sources": {
+        "settings_version": "VMP Set",
+        "electrode_material": "VMP Set 0x011E",
+        "electrolyte": "VMP Set 0x01C0",
+        "cell_id": "VMP Set labelled comment",
+        "cathode": "VMP Set labelled comment",
+        "anode": "VMP Set labelled comment",
+        "acquisition_local": "VMP LOG 0x0249 (timezone unspecified)"
+      },
+      "conflicts": [],
+      "spectrum_count": 3
+    },
+    "conditions": [
+      {
+        "spectrum": 1,
+        "file_index": 1,
+        "electrolyte": "EL-DEMO",
+        "cathode": "POS-A",
+        "anode": "NEG-B",
+        "temperature_C": 5.0,
+        "temperature_C_range": [
+          5.0,
+          5.0
+        ],
+        "cycle": 1.0,
+        "cycle_range": [
+          1.0,
+          1.0
+        ],
+        "origin": {
+          "electrolyte": "file",
+          "cathode": "file",
+          "anode": "file",
+          "temperature_C": "measured",
+          "cycle": "measured"
+        },
+        "dictionary_version": null,
+        "profile_id": null,
+        "dictionary_status": "no_profiles",
+        "model": "R0-RQ",
+        "initial": {},
+        "bounds": {},
+        "manual_overrides": {}
+      },
+      {
+        "spectrum": 2,
+        "file_index": 1,
+        "electrolyte": "EL-DEMO",
+        "cathode": "POS-A",
+        "anode": "NEG-B",
+        "temperature_C": 25.0,
+        "temperature_C_range": [
+          25.0,
+          25.0
+        ],
+        "cycle": 2.0,
+        "cycle_range": [
+          2.0,
+          2.0
+        ],
+        "origin": {
+          "electrolyte": "file",
+          "cathode": "file",
+          "anode": "file",
+          "temperature_C": "measured",
+          "cycle": "measured"
+        },
+        "dictionary_version": null,
+        "profile_id": null,
+        "dictionary_status": "no_profiles",
+        "model": "R0-RQ",
+        "initial": {},
+        "bounds": {},
+        "manual_overrides": {}
+      },
+      {
+        "spectrum": 3,
+        "file_index": 1,
+        "electrolyte": "EL-DEMO",
+        "cathode": "POS-A",
+        "anode": "NEG-B",
+        "temperature_C": 45.0,
+        "temperature_C_range": [
+          45.0,
+          45.0
+        ],
+        "cycle": 3.0,
+        "cycle_range": [
+          3.0,
+          3.0
+        ],
+        "origin": {
+          "electrolyte": "file",
+          "cathode": "file",
+          "anode": "file",
+          "temperature_C": "measured",
+          "cycle": "measured"
+        },
+        "dictionary_version": null,
+        "profile_id": null,
+        "dictionary_status": "no_profiles",
+        "model": "R0-RQ",
+        "initial": {},
+        "bounds": {},
+        "manual_overrides": {}
+      }
+    ],
+    "global_fit": {
+      "model": "R0-RQ",
+      "n_spectra": 3,
+      "observations": 318,
+      "free": 10,
+      "fixed": 0,
+      "shared": [
+        "n1"
+      ],
+      "rank": 10,
+      "dof": 308,
+      "condition": 32.6420129117697,
+      "weighted_rss": 0.00014087698484185473,
+      "aicc": -4631.519999176138
+    },
+    "method_basis": {
+      "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+      "url": "https://search.worldcat.org/isbn/9780471043720",
+      "sections": "1.3.4, 10.1–10.4 (pp. 24–28, 368–388)",
+      "review": "核实扰动幅度、稳态和电极接线。拟合的串联电阻未必等于未补偿电阻。",
+      "supplemental": [
+        {
+          "label": "Schönleber et al., 线性 KK 筛查基础",
+          "url": "https://doi.org/10.1016/j.electacta.2014.01.034"
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/ca9a8d0eb98aa1b38abd601b/files/result.json"
+    },
+    {
+      "name": "plot.png",
+      "role": "image",
+      "url": "/agent/results/ca9a8d0eb98aa1b38abd601b/files/plot.png"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/ca9a8d0eb98aa1b38abd601b/files/analysis.xlsx"
+    },
+    {
+      "name": "report.html",
+      "role": "file",
+      "url": "/agent/results/ca9a8d0eb98aa1b38abd601b/files/report.html"
+    },
+    {
+      "name": "series.csv",
+      "role": "file",
+      "url": "/agent/results/ca9a8d0eb98aa1b38abd601b/files/series.csv"
+    }
+  ]
+}

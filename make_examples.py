@@ -48,6 +48,7 @@ def generate(out):
             print(folder, meta['method'], result['n'], meta['status'], flush=True)
             return run
 
+        record('joint', thread.demo('跑一组合成多谱 EIS 联合拟合'))
         first = record('turn1', thread.demo('跑一组合成 EIS，给我拟合图和参数。'))
         record('turn2', thread.demo('只保留 1–10000 Hz，改成等权，和上次比较。', reply_to=first), first)
         record('ca', thread.tool(dict(action='demo', sample='CA', params={'cottrell_window_s':[1.,10.]})))

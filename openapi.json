@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BioLogic EC-Lab · 本地分析服务",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "单用户回环服务。生产环境通过同源业务后端鉴权与隔离。输入设置的完整可选值由 GET meta 返回。"
   },
   "servers": [
@@ -83,6 +83,87 @@
               "kind",
               "cell_id",
               "file_id"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "collection"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 32,
+                "items": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "local"
+                        },
+                        "path": {
+                          "type": "string"
+                        },
+                        "reference": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "path"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "upload"
+                        },
+                        "upload_id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{24}$"
+                        },
+                        "reference_upload_id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{24}$"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "upload_id"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "archive"
+                        },
+                        "cell_id": {
+                          "type": "string"
+                        },
+                        "file_id": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "cell_id",
+                        "file_id"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "required": [
+              "kind",
+              "items"
             ]
           }
         ]
@@ -235,6 +316,52 @@
             "type": "number",
             "minimum": 0,
             "description": "仅单阶 CA 无 step time 时使用，经确认的第一条记录相对阶跃的延迟，单位 s。"
+          },
+          "initial": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "bounds": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "fixed": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "sample_context": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "inspect_only": {
+            "type": "boolean"
+          },
+          "joint": {
+            "type": "boolean"
+          },
+          "same_cell": {
+            "type": "boolean"
+          },
+          "confirm_fixed": {
+            "type": "boolean"
+          },
+          "shared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "uniqueItems": true
+          },
+          "prior_mode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "required",
+              "off"
+            ]
+          },
+          "profile_id": {
+            "type": "string"
           }
         }
       },
@@ -297,7 +424,9 @@
             "enum": [
               "ready",
               "review",
-              "blocked"
+              "blocked",
+              "needs_input",
+              "inspected"
             ]
           },
           "tables": {
@@ -323,6 +452,18 @@
           },
           "method_basis": {
             "$ref": "#/components/schemas/MethodBasis"
+          },
+          "measurement": {
+            "type": "object"
+          },
+          "questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fixed_confirmed": {
+            "type": "boolean"
           }
         }
       },
@@ -361,12 +502,13 @@
             "type": "string",
             "enum": [
               "EIS",
+              "EIS_MULTI",
               "GITT",
               "PITT",
               "CV",
               "CA"
             ],
-            "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。"
+            "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。"
           },
           "source": {
             "type": "object",
@@ -381,7 +523,8 @@
                 "enum": [
                   "local",
                   "upload",
-                  "archive"
+                  "archive",
+                  "collection"
                 ]
               },
               "path": {
@@ -401,6 +544,47 @@
               },
               "file_id": {
                 "type": "string"
+              },
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 32,
+                "items": {
+                  "type": "object",
+                  "description": "仅 analyze。宿主提供的文件引用，禁止臆造。",
+                  "required": [
+                    "kind"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "local",
+                        "upload",
+                        "archive"
+                      ]
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "reference": {
+                      "type": "string"
+                    },
+                    "upload_id": {
+                      "type": "string"
+                    },
+                    "reference_upload_id": {
+                      "type": "string"
+                    },
+                    "cell_id": {
+                      "type": "string"
+                    },
+                    "file_id": {
+                      "type": "string"
+                    }
+                  }
+                }
               }
             }
           },
@@ -411,7 +595,7 @@
           "params": {
             "type": "object",
             "additionalProperties": true,
-            "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。"
+            "description": "新任务用分析参数。重拟合只传用户改变的字段。例如 {\"fmin_Hz\":1,\"fmax_Hz\":10000,\"weight\":\"uniform\"} 或 {\"segments\":{\"2\":{\"gitt_window_s\":[10,60]}},\"plot_segment\":2}。 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。"
           },
           "run_id": {
             "type": "string",

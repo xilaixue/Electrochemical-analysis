@@ -28,6 +28,37 @@ def render(r,previous=None):
     out=['**'+header+'**　'+literal(r['name'])+'　·　'+STATUS[r['status']]]
     notes=[]
     if not previous and info.get('evidence'):out.append('，'.join(map(literal,info['evidence'][:3]))+'。')
+    data=r.get('measurement',{});raw=data.get('values',{})
+    data_labels={'cell_id':'电芯','acquisition_local':'采集时间','electrode_material':'电极材料（未分极性）','electrolyte':'电解液','cathode':'正极','anode':'负极','reference_electrode':'参比'}
+    identified=[name+' '+literal(raw[key]) for key,name in data_labels.items() if key in raw]
+    for k,name,unit in [('temperature_C','实测温度','°C'),('Ewe_V','Ewe','V'),('current_mA','电流','mA'),('time_s','记录时间','s')]:
+        z=data.get('measured',{}).get(k)
+        if z:identified.append(name+' '+show(z['min'])+(' 至 '+show(z['max']) if z['min']!=z['max'] else '')+' '+unit)
+    if data.get('spectrum_count'):identified.append(str(data['spectrum_count'])+' 张谱')
+    if 'frequency_Hz' in data.get('measured',{}):
+        f=data['measured']['frequency_Hz'];identified.append('频率 '+show(f['min'])+' 至 '+show(f['max'])+' Hz')
+    if data.get('files'):
+        out.append(table(['文件','来源','采集时间','行数'],[(n,v['name'],v.get('values',{}).get('acquisition_local'),v['rows']) for n,v in enumerate(data['files'][:12],1)]))
+    if identified:out.append('**文件记录**　'+'　·　'.join(identified))
+    if t.get('conditions'):
+        cells=t['conditions']
+        labels={'no_profiles':'无范围表','off':'人工模式','incomplete':'缺条件','missing':'缺字典','ambiguous':'多个候选','unmatched':'未命中','unavailable':'不可用'}
+        out.append(table(['谱','文件','温度 / °C','SOC / %','循环','电解液','正极','负极','字典条目'],
+            [[v.get(k) for k in ['spectrum','file_index','temperature_C','soc_pct','cycle','electrolyte','cathode','anode']]+[v.get('profile_id') or labels.get(v['dictionary_status'],'—')] for v in cells[:12]]))
+    if data.get('scans'):
+        out.append(table(['谱','文件','频点','最低 Hz','最高 Hz','温度 / °C','SOC / %','循环'],[[v.get(k) for k in ('spectrum','file_index','n','fmin_Hz','fmax_Hz','temperature_C','soc_pct','cycle')] for v in data['scans'][:12]]))
+    if r['status']=='inspected':
+        out.append('仅提取文件信息，未拟合。未记录的材料、温度和 SOC 不作推测。')
+    if t.get('global_fit'):
+        g=t['global_fit'][0]
+        out.append('**联合拟合**　'+str(g['n_spectra'])+' 张谱，共享 '+literal(', '.join(g['shared']))+
+                   '，共 '+str(g['free'])+' 个自由参数，雅可比秩 '+str(g['rank'])+'。')
+        out.append(table(['谱','参数','估值 / SI','局部标准误','范围'],[(p['spectrum'],p['parameter'],p['value'],p['local_se'],{'local':'逐谱','shared':'共享','fixed':'已固定'}[p['scope']]) for p in t['parameters'][:32]]))
+    if t.get('parameters') and not t.get('global_fit') and any(v.get('profile_id') or v.get('manual_overrides') for v in t.get('conditions',[])):
+        out.append(table(['谱','参数','初值','下界','上界','局部标准误'],[(q['spectrum'],q['parameter'],q.get('initial'),q.get('lower'),q.get('upper'),q.get('local_se')) for q in t['parameters'][:12]]))
+    if r.get('fixed_confirmed'):out.append('已按你确认的数值固定 '+literal(r['settings']['fixed'])+'。')
+    if r.get('questions'):
+        out.append('**请补充或确认，当前没有拟合结果**\n\n'+'\n'.join('- '+literal(q) for q in r['questions'][:8]))
     check=r.get('comparison')
     if check:
         if check['status']=='PASS':
@@ -56,6 +87,7 @@ def render(r,previous=None):
                 if v['spectrum']==i:
                     name=v['parameter'].replace('W_ohm_s-0.5','W / Ω·s⁻⁰·⁵').replace('_ohm',' / Ω').replace('_S_s^n',' / S·sⁿ').replace('_F',' / F').replace('_H',' / H')
                     a[name]=v['value']
+            if 'Rp_ohm' in s:a['Rp（支路和）/ Ω']=s['Rp_ohm']
             if 'sigma_ohm_s-0.5' in s:a['σ / Ω·s⁻⁰·⁵']=s['sigma_ohm_s-0.5']
             return a
         now=values(r,s);before=values(p,old) if old else {}
@@ -64,6 +96,9 @@ def render(r,previous=None):
             headline=f"按 **{s['model']}** 拟合，采用{now['权重']}，纳入 **{s['n']}** 个频点"
             if old and old.get('n')!=s['n']:headline+=f"（上次 {old['n']} 个）"
             headline+=f"。R₀ 为 **{show(s['R0_ohm'])} Ω**，相对 RMS 为 **{show(s['rms_pct'])}%**。"
+            if len(spectra)>1:headline=f'第 {i} 谱'+headline
+            if t.get('global_fit'):
+                headline=f"**{len(spectra)} 张谱联合拟合**，共 {sum(x['n'] for x in spectra)} 个有效频点。"+headline
             out.insert(1,headline)
         spec={**r['settings'],**r['settings']['segments'].get(str(i),{})}
         if (spec['fmin_Hz'],spec['fmax_Hz'])!=(0,1e12):
@@ -102,7 +137,7 @@ def render(r,previous=None):
     if any(v['delta_Ep_mV']<=0 for v in t.get('pairs',[])):
         notes.insert(0,'峰序异常，检查电流符号、基线与配对。')
     if kind=='CV' and not t.get('pairs'):notes.append('未得到可直接配对的峰，请核对分支和电位窗口。')
-    if previous and not t.get('eis') and r['status']!='blocked':
+    if previous and not t.get('eis') and r['status'] not in ('blocked','needs_input'):
         diffs=r.get('changes',[])
         if diffs:
             out.append(table(['段号','变化项','上次','本次'],[(v.get('step',v.get('branch',v.get('cycle'))),v['key'],v['before'],v['after']) for v in diffs[:6]]))
@@ -123,6 +158,10 @@ def render(r,previous=None):
     artifacts=[{'name':f,'role':'image' if f=='plot.png' else 'file'} for f in r['artifacts']]
     meta=dict(run_id=r['run_id'],parent_id=r.get('parent_id'),synthetic=demo,method=kind,status=r['status'],link_status=state,
               comparison=(check or {}).get('status'),changed_settings=r.get('changed_settings',{}))
+    if data:meta['measurement']={k:v for k,v in data.items() if k not in ('files','scans')}
+    if t.get('conditions'):meta['conditions']=t['conditions'][:32]
+    if r.get('questions'):meta.update(questions=r['questions'],awaiting_fixed=bool(r.get('fixed_proposal')))
+    if t.get('global_fit'):meta['global_fit']=t['global_fit'][0]
     if basis:meta['method_basis']=basis
-    if state in ['missing','matched'] and r['status']!='blocked':meta['fields']=link['fields']
+    if state in ['missing','matched'] and r['status'] not in ('blocked','needs_input'):meta['fields']=link['fields']
     return dict(type='analysis',markdown='\n\n'.join(out),meta=meta,artifacts=artifacts)

@@ -120,12 +120,12 @@ class Gateway:
         if not any(x['key']=='cell_id' for x in fields):raise IntranetError('表单缺少电芯主键')
         d['fields']=fields
         return d
-    def lookup(self,name,cell_id='',trusted_file=False):
+    def lookup(self,name,cell_id='',trusted_file=False,*,dictionary=None):
         manual=normalize(cell_id)
         state=dict(status='unconfigured',candidate_ids=[manual] if manual else [],fields=DEFAULT_FIELDS,can_write=False)
         if not self.enabled:return state
         try:
-            d=self.dictionary()
+            d=self.dictionary() if dictionary is None else dictionary
             hints=match_name(name,d)
             ids=[manual] if manual else hints
             state.update(candidate_ids=hints,dictionary_version=d['version'],fields=d['fields'])

@@ -74,6 +74,12 @@ def test():
             expect('HTTP method basis',sample['meta']['method_basis']==wait(sample['meta']['run_id'])['result']['method_basis'])
             req('runs/'+sample['meta']['run_id']+'/drafts',{'values':{}},400)
             expect('chat demo no write',store.db.nwrite==0)
+            series=req('chat',dict(action='demo',sample='EIS_MULTI'))
+            expect('HTTP global result',series['meta']['global_fit']['free']==10 and len(series['meta']['conditions'])==3)
+            pending=req('chat',dict(action='revise',run_id=series['meta']['run_id'],params={'fixed':{'Q1_S_s^n':.14}}))
+            expect('HTTP lock pending',pending['meta']['status']=='needs_input' and pending['meta']['awaiting_fixed'])
+            locked=req('chat',dict(action='revise',run_id=pending['meta']['run_id'],params={'confirm_fixed':True}))
+            expect('HTTP lock confirmation',locked['meta']['global_fit']['free']==7)
             a='runs/'+x
             patch=req(a+'/suggest',{'prompt':'第 2 段改用 10 到 60 秒拟合'})['patch']
             rev=req(a+'/revise',{'patch':patch},202)

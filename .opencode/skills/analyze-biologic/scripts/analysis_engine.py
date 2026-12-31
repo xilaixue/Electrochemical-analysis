@@ -3,8 +3,10 @@ import json,re,math
 from pathlib import Path
 import numpy as np
 from eclab_io import read,check,LABELS
-from domain import describe,pulses,pitt,cv,basic,by_id
-from eis import ALL,spectra,fit_spectrum
+from domain import describe,pulses,pitt,cv,basic
+from eis import ALL,spectra,fit_spectrum,fit_group,window
+from measurement import summary
+from fit_context import ADVANCED,validate_extra,build
 
 from method_basis import VERSION,method_basis
 DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='modulus',
@@ -15,7 +17,7 @@ DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='mo
     background_mA=0.,noise_mA=1e-8,pulse_times_s=[1,10,30],baseline='none',smooth=9,
     prominence_mA=None,oxidation_V=None,reduction_V=None,anodic_V=None,cathodic_V=None,
     chart_title='',plot_segment=None,voltammetry_sign='anodic_positive',
-    cottrell_window_s=None,ca_delay_s=None)
+    cottrell_window_s=None,ca_delay_s=None,**ADVANCED)
 ENUM={'method':['auto','GITT','PITT','EIS','CV','LSV','CA','CP','GCPL','HPPC','OCV','MIXED'],
       'system':['unknown','insertion_half','three_electrode','full_cell','li_li','li_cu','blocking','other'],
       'voltammetry_sign':['anodic_positive','cathodic_positive'],
@@ -29,7 +31,8 @@ def validate(p):
     unknown=set(c)-set(DEFAULT)
     if unknown:raise ValueError('未知参数 '+', '.join(unknown))
     for k,v in c.items():
-        if k in ENUM:
+        if k in ADVANCED:validate_extra(k,v)
+        elif k in ENUM:
             if v not in ENUM[k]:raise ValueError(k+' 选项不可用')
         elif k in RANGES:
             if v is None:continue
@@ -42,7 +45,7 @@ def validate(p):
         elif k=='segments':
             if not isinstance(v,dict) or len(v)>500:raise ValueError('segments 无效')
             for n,u in v.items():
-                if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA'}:raise ValueError('段号或分段修改字段无效')
+                if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA','initial','bounds','sample_context','profile_id'}:raise ValueError('段号或分段修改字段无效')
                 validate({**c,'segments':{},**u})
         elif k in ['confirm_titration','planar_confirmed']:
             if type(v)!=bool:raise ValueError(k+' 应为布尔值')
@@ -70,9 +73,9 @@ def dump(p,value):
 def load(p):return Path(p).read_text(encoding='utf-8-sig')
 def obj(p):return json.loads(load(p))
 def shortname(n):return re.sub(r'[\x00-\x1f\\/:*?"<>|\x60#\[\]]','_',n)[:160]
-def analyze(src,params=None,reference=None,inspect=False):
-    c=validate(params or {});d=read(src,c['channel'])
-    validation=None
+def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=None,catalogue=None,link=None,proof=None):
+    c=validate(params or {});d=dataset or read(src,c['channel'])
+    validation=paired
     if reference:
         if d.path.suffix.lower()!='.mpr' or Path(reference).suffix.lower()!='.mpt':raise ValueError('配对时主文件须为 MPR，对照须为 MPT')
         validation=check(d,read(reference,c['channel']))
@@ -83,13 +86,35 @@ def analyze(src,params=None,reference=None,inspect=False):
         d=d.slice(lo-1,hi);offset=lo-1
     a=d.a;decision=describe(d,c);m=decision['method']
     result=dict(version=VERSION,name=shortname(d.path.name),sha256=d.sha,layout=d.layout,n=d.n,offset=offset,
-                columns=d.origin,classification=decision,settings=c,comparison=validation,
+                measurement=summary(d),columns=d.origin,classification=decision,settings=c,comparison=validation,
                 notes=d.notes,tables={},status='inspected' if inspect else 'ready')
     if validation and validation['status']=='FAIL':
         result['notes'].append('同次导出对照不一致，已暂停拟合。核对是否同一文件、全行导出及单位。')
         result['status']='blocked';return clean(result),d
     if validation and validation['status']=='PARTIAL':d.notes.append('配对仅部分可核对，查看未覆盖列与行。')
-    if inspect:return clean(result),d
+    if 'files' in d.meta and c['rows']:raise ValueError('多文件请用谱序号选取，不能跨文件裁剪行')
+    if 'f' in a and np.any(a['f']>0):
+        measurement=result['measurement']
+        all_scans=spectra(a)
+        measurement['spectrum_count']=len(all_scans)
+        if inspect or c['inspect_only']:
+            from fit_context import conditions
+            measurement['scans']=[]
+            for i,g in enumerate(all_scans,1):
+                u=c['segments'].get(str(i),{}).get('sample_context',{})
+                detail=conditions(d,g,{**c,'sample_context':{**c['sample_context'],**u}},(link or {}).get('cell',{}))
+                detail.update(spectrum=i,n=len(g),fmin_Hz=float(min(a['f'][g])),fmax_Hz=float(max(a['f'][g])))
+                measurement['scans'].append(detail)
+    if inspect or c['inspect_only']:
+        result['status']='inspected'
+        return clean(result),d
+    if (link or {}).get('status')=='conflict' and m not in ('EIS','MIXED'):
+        result.update(status='needs_input',questions=['电芯编号有冲突，请先核对文件和电芯编号。'])
+        return clean(result),d
+    if m not in ('EIS','MIXED') and any(c[k] for k in ('initial','bounds','joint','shared','fixed','confirm_fixed','profile_id')):
+        raise ValueError('电路约束只用于 EIS')
+    if c['confirm_fixed'] and not c['fixed']:raise ValueError('没有待确认的固定参数')
+    if d.meta.get('conflicts'):d.notes.append('警告：文件设置有冲突，需核对 '+', '.join(d.meta['conflicts']))
     if decision['confidence']=='medium':
         result['status']='review';d.notes.append('按波形推断，须复核技术与实验目的。')
     tables=result['tables']
@@ -105,10 +130,37 @@ def analyze(src,params=None,reference=None,inspect=False):
         if not {'zr','zi'}<=a.keys():raise ValueError('需复阻抗实虚部或模值和相位')
         gs=spectra(a); ids=c['spectra'] or list(range(1,len(gs)+1))
         if not ids or max(ids)>len(gs):raise ValueError(f'谱序号无效，共 {len(gs)} 谱')
-        for i in dict.fromkeys(ids):
-            row,pars,options,points=fit_spectrum(d,gs[i-1],by_id(c,i),i)
+        ids=list(dict.fromkeys(ids))
+        if set(c['segments'])-set(map(str,ids)) and m=='EIS':raise ValueError('分谱设置包含未选谱号')
+        plans,contexts,questions,token=build(d,ids,gs,c,catalogue or {},link or {},proof)
+        tables['conditions']=contexts
+        if token:result['fixed_proposal']=token
+        if d.meta.get('identity_question'):questions.insert(0,d.meta['identity_question'])
+        if questions:
+            result.update(status='needs_input',questions=questions)
+            return clean(result),d
+        if c['fixed']:result['fixed_confirmed']=True
+        simultaneous=[None]*len(ids)
+        if c['joint']:
+            sets=[]
+            for i,settings in zip(ids,plans):
+                f,z,used=window(d,gs[i-1],settings)
+                if len(np.unique(f[used]))<6:raise ValueError(f'第 {i} 谱有效频点不足 6 个，未执行联合拟合')
+                sets.append((f[used],z[used],settings))
+            simultaneous,overall=fit_group(sets,plans[0]['model'])
+            if not overall:raise ValueError('联合拟合没有收敛，请复核边界、初值和共享假设')
+            tables['global_fit']=[overall]
+            d.notes.append('联合求解保留每谱残差和独立参数，共享关系由用户指定。共享假设须结合温度、SOC 和循环验证。')
+        for i,settings,ctx,fit in zip(ids,plans,contexts,simultaneous):
+            row,pars,options,points=fit_spectrum(d,gs[i-1],settings,i,fit)
+            if 'files' in d.meta:
+                source=d.meta['files'][ctx['file_index']-1]
+                row.update(file_index=ctx['file_index'],source_name=source['name'],
+                           source_row_start=row['row_start']-source['offset'],source_row_end=row['row_end']-source['offset'])
+                for pt in points:pt.update(file_index=ctx['file_index'],source_row=pt['row']-source['offset'])
+            if ctx.get('issues'):d.notes.append('警告：'+ ' / '.join(ctx['issues']))
             for k,items in [('eis',[row]),('parameters',pars),('circuits',options),('impedance',points)]:tables.setdefault(k,[]).extend(items)
-        d.notes.append('弧按峰频编号。电路参数不自动归为 SEI 或电荷转移。')
+        d.notes.append('无支路约束时按峰频降序编号。受约束的支路保留参数身份。电路不能自动归属 SEI 或电荷转移。')
         if m=='MIXED':d.notes.append('频扫已单独拟合，非频扫工步列在 steps，指定 rows 可单独重算。')
     if m not in ('EIS','ZIR','UNKNOWN'):
         if not {'t','E'}<=a.keys():

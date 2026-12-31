@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · CA**　DEMO-05\\_CA.mpt　·　分析完成\n\n电位控制或稳定平台。\n\n| 阶跃 | 起点 / s | 终点 / s | 斜率 / mA·√s | 截距 / mA | R² |\n|---|---|---|---|---|---|\n| 1 | 1 | 10 | 0.12 | 0.005 | 1 |\n\n| 工步 | 标记 | 时长 / s | 末电位 / V | 电量 / mAh | 尾段 / mV·min⁻¹ |\n|---|---|---|---|---|---|\n| 1 | CA | 20 | 3.3 | 0.000306 | 2.6387e-26 |\n\n**复核提示**\n\n- 仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件\n\n**方法复核**　区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 5.2 (pp. 14–18, 161–164)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/0b447299dc6dc6f8f87985c4/files/plot.png)\n\n[result.json](/agent/results/0b447299dc6dc6f8f87985c4/files/result.json)　·　[analysis.xlsx](/agent/results/0b447299dc6dc6f8f87985c4/files/analysis.xlsx)　·　[report.html](/agent/results/0b447299dc6dc6f8f87985c4/files/report.html)　·　[series.csv](/agent/results/0b447299dc6dc6f8f87985c4/files/series.csv)",
+  "markdown": "**合成数据 · CA**　DEMO-05\\_CA.mpt　·　分析完成\n\n电位控制或稳定平台。\n\n**文件记录**　Ewe 3.3 V　·　电流 0.031766 至 0.384473 mA　·　记录时间 2.1 至 22.1 s\n\n| 阶跃 | 起点 / s | 终点 / s | 斜率 / mA·√s | 截距 / mA | R² |\n|---|---|---|---|---|---|\n| 1 | 1 | 10 | 0.12 | 0.005 | 1 |\n\n| 工步 | 标记 | 时长 / s | 末电位 / V | 电量 / mAh | 尾段 / mV·min⁻¹ |\n|---|---|---|---|---|---|\n| 1 | CA | 20 | 3.3 | 0.000306 | 2.6387e-26 |\n\n**复核提示**\n\n- 仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件\n\n**方法复核**　区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 5.2 (pp. 14–18, 161–164)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/a5940004b9100d49992400f5/files/plot.png)\n\n[result.json](/agent/results/a5940004b9100d49992400f5/files/result.json)　·　[analysis.xlsx](/agent/results/a5940004b9100d49992400f5/files/analysis.xlsx)　·　[report.html](/agent/results/a5940004b9100d49992400f5/files/report.html)　·　[series.csv](/agent/results/a5940004b9100d49992400f5/files/series.csv)",
   "meta": {
-    "run_id": "0b447299dc6dc6f8f87985c4",
+    "run_id": "a5940004b9100d49992400f5",
     "parent_id": null,
     "synthetic": true,
     "method": "CA",
@@ -10,6 +10,32 @@
     "link_status": "synthetic",
     "comparison": null,
     "changed_settings": {},
+    "measurement": {
+      "technique": "CA",
+      "measured": {
+        "time_s": {
+          "min": 2.1,
+          "median": 12.1,
+          "max": 22.1,
+          "count": 201,
+          "source": "time/s"
+        },
+        "Ewe_V": {
+          "min": 3.3,
+          "median": 3.3,
+          "max": 3.3,
+          "count": 201,
+          "source": "Ewe/V"
+        },
+        "current_mA": {
+          "min": 0.03176598420473,
+          "median": 0.04275900653165,
+          "max": 0.3844733192202,
+          "count": 201,
+          "source": "I/mA"
+        }
+      }
+    },
     "method_basis": {
       "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
       "url": "https://search.worldcat.org/isbn/9780471043720",
@@ -22,27 +48,27 @@
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/result.json"
+      "url": "/agent/results/a5940004b9100d49992400f5/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/plot.png"
+      "url": "/agent/results/a5940004b9100d49992400f5/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/analysis.xlsx"
+      "url": "/agent/results/a5940004b9100d49992400f5/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/report.html"
+      "url": "/agent/results/a5940004b9100d49992400f5/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/series.csv"
+      "url": "/agent/results/a5940004b9100d49992400f5/files/series.csv"
     }
   ]
 }

@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib, re, struct
 from dataclasses import dataclass, field
 import numpy as np
+from measurement import read_settings
 
 TECH = {4:'GCPL',6:'CV',11:'OCV',22:'MP',24:'CA',25:'CP',28:'WAIT',
         29:'PEIS',30:'GEIS',36:'CPW',48:'CV',50:'ZIR',51:'CVA',108:'LSV',
@@ -21,14 +22,14 @@ for fmt, ids in {
 }.items():
     TYPES.update({k:fmt for k in ids})
 NAMES={4:'t',5:'ctl',6:'E',7:'dq',8:'I',9:'Ece',11:'Iavg',13:'Q',19:'ctlV',20:'ctlI',
-       23:'dq',24:'cyc',27:'Ecell',32:'f',35:'phase',36:'mag',37:'zr',38:'nzi',39:'range',
+       23:'dq',24:'cyc',27:'Ecell',32:'f',33:'acV',34:'acI',35:'phase',36:'mag',37:'zr',38:'nzi',39:'range',
        76:'Iavg',77:'Eavg',98:'ce_phase',99:'ce_mag',100:'ce_zr',101:'ce_nzi',131:'Ns',
        174:'Eavg',178:'Qc',179:'dqc',182:'ts',185:'Ece',206:'T',212:'half',213:'zc',
        217:'THD_E',218:'THD_I',430:'cell_phase',431:'cell_mag',432:'cell_zr',433:'cell_nzi',
        434:'Qc',435:'dqc',438:'ts',462:'T',468:'half',469:'zc',471:'Ece',473:'THD_E',
        474:'THD_I',500:'ts'}
 LABELS={'t':'time_s','ts':'step_s','E':'Ewe_V','Ecell':'Ecell_V','I':'I_mA','dq':'dq_mAh','f':'f_Hz','zr':'Re_Ohm',
-        'zi':'Im_Ohm','Ns':'Ns','cyc':'cycle','T':'temperature_C','mode':'mode','err':'error'}
+        'zi':'Im_Ohm','Ns':'Ns','cyc':'cycle','T':'temperature_C','mode':'mode','err':'error','acV':'abs_Ewe_V','acI':'abs_I_A','source_file':'source_file','source_row':'source_row'}
 @dataclass
 class Data:
     path:Path
@@ -39,13 +40,14 @@ class Data:
     origin:dict
     notes:list=field(default_factory=list)
     layout:str=''
+    meta:dict=field(default_factory=dict)
     @property
     def cell_voltage_only(self):
-        return 'Ecell' in self.origin and self.origin.get('E')==self.origin['Ecell']
+        return 'files' not in self.meta and 'Ecell' in self.origin and self.origin.get('E')==self.origin['Ecell']
 
     def slice(self,lo,hi):
         return Data(self.path,self.sha,self.tech,hi-lo,{k:v[lo:hi] for k,v in self.a.items()},
-                    dict(self.origin),list(self.notes),self.layout)
+                    dict(self.origin),list(self.notes),self.layout,self.meta)
 
 def digest(path):
     with open(path,'rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()
@@ -64,11 +66,13 @@ def mpr(path,raw):
             off+=65
         else: off+=57
         if off+size>len(raw): raise ValueError('MPR 模块长度异常，请先停止写入并重新复制')
+        if name==b'VMP LOG':parts.setdefault(name,(v,memoryview(raw)[off:off+size]))
         if name in (b'VMP data',b'VMP Set'):
             if name in parts: raise ValueError('发现多个同名数据模块，请从 EC-Lab 分段导出')
             parts[name]=(v,memoryview(raw)[off:off+size])
         off+=size
     if b'VMP data' not in parts: raise ValueError('无 VMP data 模块')
+    if b'VMP Set' in parts and not len(parts[b'VMP Set'][1]):raise ValueError('MPR VMP Set 为空')
     techid=parts.get(b'VMP Set',(0,b'\0'))[1][0]
     tech=TECH.get(techid,f'ID_{techid:02X}')
     ver,b=parts[b'VMP data']
@@ -99,7 +103,7 @@ def mpr(path,raw):
     for k in flags:
         key,mask=FLAGS[k]; v=arr['flag']&mask
         a[key]=(v if k==1 else v!=0).astype(float); origin[key]=f'flag {k}'
-    return Data(path,'',tech,n,a,origin,layout=f'MPR v{ver} · 0x{techid:02X} · {nc} labels')
+    return Data(path,'',tech,n,a,origin,meta=read_settings(parts),layout=f'MPR v{ver} · 0x{techid:02X} · {nc} labels')
 
 def text_tech(lines):
     lookup=[('galvano electrochemical impedance','GEIS'),('potentio electrochemical impedance','PEIS'),
@@ -121,7 +125,7 @@ TEXT={'time/s':'t','t/s':'t','steptime/s':'ts','ewe/v':'E','<ewe>/v':'Eavg','<ew
       'ece/v':'Ece','<ece>/v':'Ece','i/ma':'I','<i>/ma':'Iavg','control/v':'ctlV','control/ma':'ctlI',
       'control/v/ma':'ctl','mode':'mode','ns':'Ns','cyclenumber':'cyc','freq/hz':'f','frequency/hz':'f',
       'ox/red':'ox','error':'err','nschanges':'ns_change','controlchanges':'change','halfcycle':'half','zcycle':'zc',
-      'temperature/°c':'T','dq/ma.h':'dq','dq/mah':'dq','dq/c':'dqc','(q-qo)/ma.h':'Q','(q-qo)/c':'Qc',
+      '|ewe|/v':'acV','|i|/a':'acI','temperature/°c':'T','dq/ma.h':'dq','dq/mah':'dq','dq/c':'dqc','(q-qo)/ma.h':'Q','(q-qo)/c':'Qc',
       'thdewe/%':'THD_E','thdi/%':'THD_I'}
 for pre,tag in [('', 'z'),('ce_','zce'),('cell_','zwe-ce')]:
     for k,name in [('zr','re('+tag+')/ohm'),('zi','im('+tag+')/ohm'),('nzi','-im('+tag+')/ohm'),
@@ -232,5 +236,17 @@ def check(d,x):
         if bad.any():info['status']='FAIL'
         elif absent and info['status']=='PASS':info['status']='PARTIAL'
         info['fields'].append(r)
+    # Keep established numerical pairing counts stable. Check additional physical
+    # channels independently when both files contain them, never infer missing data.
+    extra=[]
+    for key in ('T','acV','acI','zc'):
+        if key not in d.a or key not in x.a:continue
+        u,w=d.a[key],x.a[key];finite=np.isfinite(u)&np.isfinite(w)
+        bad=finite&~np.isclose(u,w,rtol=2e-5,atol=1e-8)
+        extra.append(dict(field=key,compared=int(finite.sum()),mismatch=int(bad.sum()),
+                          first_bad_row=int(np.flatnonzero(bad)[0])+1 if bad.any() else None))
+        if bad.any():info.update(status='FAIL',issue='扩展列不一致 '+key+'，首个差异行 '+str(extra[-1]['first_bad_row']))
+        elif not finite.all() and info['status']=='PASS':info.update(status='PARTIAL',issue='扩展列存在缺失值 '+key)
+    if extra:info['extra_fields']=extra
     if not info['fields']:info.update(status='FAIL',issue='没有可比列')
     return info

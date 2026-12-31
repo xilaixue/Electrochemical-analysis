@@ -1,6 +1,6 @@
 """Offline reading guide. No runtime calls to the publisher or a literature service."""
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 BOOK = 'A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9'
 BOOK_URL = 'https://search.worldcat.org/isbn/9780471043720'
 AN70 = 'https://biologic.net/wp-content/uploads/2021/06/an70_eis_gitt_pitt_4.pdf'

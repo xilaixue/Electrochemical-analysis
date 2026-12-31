@@ -6,7 +6,7 @@ from method_basis import VERSION
 STRING={'type':'string'}
 INPUT={'type':'object','additionalProperties':False,'required':['action'],'properties':{
  'action':{'type':'string','enum':['demo','analyze','revise','show','files','draft','schema'],'description':'合成演示用 demo，新文件用 analyze，追问改参数用 revise，回看用 show，查 Archive 文件用 files，仅在要求时生成待审核 draft，查参数用 schema。'},
- 'sample':{'type':'string','enum':['EIS','GITT','PITT','CV','CA'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。'},
+ 'sample':{'type':'string','enum':['EIS','EIS_MULTI','GITT','PITT','CV','CA'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS_MULTI 是同芯三谱联合拟合。EIS 自动配对 MPR 和 MPT。'},
  'source':{'type':'object','description':'仅 analyze。宿主提供的文件引用，禁止臆造。','required':['kind'],'additionalProperties':False,
            'properties':{'kind':{'type':'string','enum':['local','upload','archive']},**{k:STRING for k in ('path','reference','upload_id','reference_upload_id','cell_id','file_id')}}},
  'cell_id':{'type':'string','description':'仅真实电芯。以字符串保留前导零。'},
@@ -16,6 +16,13 @@ INPUT={'type':'object','additionalProperties':False,'required':['action'],'prope
 TOOL={'name':'analyze','description':('处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT、CV 或 CA，上传 MPR / MPT 要求分析，'
     '或追问改频段、等权、换电路、重算某段、调峰窗、指定 Cottrell 时间窗或改伏安电流符号时，直接调用本工具。普通原理问答无需调用。'
     '示例 {"action":"demo","sample":"EIS"}。在当前对话回复结果，保留图片和附件。禁止自动入库。'),'inputSchema':INPUT}
+import copy
+item=copy.deepcopy(INPUT['properties']['source'])
+source=INPUT['properties']['source']['properties']
+source['kind']['enum'].append('collection')
+source['items']={'type':'array','minItems':2,'maxItems':32,'items':item}
+INPUT['properties']['params']['description']+=' 支持 joint、shared、initial、bounds、sample_context、prior_mode、fixed。仅用户明确确认前版固定值后单独传 confirm_fixed=true。'
+TOOL['description']+=' 同电芯多温度、多 SOC、多循环跨文件用 collection。单文件多谱直接传 joint=true 和 shared。等待补充时逐项询问本人。'
 LIMIT=512000
 def check(args):
     if not isinstance(args,dict) or not isinstance(args.get('action'),str):raise ValueError('缺少分析动作')
@@ -25,10 +32,17 @@ def check(args):
     if action not in allowed or set(args)-allowed[action]-{'action'}:raise ValueError('分析动作或字段不在允许范围内')
     for k in ['params','values','source']:
         if k in args and not isinstance(args[k],dict):raise ValueError('参数应为对象')
-    if action=='demo' and args.get('sample') not in ('EIS','GITT','PITT','CV','CA'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
+    if action=='demo' and args.get('sample') not in ('EIS','EIS_MULTI','GITT','PITT','CV','CA'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
     if action=='analyze':
         source=args.get('source',{});kind=source.get('kind')
         mapping={'local':({'path'},{'reference'}),'upload':({'upload_id'},{'reference_upload_id'}),'archive':({'file_id','cell_id'},set())}
+        if kind=='collection':
+            items=source.get('items')
+            if set(source)!={'kind','items'} or type(items)!=list or not 2<=len(items)<=32:raise ValueError('需要 2 到 32 个文件')
+            for x in items:
+                if type(x)!=dict or x.get('kind') not in mapping:raise ValueError('多文件引用错误')
+                check({'action':'analyze','source':x})
+            return action
         if kind not in mapping:raise ValueError('请附上测试文件、允许路径或 Archive 电芯和文件编号。')
         required,extra=mapping[kind]
         if set(source)-required-extra-{'kind'} or not all(source.get(k) for k in required) or not all(isinstance(v,str) for v in source.values()):raise ValueError('请核对文件来源和配对信息')
@@ -43,7 +57,8 @@ def call(store,args):
     action=check(args)
     def msg(kind,text,**meta):return dict(type=kind,markdown=text,meta=meta,artifacts=[])
     if action=='schema':
-        return msg('schema','可用分析参数及枚举',defaults=DEFAULT,choices=ENUM)
+        from eis import ALL,parameter_names
+        return msg('schema','可用分析参数及枚举',defaults=DEFAULT,choices=ENUM,circuits={m:parameter_names(m) for m in ALL})
     if action=='files':
         files=[{k:v[k] for k in ('cell_id','file_id','name')} for v in store.db.files(args['cell_id'])]
         text=table(['电芯编号','文件编号','文件名'],[[v['cell_id'],v['file_id'],v['name']] for v in files[:20]]) if files else '当前电芯没有可用文件。'
@@ -58,7 +73,10 @@ def call(store,args):
     elif action=='revise':r=store.run(dict(patch=args.get('params',{}),**binding),parent=args['run_id'])
     else:
         source=dict(kind='synthetic',sample=args['sample']) if action=='demo' else args['source']
-        r=store.run(dict(source=source,settings=args.get('params',{}),**binding))
+        settings=args.get('params',{})
+        if action=='demo' and args['sample']=='EIS_MULTI':
+            settings={**dict(model='R0-RQ',joint=True,shared=['n1']),**settings}
+        r=store.run(dict(source=source,settings=settings,**binding))
     prev=store.result(r['parent_id']) if r.get('parent_id') else None
     return render(r,prev)
 

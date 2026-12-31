@@ -3,6 +3,16 @@ An AI-powered electrochemical analysis skill for OpenCode, supporting EIS, CV, G
 
 [Windows x64 offline package](https://github.com/xilaixue/Electrochemical-analysis/releases) · [Worked examples](examples/README.md) · [中文快速上手](#中文快速上手) · [Methods](Methods.md) · [Chat integration](Chat_Integration.md) · [Validation](Verification.md)
 
+## Same-cell EIS series · v1.3.0
+
+Read measurement conditions directly from EC-Lab files, use reviewed material and temperature ranges to seed a fit, and estimate explicitly shared parameters in one complex least-squares problem. The same chat can request missing inputs, ask for confirmation before locking parameters and compare versions.
+
+- [Guide and data contract](Joint_EIS.md) · [Three-spectrum demo](examples/joint/message.json) · [Raw synthetic MPR](demo/DEMO-06_PEIS.mpr) · [Numerical results](examples/joint/result.json)
+- In the current chat, try “跑一组合成多谱 EIS 联合拟合”。For measured data, try “先读取这批 MPR 的测试信息，核对是否同芯，逐谱列出温度、SOC、循环和缺项，暂时不拟合。”
+- Windows users with an existing project can run **upgrade.cmd** from the offline ZIP, select the project and reload OpenCode. The program preserves existing connection settings. Check the negative electrode mapping and review the new dictionary fields before use.
+
+![Synthetic global fit of three impedance spectra](examples/joint/plot.png)
+
 ## Scientific basis
 
 The method guide follows **A. J. Bard and L. R. Faulkner, _Electrochemical Methods: Fundamentals and Applications_, 2nd ed., Wiley (2001)**, [ISBN 0-471-04372-9](https://search.worldcat.org/isbn/9780471043720). Section numbers and printed pages refer to that edition. Key checks include current polarity, charging transients, uncompensated resistance, the Cottrell time window and the Warburg coefficient convention.
@@ -62,6 +72,7 @@ python3.11 -m venv .venv
 .venv/bin/python -I -B .opencode/skills/analyze-biologic/scripts/main.py selftest
 .venv/bin/python -I -B check_chat.py
 .venv/bin/python -I -B check_api.py
+.venv/bin/python -I -B check_joint.py
 ~~~
 
 For direct analysis, leave the original measurement unchanged and supply its full MPT export when available.
@@ -80,6 +91,8 @@ python prepare_wheels.py --check
 Copy the whole source tree, including the generated wheels directory and the hidden .opencode directory, to the offline machine. Run **install.cmd** with CPython 3.11 x64 installed. Choose the existing OpenCode project, then reload that project. The source tree excludes the third-party wheel binaries.
 
 ## 中文快速上手
+
+已有项目用离线包内的 **upgrade.cmd**。新项目用 **install.cmd**。在对话中指定共享项、逐谱初值和边界。需要固定时，程序等待本人提供数值并另行确认。多文件身份冲突会阻止合并。[多谱使用说明及后端字段](Joint_EIS.md) 提供可直接复用的对话示例。
 
 1. 使用 [Releases](https://github.com/xilaixue/Electrochemical-analysis/releases) 的 Windows x64 离线 ZIP 时，解压后直接进入第 2 步。仅下载源码时，在联网准备机执行 `python prepare_wheels.py`。已有离线依赖包时，改用 `python prepare_wheels.py --from-dir "D:\BioLogicChat\wheels"`。
 2. 把包含 wheels 和隐藏目录 .opencode 的完整项目复制到已有 CPython 3.11 x64 的 Windows 离线机。双击 `install.cmd`，填入实际运行 OpenCode 的项目目录。详见[安装说明](START.txt)。
