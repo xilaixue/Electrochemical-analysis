@@ -1,0 +1,48 @@
+{
+  "type": "analysis",
+  "markdown": "**合成数据 · CA**　DEMO-05\\_CA.mpt　·　分析完成\n\n电位控制或稳定平台。\n\n| 阶跃 | 起点 / s | 终点 / s | 斜率 / mA·√s | 截距 / mA | R² |\n|---|---|---|---|---|---|\n| 1 | 1 | 10 | 0.12 | 0.005 | 1 |\n\n| 工步 | 标记 | 时长 / s | 末电位 / V | 电量 / mAh | 尾段 / mV·min⁻¹ |\n|---|---|---|---|---|---|\n| 1 | CA | 20 | 3.3 | 0.000306 | 2.6387e-26 |\n\n**复核提示**\n\n- 仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件\n\n**方法复核**　区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 5.2 (pp. 14–18, 161–164)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/0b447299dc6dc6f8f87985c4/files/plot.png)\n\n[result.json](/agent/results/0b447299dc6dc6f8f87985c4/files/result.json)　·　[analysis.xlsx](/agent/results/0b447299dc6dc6f8f87985c4/files/analysis.xlsx)　·　[report.html](/agent/results/0b447299dc6dc6f8f87985c4/files/report.html)　·　[series.csv](/agent/results/0b447299dc6dc6f8f87985c4/files/series.csv)",
+  "meta": {
+    "run_id": "0b447299dc6dc6f8f87985c4",
+    "parent_id": null,
+    "synthetic": true,
+    "method": "CA",
+    "status": "ready",
+    "link_status": "synthetic",
+    "comparison": null,
+    "changed_settings": {},
+    "method_basis": {
+      "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+      "url": "https://search.worldcat.org/isbn/9780471043720",
+      "sections": "1.2.4, 5.2 (pp. 14–18, 161–164)",
+      "review": "区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。",
+      "supplemental": []
+    }
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/result.json"
+    },
+    {
+      "name": "plot.png",
+      "role": "image",
+      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/plot.png"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/analysis.xlsx"
+    },
+    {
+      "name": "report.html",
+      "role": "file",
+      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/report.html"
+    },
+    {
+      "name": "series.csv",
+      "role": "file",
+      "url": "/agent/results/0b447299dc6dc6f8f87985c4/files/series.csv"
+    }
+  ]
+}

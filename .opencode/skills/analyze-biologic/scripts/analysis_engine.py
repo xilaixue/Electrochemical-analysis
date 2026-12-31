@@ -6,7 +6,7 @@ from eclab_io import read,check,LABELS
 from domain import describe,pulses,pitt,cv,basic,by_id
 from eis import ALL,spectra,fit_spectrum
 
-VERSION='1.0.0'
+from method_basis import VERSION,method_basis
 DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='modulus',
     fmin_Hz=0.,fmax_Hz=1e12,exclude_Hz=[],spectra=[],rows=None,segments={},
     length_um=None,planar_confirmed=False,confirm_titration=False,rest_mA=None,
@@ -14,11 +14,13 @@ DEFAULT=dict(method='auto',system='unknown',channel='we',model='auto',weight='mo
     pitt_window_s=None,step_mV=2.,hold_tolerance_mV=2.,max_step_mV=30.,initial_V=None,
     background_mA=0.,noise_mA=1e-8,pulse_times_s=[1,10,30],baseline='none',smooth=9,
     prominence_mA=None,oxidation_V=None,reduction_V=None,anodic_V=None,cathodic_V=None,
-    chart_title='',plot_segment=None)
+    chart_title='',plot_segment=None,voltammetry_sign='anodic_positive',
+    cottrell_window_s=None,ca_delay_s=None)
 ENUM={'method':['auto','GITT','PITT','EIS','CV','LSV','CA','CP','GCPL','HPPC','OCV','MIXED'],
       'system':['unknown','insertion_half','three_electrode','full_cell','li_li','li_cu','blocking','other'],
+      'voltammetry_sign':['anodic_positive','cathodic_positive'],
       'channel':['we','ce','cell'],'model':['auto']+ALL,'weight':['modulus','uniform'],'baseline':['none','linear']}
-RANGES=['rows','gitt_window_s','pitt_window_s','oxidation_V','reduction_V','anodic_V','cathodic_V']
+RANGES=['rows','cottrell_window_s','gitt_window_s','pitt_window_s','oxidation_V','reduction_V','anodic_V','cathodic_V']
 LISTS=['exclude_Hz','spectra','pulse_times_s']
 def finite(x):return type(x) in (float,int) and math.isfinite(x)
 def validate(p):
@@ -91,6 +93,13 @@ def analyze(src,params=None,reference=None,inspect=False):
     if decision['confidence']=='medium':
         result['status']='review';d.notes.append('按波形推断，须复核技术与实验目的。')
     tables=result['tables']
+    if c['cottrell_window_s'] and m!='CA':
+        raise ValueError('Cottrell 窗口仅用于 CA。先核实实验类型，必要时明确指定 CA。')
+    if m in ('CV','LSV'):
+        convention='阳极电流为正' if c['voltammetry_sign']=='anodic_positive' else '阴极电流为正'
+        d.notes.append('按'+convention+'识别分支，原始电流与电量保留文件符号。')
+    elif c['voltammetry_sign']!='anodic_positive':
+        raise ValueError('伏安电流符号设置仅用于 CV 和 LSV。')
     if m=='EIS' and ('f' not in a or not np.any(a['f']>0)):raise ValueError('没有有效频率，不能执行 EIS')
     if m in ('EIS','MIXED') and 'f' in a and np.any(a['f']>0):
         if not {'zr','zi'}<=a.keys():raise ValueError('需复阻抗实虚部或模值和相位')
@@ -120,11 +129,17 @@ def analyze(src,params=None,reference=None,inspect=False):
                 for key in ('row','row_start','row_end','first','last','first_used_row','last_used_row'):
                     if key in r:r[key]+=offset
     result['tables']=tables
+    if tables:
+        basis=method_basis(m, 'eis' in tables)
+        if basis:result['method_basis']=basis
     if not tables:
         result.update(status='review');d.notes.append('未做定量拟合。请确认方法、数据行及列。')
     if m in ('PITT','GITT') and not any(r.get('D_app_cm2_s') for r in tables.get('pitt',tables.get('pulses',[]))):
         result.update(status='review');d.notes.append('未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。')
     if m in ('EIS','MIXED') and tables.get('eis') and any('model' not in r or not r['review'].startswith('数值筛查') for r in tables['eis']):result['status']='review'
+    if any(not item.get('screen_pass') for item in tables.get('cottrell',[])):result['status']='review'
+    if any(item['delta_Ep_mV']<=0 for item in tables.get('pairs',[])):result['status']='review'
+    if any(not item['review'].startswith('待确认') for item in tables.get('tafel',[])):result['status']='review'
     if m=='CV' and (not tables.get('peaks') or any(r.get('n_peaks')!=1 for r in tables.get('branches',[]))):result['status']='review'
     if m in ('PITT','GITT') and any(v.get('D_app_cm2_s') is None for v in tables.get('pitt',tables.get('pulses',[]))):result['status']='review'
     if m=='LSV' and (c['anodic_V'] or c['cathodic_V']) and len(tables.get('tafel',[]))<sum(bool(c[k]) for k in ('anodic_V','cathodic_V')):

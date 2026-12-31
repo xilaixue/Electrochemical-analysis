@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>电化学分析</title><style>
+    body{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#193650;max-width:1130px;margin:auto;padding:35px 5%}
+    header{border-top:5px solid #08786e;padding-top:20px}small{color:#08786e;letter-spacing:1px}h1{font-size:29px;overflow-wrap:anywhere}h2{font-size:18px;margin:26px 0 12px}
+    p{margin:8px 0}article{padding:10px 18px;background:#f1f7f8}div{overflow:auto;max-height:430px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid #dae4e7}
+    th{position:sticky;top:0;background:#163652;color:white}img{width:100%}footer{font-size:12px;color:#526477;overflow-wrap:anywhere;margin-top:24px}summary{cursor:pointer}pre{white-space:pre-wrap}</style><header><small>EC-LAB　 /　 CV　 /　 分析完成</small><h1>CV　DEMO-04_CV.mpt</h1></header><p>2,804 个数据点　 ·　MPT utf-8-sig · header 5　 ·　合成数据 · 禁止入库　</p><article><p>仪器技术标记 CV</p><p>合成数据，仅作流程验证，已隔离 Archive。</p><p>按阳极电流为正识别分支，原始电流与电量保留文件符号。</p></article><img alt="分析曲线" src="plot.png"><section style="overflow-wrap:anywhere"><h2>方法依据</h2><p><b>复核要点</b>　检查充电背景和未补偿电阻。峰对需对应同一反应，峰间距本身不能判定可逆性。</p><p><b>理论背景</b>　A. J. Bard &amp; L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9</p><p><b>相关章节</b>　§1.2.4, 6.2, 6.5 (pp. 14–18, 233, 239–243)</p><p><b>出版信息</b>　https://search.worldcat.org/isbn/9780471043720</p></section><h2>扫描分支　<small>4 条</small></h2><div><table><thead><tr><th>cycle</th><th>branch</th><th>direction</th><th>first</th><th>last</th><th>scan_mV_s</th><th>Q_mAh</th><th>n_peaks</th><th>review</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>up</td><td>1</td><td>701</td><td>2</td><td>0.0118164</td><td>1</td><td>唯一候选峰</td></tr><tr><td>1</td><td>2</td><td>down</td><td>701</td><td>1402</td><td>1.99715</td><td>-0.0118164</td><td>1</td><td>唯一候选峰</td></tr><tr><td>2</td><td>3</td><td>up</td><td>1402</td><td>2103</td><td>1.99715</td><td>0.0118164</td><td>1</td><td>唯一候选峰</td></tr><tr><td>2</td><td>4</td><td>down</td><td>2103</td><td>2804</td><td>1.99715</td><td>-0.0118164</td><td>1</td><td>唯一候选峰</td></tr></tbody></table></div><h2>候选峰　<small>4 条</small></h2><div><table><thead><tr><th>cycle</th><th>branch</th><th>direction</th><th>row</th><th>E_peak_V</th><th>voltammetry_sign</th><th>I_raw_mA</th><th>baseline_mA</th><th>I_net_mA</th><th>prominence_cut_mA</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>up</td><td>401</td><td>3.6</td><td>anodic_positive</td><td>0.6</td><td>0</td><td>0.6</td><td>0.0299998</td></tr><tr><td>1</td><td>2</td><td>down</td><td>1102</td><td>3.4</td><td>anodic_positive</td><td>-0.6</td><td>0</td><td>-0.6</td><td>0.0299998</td></tr><tr><td>2</td><td>3</td><td>up</td><td>1803</td><td>3.6</td><td>anodic_positive</td><td>0.6</td><td>0</td><td>0.6</td><td>0.0299998</td></tr><tr><td>2</td><td>4</td><td>down</td><td>2504</td><td>3.4</td><td>anodic_positive</td><td>-0.6</td><td>0</td><td>-0.6</td><td>0.0299998</td></tr></tbody></table></div><h2>峰间距　<small>2 条</small></h2><div><table><thead><tr><th>cycle</th><th>Epa_V</th><th>Epc_V</th><th>delta_Ep_mV</th><th>midpoint_V</th><th>review</th></tr></thead><tbody><tr><td>1</td><td>3.6</td><td>3.4</td><td>200</td><td>3.5</td><td>按圈次和窗口配对，需确认同一反应</td></tr><tr><td>2</td><td>3.6</td><td>3.4</td><td>200</td><td>3.5</td><td>按圈次和窗口配对，需确认同一反应</td></tr></tbody></table></div><details><summary>计算设置与列来源</summary><pre>[
+  {
+    &quot;method&quot;: &quot;auto&quot;,
+    &quot;system&quot;: &quot;unknown&quot;,
+    &quot;channel&quot;: &quot;we&quot;,
+    &quot;model&quot;: &quot;auto&quot;,
+    &quot;weight&quot;: &quot;modulus&quot;,
+    &quot;fmin_Hz&quot;: 0.0,
+    &quot;fmax_Hz&quot;: 1000000000000.0,
+    &quot;exclude_Hz&quot;: [],
+    &quot;spectra&quot;: [],
+    &quot;rows&quot;: null,
+    &quot;segments&quot;: {},
+    &quot;length_um&quot;: null,
+    &quot;planar_confirmed&quot;: false,
+    &quot;confirm_titration&quot;: false,
+    &quot;rest_mA&quot;: null,
+    &quot;min_r2&quot;: 0.98,
+    &quot;max_drift_mV_min&quot;: 0.1,
+    &quot;min_dEs_mV&quot;: 0.2,
+    &quot;max_Fo&quot;: 0.1,
+    &quot;gitt_window_s&quot;: null,
+    &quot;pitt_window_s&quot;: null,
+    &quot;step_mV&quot;: 2.0,
+    &quot;hold_tolerance_mV&quot;: 2.0,
+    &quot;max_step_mV&quot;: 30.0,
+    &quot;initial_V&quot;: null,
+    &quot;background_mA&quot;: 0.0,
+    &quot;noise_mA&quot;: 1e-08,
+    &quot;pulse_times_s&quot;: [
+      1,
+      10,
+      30
+    ],
+    &quot;baseline&quot;: &quot;none&quot;,
+    &quot;smooth&quot;: 9,
+    &quot;prominence_mA&quot;: null,
+    &quot;oxidation_V&quot;: null,
+    &quot;reduction_V&quot;: null,
+    &quot;anodic_V&quot;: null,
+    &quot;cathodic_V&quot;: null,
+    &quot;chart_title&quot;: &quot;&quot;,
+    &quot;plot_segment&quot;: null,
+    &quot;voltammetry_sign&quot;: &quot;anodic_positive&quot;,
+    &quot;cottrell_window_s&quot;: null,
+    &quot;ca_delay_s&quot;: null
+  },
+  {
+    &quot;t&quot;: &quot;time/s&quot;,
+    &quot;E&quot;: &quot;Ewe/V&quot;,
+    &quot;I&quot;: &quot;I/mA&quot;,
+    &quot;cyc&quot;: &quot;cycle number&quot;
+  }
+]</pre></details><footer>输入 SHA256　e305eb15f7108f97c11eb52f784218a5aaacdd8b25f84519cca09bf22de18345　·　分析版本 1.2.0　·　f808177a0adaf608b76e3d1c</footer></html>

@@ -2,18 +2,19 @@
 import sys,os,re,json,contextlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from method_basis import VERSION
 STRING={'type':'string'}
 INPUT={'type':'object','additionalProperties':False,'required':['action'],'properties':{
  'action':{'type':'string','enum':['demo','analyze','revise','show','files','draft','schema'],'description':'合成演示用 demo，新文件用 analyze，追问改参数用 revise，回看用 show，查 Archive 文件用 files，仅在要求时生成待审核 draft，查参数用 schema。'},
- 'sample':{'type':'string','enum':['EIS','GITT','PITT','CV'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。'},
+ 'sample':{'type':'string','enum':['EIS','GITT','PITT','CV','CA'],'description':'仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。'},
  'source':{'type':'object','description':'仅 analyze。宿主提供的文件引用，禁止臆造。','required':['kind'],'additionalProperties':False,
            'properties':{'kind':{'type':'string','enum':['local','upload','archive']},**{k:STRING for k in ('path','reference','upload_id','reference_upload_id','cell_id','file_id')}}},
  'cell_id':{'type':'string','description':'仅真实电芯。以字符串保留前导零。'},
  'params':{'type':'object','additionalProperties':True,'description':'新任务用分析参数。重拟合只传用户改变的字段。例如 {"fmin_Hz":1,"fmax_Hz":10000,"weight":"uniform"} 或 {"segments":{"2":{"gitt_window_s":[10,60]}},"plot_segment":2}。'},
  'run_id':{'type':'string','description':'继续或回看时从本对话上次工具结果中读取，无需用户手填。'},
  'values':{'type':'object','additionalProperties':True,'description':'仅 draft。使用本次分析返回的字典字段。'}}}
-TOOL={'name':'analyze','description':('处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT 或 CV，上传 MPR / MPT 要求分析，'
-    '或追问改频段、等权、换电路、重算某段、调峰窗时，直接调用本工具。普通原理问答无需调用。'
+TOOL={'name':'analyze','description':('处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT、CV 或 CA，上传 MPR / MPT 要求分析，'
+    '或追问改频段、等权、换电路、重算某段、调峰窗、指定 Cottrell 时间窗或改伏安电流符号时，直接调用本工具。普通原理问答无需调用。'
     '示例 {"action":"demo","sample":"EIS"}。在当前对话回复结果，保留图片和附件。禁止自动入库。'),'inputSchema':INPUT}
 LIMIT=512000
 def check(args):
@@ -24,7 +25,7 @@ def check(args):
     if action not in allowed or set(args)-allowed[action]-{'action'}:raise ValueError('分析动作或字段不在允许范围内')
     for k in ['params','values','source']:
         if k in args and not isinstance(args[k],dict):raise ValueError('参数应为对象')
-    if action=='demo' and args.get('sample') not in ('EIS','GITT','PITT','CV'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
+    if action=='demo' and args.get('sample') not in ('EIS','GITT','PITT','CV','CA'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、GITT、PITT 和 CV。')
     if action=='analyze':
         source=args.get('source',{});kind=source.get('kind')
         mapping={'local':({'path'},{'reference'}),'upload':({'upload_id'},{'reference_upload_id'}),'archive':({'file_id','cell_id'},set())}
@@ -92,7 +93,7 @@ def process(req):
     if m=='initialize':
         v=p.get('protocolVersion')
         if v not in ('2024-11-05','2025-03-26','2025-06-18','2025-11-25'):v='2025-06-18'
-        data=dict(protocolVersion=v,capabilities={'tools':{}},serverInfo={'name':'biologic','version':'1.1.0'})
+        data=dict(protocolVersion=v,capabilities={'tools':{}},serverInfo={'name':'biologic','version':VERSION})
     elif m=='ping':data={}
     elif m=='tools/list':data={'tools':[TOOL]}
     elif m=='tools/call' and p.get('name')=='analyze':

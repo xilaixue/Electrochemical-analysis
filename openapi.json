@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "BioLogic EC-Lab · 本地分析服务",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "单用户回环服务。生产环境通过同源业务后端鉴权与隔离。输入设置的完整可选值由 GET meta 返回。"
   },
   "servers": [
@@ -211,6 +211,30 @@
           },
           "chart_title": {
             "type": "string"
+          },
+          "voltammetry_sign": {
+            "type": "string",
+            "enum": [
+              "anodic_positive",
+              "cathodic_positive"
+            ],
+            "default": "anodic_positive",
+            "description": "CV/LSV 输入数据的电流符号约定。保留原始电流。"
+          },
+          "cottrell_window_s": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "CA 单阶或各阶的正时间拟合窗，单位 s。"
+          },
+          "ca_delay_s": {
+            "type": "number",
+            "minimum": 0,
+            "description": "仅单阶 CA 无 step time 时使用，经确认的第一条记录相对阶跃的延迟，单位 s。"
           }
         }
       },
@@ -296,6 +320,9 @@
               "type": "object",
               "properties": {}
             }
+          },
+          "method_basis": {
+            "$ref": "#/components/schemas/MethodBasis"
           }
         }
       },
@@ -336,7 +363,8 @@
               "EIS",
               "GITT",
               "PITT",
-              "CV"
+              "CV",
+              "CA"
             ],
             "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。"
           },
@@ -412,7 +440,12 @@
             "type": "string"
           },
           "meta": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "method_basis": {
+                "$ref": "#/components/schemas/MethodBasis"
+              }
+            }
           },
           "artifacts": {
             "type": "array",
@@ -423,6 +456,45 @@
                   "type": "string"
                 },
                 "name": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "MethodBasis": {
+        "type": "object",
+        "description": "已产生分析表时提供。章节是背景导读，附加资料单列。",
+        "required": [
+          "textbook",
+          "url",
+          "sections",
+          "review",
+          "supplemental"
+        ],
+        "properties": {
+          "textbook": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "string"
+          },
+          "review": {
+            "type": "string"
+          },
+          "supplemental": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "url": {
                   "type": "string"
                 }
               }

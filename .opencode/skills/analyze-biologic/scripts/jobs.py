@@ -25,13 +25,13 @@ def change(base,patch):
     return validate(cfg)
 def difference(old,new):
     report=[]
-    for tab in ('eis','pulses','pitt','pairs','peaks','steps'):
+    for tab in ('eis','pulses','pitt','cottrell','pairs','peaks','steps'):
         tag={'eis':'spectrum','pairs':'cycle','peaks':'branch'}.get(tab,'step')
         before=old['tables'].get(tab,[]);after=new['tables'].get(tab,[])
         for r in after:
             g=[v for v in before if v[tag]==r[tag]]
             if len(g)!=1 or sum(x[tag]==r[tag] for x in after)>1:continue
-            for key in ('model','n','excluded','R0_ohm','rms_pct','KK_rms_pct','fit_n','r2','slope','D_app_cm2_s','E_peak_V','delta_Ep_mV','Q_mAh','review'):
+            for key in ('model','n','excluded','R0_ohm','rms_pct','KK_rms_pct','fit_n','r2','slope','slope_mA_sqrt_s','intercept_mA','D_app_cm2_s','E_peak_V','delta_Ep_mV','Q_mAh','review'):
                 if r.get(key)!=g[0].get(key):report.append({'table':tab,tag:r[tag],'key':key,'before':g[0].get(key),'after':r.get(key)})
             if len(report)>100:break
     prev={(r['spectrum'],r['model'],r['parameter']):r['value'] for r in old['tables'].get('parameters',[])}
@@ -64,8 +64,8 @@ class Store:
         if kind=='synthetic':
             # Generate fresh input on each initial call, then keep the exact bytes with the run.
             from verify import samples
-            names={'EIS':'DEMO-01_PEIS.mpr','GITT':'DEMO-02_GITT.mpt','PITT':'DEMO-03_PITT.mpt','CV':'DEMO-04_CV.mpt'}
-            if s.get('sample') not in names:raise ValueError('请选择 EIS、GITT、PITT 或 CV 合成样本')
+            names={'EIS':'DEMO-01_PEIS.mpr','GITT':'DEMO-02_GITT.mpt','PITT':'DEMO-03_PITT.mpt','CV':'DEMO-04_CV.mpt','CA':'DEMO-05_CA.mpt'}
+            if s.get('sample') not in names:raise ValueError('请选择 EIS、GITT、PITT、CV 或 CA 合成样本')
             name=names[s['sample']];p=folder/name
             samples(folder)
             if p.suffix=='.mpr':ref=p.with_suffix('.mpt')
@@ -173,7 +173,7 @@ class Store:
         with self.lock:
             p=self.home/'drafts'/(ident(draft)+'.json');entry=obj(p);data=entry['payload']
             if entry['status']=='committed':return dict(status='committed',receipt=entry['receipt'])
-            if entry['status']!='pending':raise ValueError('上次写入回执不确定，请按幂等键在公司系统核实，勿重复提交')
+            if entry['status']!='pending':raise ValueError('上次写入回执不确定，请按幂等键在存档系统核实，勿重复提交')
             cell=data['metadata']['cell_id']
             if confirmation!='确认入库 '+cell:raise ValueError('需要人工输入确认词和电芯编号')
             code=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()

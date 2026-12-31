@@ -27,7 +27,7 @@ NAMES={4:'t',5:'ctl',6:'E',7:'dq',8:'I',9:'Ece',11:'Iavg',13:'Q',19:'ctlV',20:'c
        217:'THD_E',218:'THD_I',430:'cell_phase',431:'cell_mag',432:'cell_zr',433:'cell_nzi',
        434:'Qc',435:'dqc',438:'ts',462:'T',468:'half',469:'zc',471:'Ece',473:'THD_E',
        474:'THD_I',500:'ts'}
-LABELS={'t':'time_s','ts':'step_s','E':'Ewe_V','I':'I_mA','dq':'dq_mAh','f':'f_Hz','zr':'Re_Ohm',
+LABELS={'t':'time_s','ts':'step_s','E':'Ewe_V','Ecell':'Ecell_V','I':'I_mA','dq':'dq_mAh','f':'f_Hz','zr':'Re_Ohm',
         'zi':'Im_Ohm','Ns':'Ns','cyc':'cycle','T':'temperature_C','mode':'mode','err':'error'}
 @dataclass
 class Data:
@@ -39,6 +39,10 @@ class Data:
     origin:dict
     notes:list=field(default_factory=list)
     layout:str=''
+    @property
+    def cell_voltage_only(self):
+        return 'Ecell' in self.origin and self.origin.get('E')==self.origin['Ecell']
+
     def slice(self,lo,hi):
         return Data(self.path,self.sha,self.tech,hi-lo,{k:v[lo:hi] for k,v in self.a.items()},
                     dict(self.origin),list(self.notes),self.layout)
@@ -113,7 +117,7 @@ def text_tech(lines):
 
 def norm(s):
     return re.sub(r'\s','',s).lower().replace('ω','ohm').replace('μ','u').replace('µ','u').replace('−','-').replace('·','.')
-TEXT={'time/s':'t','t/s':'t','steptime/s':'ts','ewe/v':'E','<ewe>/v':'Eavg','<ewe/v>':'Eavg','<i/ma>':'Iavg','ewe-ece/v':'Ecell','ecell/v':'E',
+TEXT={'time/s':'t','t/s':'t','steptime/s':'ts','ewe/v':'E','<ewe>/v':'Eavg','<ewe/v>':'Eavg','<i/ma>':'Iavg','ewe-ece/v':'Ecell','ecell/v':'Ecell',
       'ece/v':'Ece','<ece>/v':'Ece','i/ma':'I','<i>/ma':'Iavg','control/v':'ctlV','control/ma':'ctlI',
       'control/v/ma':'ctl','mode':'mode','ns':'Ns','cyclenumber':'cyc','freq/hz':'f','frequency/hz':'f',
       'ox/red':'ox','error':'err','nschanges':'ns_change','controlchanges':'change','halfcycle':'half','zcycle':'zc',
@@ -167,6 +171,9 @@ def read(path,channel='we'):
         a[key]=val;o[key]=how
     for k in ['E','I']:
         if k not in a and k+'avg' in a:put(k,a[k+'avg'],o[k+'avg']+' (mean)')
+    if 'E' not in a and 'Ecell' in a:
+        put('E',a['Ecell'],o['Ecell'])
+        d.notes.append('仅有全电池电压列，时域分析使用 Ecell，不能当作独立参比下的工作电极电位。')
     if 'dq' not in a and 'dqc' in a:put('dq',a['dqc']/3.6,'dQ/C ÷ 3.6')
     if 'I' not in a and 'dq' in a and 't' in a:
         dt=np.diff(a['t'],prepend=np.nan)
@@ -206,10 +213,14 @@ def check(d,x):
     if d.tech=='MB':need.update(['t','E'])
     miss=need-(d.a.keys()&x.a.keys())
     if miss:info.update(status='PARTIAL',issue='缺少可比列 '+','.join(sorted(miss)))
-    for k in ('t','E','I','f','zr','zi','Ns','cyc','mode','ts','dq','err'):
+    for k in ('t','E','Ecell','I','f','zr','zi','Ns','cyc','mode','ts','dq','err'):
         if k not in d.a or k not in x.a:continue
+        if k=='E' and any(q.cell_voltage_only for q in (d,x)):
+            if 'E' in need and not all(q.cell_voltage_only for q in (d,x)):
+                info.update(status='FAIL',issue='电位通道不一致，Ewe 与 Ecell 不可互作对照')
+            continue
         u,w=d.a[k],x.a[k]; valid=np.isfinite(u)&np.isfinite(w)
-        rt,at=(0,0) if k in ('cyc','mode','Ns','err') else (2e-6,{'t':1e-5,'E':2e-7,'I':1e-8,'dq':1e-11,'ts':1e-5}.get(k,1e-8))
+        rt,at=(0,0) if k in ('cyc','mode','Ns','err') else (2e-6,{'t':1e-5,'E':2e-7,'Ecell':2e-7,'I':1e-8,'dq':1e-11,'ts':1e-5}.get(k,1e-8))
         if k in ['t','ts']:rt=1e-10
         derived=k=='I' and d.origin[k].startswith('derived')
         if derived:rt=5e-5

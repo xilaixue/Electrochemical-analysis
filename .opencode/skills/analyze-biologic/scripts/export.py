@@ -5,7 +5,7 @@ import numpy as np
 from analysis_engine import clean,dump,LABELS
 
 TABLE={'eis':'阻抗谱','parameters':'拟合参数','circuits':'候选电路','impedance':'逐频残差','steps':'工步',
-'pulses':'脉冲','pitt':'电位阶跃','fit_points':'回归点','branches':'扫描分支','peaks':'候选峰','pairs':'峰间距','tafel':'Tafel'}
+'pulses':'脉冲','pitt':'电位阶跃','fit_points':'回归点','branches':'扫描分支','peaks':'候选峰','pairs':'峰间距','tafel':'Tafel','cottrell':'Cottrell'}
 STATUS={'ready':'分析完成','review':'待复核','blocked':'对照异常，暂停拟合','inspected':'已识别'}
 DB={'synthetic':'合成数据 · 禁止入库','missing':'待补录','matched':'已关联','ambiguous':'候选待确认','conflict':'编号冲突','unavailable':'查询不可用','unconfigured':'未接入'}
 LOCK=threading.Lock()
@@ -86,8 +86,12 @@ def render(r,d,folder):
                         ax[2].plot(x,[q['predicted'] for q in pts],color=orange)
                         ax[3].plot([q['t_s'] for q in pts],[q['residual'] for q in pts],'.-',color=green)
                     else:ax[2].text(.25,.5,'No valid fit window')
-                    pair(ax[2],f'Fit window   ·   Step {num}','√t / √s' if m=='GITT' else 'Time / s','E / V' if m=='GITT' else 'ln(|I| / mA)')
-                    pair(ax[3],'Fit residuals','Time / s','Residual / V' if m=='GITT' else 'Residual')
+                    labels={'GITT':('√t / √s','E / V','Residual / V'),
+                            'PITT':('Time / s','ln(|I − Ibg| / mA)','Residual'),
+                            'CA':('1/√t / (1/√s)','I / mA','Residual / mA')}
+                    xlabel,ylabel,residual=labels[m]
+                    pair(ax[2],f'Fit window   ·   Step {num}',xlabel,ylabel)
+                    pair(ax[3],'Fit residuals','Time / s',residual)
                     ax[3].axhline(0,lw=.8,color=gray)
             else:
                 for u in ax:u.axis('off')
@@ -96,6 +100,12 @@ def render(r,d,folder):
             fig.tight_layout(pad=1.9)
             fig.savefig(folder/'plot.png',dpi=165,bbox_inches='tight',facecolor='white')
         finally:plt.close(fig)
+
+def basis_rows(r):
+    b=r.get('method_basis')
+    if not b:return []
+    return [('复核要点',b['review']),('理论背景',b['textbook']),('相关章节','§'+b['sections']),
+            ('出版信息',b['url'])]+[(s['label'],s['url']) for s in b['supplemental']]
 
 def excel(r,folder):
     from openpyxl import Workbook
@@ -116,7 +126,10 @@ def excel(r,folder):
                 if ri==1:
                     cell.fill=PatternFill('solid',fgColor='183854');cell.font=Font(name='Calibri',bold=True,color='FFFFFF')
                 elif ri%2==0 and len(rows)<10000:cell.fill=PatternFill('solid',fgColor='EFF6F7')
-                if key=='review' or (name=='分析信息' and ci==2):
+                if name=='方法依据' and ri>1:
+                    cell.alignment=Alignment(wrap_text=True,vertical='center')
+                    ws.row_dimensions[ri].height=60
+                elif key=='review' or (name=='分析信息' and ci==2):
                     cell.alignment=Alignment(wrap_text=True,vertical='center');ws.row_dimensions[ri].height=36
                 if isinstance(v,float):cell.number_format='0.00000E+00' if abs(v)<.001 and v!=0 else '0.0#####'
         for i,k in enumerate(fields,1):ws.column_dimensions[get_column_letter(i)].width=62 if k in ['review','内容','issues'] else max(17,len(k)+4)
@@ -126,15 +139,18 @@ def excel(r,folder):
           '关联':r.get('link',{}).get('status'),'电芯编号':r.get('link',{}).get('cell',{}).get('id'),
           '表格范围':'每张明细表前 80000 条，全部结果见 result.json。数据行从 1 起，时间单位 s。'}
     table('分析信息',[{'项目':k,'内容':v} for k,v in meta.items()])
+    table('方法依据',[{'项目':k,'内容':v} for k,v in basis_rows(r)])
     for k,v in r['tables'].items():table(TABLE[k],v)
     if r['comparison']:table('文件对照',r['comparison']['fields'])
     table('参数设置',[{'字段':k,'内容':v} for k,v in r['settings'].items()])
     table('原始列',[{'变量':k,'来源':v} for k,v in r['columns'].items()])
+    if '方法依据' in book.sheetnames:book['方法依据'].column_dimensions['A'].width=34
     book.save(folder/'analysis.xlsx')
 
 def save(r,d,folder):
     dump(folder/'result.json',r)
     fields=[k for k in LABELS if k in d.a]
+    if d.cell_voltage_only:fields.remove('E')
     with (folder/'series.csv').open('w',newline='',encoding='utf-8-sig') as file:
         w=csv.writer(file);w.writerow(['row']+[LABELS[k] for k in fields])
         for i,v in enumerate(zip(*(d.a[k] for k in fields)),r['offset']+1):
@@ -151,6 +167,11 @@ def save(r,d,folder):
     link=r.get('link',{});content+=f"<p>{r['n']:,} 个数据点　 ·　{esc(r['layout'])}　 ·　{esc(DB.get(link.get('status'),'本地分析'))}　{esc(link.get('cell',{}).get('id',''))}</p>"
     content+='<article>'+''.join('<p>'+esc(q)+'</p>' for q in cls['evidence']+r['notes'])+'</article>'
     if (folder/'plot.png').is_file():content+='<img alt="分析曲线" src="data:image/png;base64,'+base64.b64encode((folder/'plot.png').read_bytes()).decode()+'">'
+    if basis_rows(r):
+        content+='<section style="overflow-wrap:anywhere"><h2>方法依据</h2>'
+        for label,value in basis_rows(r):
+            content+=f'<p><b>{esc(label)}</b>　{esc(value)}</p>'
+        content+='</section>'
     tabs=list(r['tables'].items())
     if r.get('comparison'):tabs.insert(0,('文件对照 '+r['comparison']['status'],r['comparison']['fields']))
     for k,rows in tabs:

@@ -1,6 +1,6 @@
-﻿BioLogic 对话分析 1.1　Windows x64 / CPython 3.11 / 离线安装
+﻿BioLogic 对话分析 1.2.0　Windows x64 / CPython 3.11 / 离线安装
 
-本源码版不内置二进制依赖。联网准备机先执行 python prepare_wheels.py，随后复制整个项目到离线设备。
+Windows 离线 ZIP 已含 wheels，解压后直接安装。仅下载源码时，请在联网准备机先执行 python prepare_wheels.py，再复制整个项目到离线设备。
 源代码与说明见 README.md。
 
 用户怎么用
@@ -10,14 +10,14 @@
 
 预期是对话中出现一条回复，内含 Nyquist、Bode、复残差、参数和附件。
 第一轮 67 点，第二轮保留 38 点、排除 29 点。两个版本都可回看。
-也可以发“跑一组合成 GITT”“跑一组合成 PITT”或“跑一组合成 CV”。
+也可以发“跑一组合成 GITT”“跑一组合成 PITT”“跑一组合成 CV”或“跑一组合成 CA，检查 1–10 s 的 Cottrell 线性”。
 合成入口现场构造测试文件，运行同一解析与拟合引擎。无需准备样本或上传文件。
 如果是实测文件，直接通过原来的附件入口上传 MPR，可附同次导出的 MPT，再发“识别并分析这次测试”。
 不知道实验用途或几何参数时，GITT/PITT 会保留拟合证据并提示复核，避免误报扩散系数。
 
 平台维护人员只配置一次
 1. 将完整目录解压到短路径，如 D:\BioChat。以 OpenCode 服务所用的 Windows 账户安装。
-   前提是已有 CPython 3.11 x64、可用的 OpenCode 和公司内网模型。准备步骤会生成 14 个离线依赖。
+   前提是已有 CPython 3.11 x64、可用的 OpenCode 和可用的本地模型。安装器会检查 14 个离线依赖。
 2. 双击 install.cmd，输入现有 Agent 实际使用的 OpenCode 项目目录。输入空行只配置解压目录。
    也可在解压目录执行
    py -3.11 -I -B -X utf8 install.py --project "D:\YourAgentProject"
@@ -35,11 +35,11 @@
 5. 回到原来的 Agent 发送上方两句做验收。对话内不会要求用户执行命令、手填 JSON 或打开另一个应用。
 
 文件索引
-  Chat_Integration.md                 已有聊天服务对接、真实样例的最短验收路径
+  Chat_Integration.md                 已有聊天服务对接、合成样例与验收路径
   examples/inline.mjs、inline.css     可选的消息渲染代码
   examples/host_chat.mjs              既有 Chat HTML 原型接入示例
   examples/tool.json、openapi.json    工具及可选 HTTP 契约
-  Archive_Integration.md        字典查询、NAS/OBS、草稿、人工写入
+  Archive_Integration.md               字典查询、NAS/OBS、草稿、人工写入
   Methods.md、Verification.md         模型适用条件与已验证范围
   verify_chat.cmd、verify_api.cmd     管理员离线回归测试，不连接企业生产环境
 

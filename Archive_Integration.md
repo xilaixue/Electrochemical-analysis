@@ -2,11 +2,11 @@
 
 ## 默认部署
 
-本包运行在公司内网的 OpenCode 工作目录。安装与自动调用见 START.txt 和 Chat_Integration.md。合成自检只需在当前对话发起，无需启动下述 HTTP 服务。MCP 与宿主桥接只开放演示、分析、复算、查询、回看、草稿和参数说明。正式提交由员工在企业审批流程完成。
+本包运行在本地部署环境的 OpenCode 工作目录。安装与自动调用见 START.txt 和 Chat_Integration.md。合成自检只需在当前对话发起，无需启动下述 HTTP 服务。MCP 与宿主桥接只开放演示、分析、复算、查询、回看、草稿和参数说明。正式提交由授权人员在审批流程完成。
 
-- 本人单机默认工作区为 %LOCALAPPDATA%/BioLogicLab。公司系统由登录人、授权项目、会话分配专用 BIOLOGIC_HOME，按工作区放入经批准的 settings.json。配置文件仅存网关、参数映射及令牌环境变量名。必须由宿主隔离目录访问与企业鉴权，尤其不要让一个共享服务以同一身份替所有用户查库。
+- 单机默认工作区为 %LOCALAPPDATA%/BioLogicLab。宿主系统由登录人、授权项目、会话分配专用 BIOLOGIC_HOME，按工作区放入经批准的 settings.json。配置文件仅存网关、参数映射及令牌环境变量名。必须由宿主隔离目录访问与企业鉴权，尤其不要让一个共享服务以同一身份替所有用户查库。
 - 上传件保存在 uploads，结果保存在 runs，草稿保存在 drafts，inbox 为允许输入目录。配置 local_roots 只增加经审批的服务端目录。按内网生命周期策略清理，避免早于复算、签核和审计。浏览器用户设备的路径无法自动映射到服务器。
-- 使用已有企业 API 时，可选择以独立受管工作进程运行 scripts/main.py serve --port 8791，只提供回环接口，须由后端注入 BIOLOGIC_API_KEY。该进程没有首页，不提供前端应用。使用当前环境的 Python 3.11 解释器，参数加 -I -B -X utf8。只允许后端设置 Authorization Bearer 和本机 Host，不向浏览器下发密钥。网络层由公司业务后端实现鉴权、同源校验、限流、审计和审批。
+- 使用已有企业 API 时，可选择以独立受管工作进程运行 scripts/main.py serve --port 8791，只提供回环接口，须由后端注入 BIOLOGIC_API_KEY。该进程没有首页，不提供前端应用。使用当前环境的 Python 3.11 解释器，参数加 -I -B -X utf8。只允许后端设置 Authorization Bearer 和本机 Host，不向浏览器下发密钥。网络层由宿主后端实现鉴权、同源校验、限流、审计和审批。
 - 对话工具使用只读身份。不要把具有写权限的 HTTP 实例暴露给模型或其命令执行环境。审批实例与分析实例单独部署，审批凭据和一次性确认值只能在审批后端处理。单次提交需复核草稿、列出的身份和项目，记录企业回执。单机测试队列不提供断电恢复或跨进程锁。生产审批须由企业后端按幂等键强制唯一和原子性。
 - 附件只向原消息发布白名单内文件。正式访问时校验用户对本次会话及结果仍有权限。接口仅接受固定地址的内网适配器，不允许模型或浏览器传入任意下载 URL。
 
@@ -49,7 +49,7 @@ result.classification 给出 instrument、detected、method、confidence、candi
 
 ## 后端命名字典与 Archive
 
-settings.example.json 的路径留空。先让公司后端将字典、查询、文件和写入路由映射到以下契约。支持同一受信任 HTTPS 网关和可选内部 CA。沿用 base_url、auth、scope、cells.map、rows、total 的配置思路。params 映射内部参数名到实际接口名。点路径从响应根开始，列表 map 从单条记录开始。读取只用已授权的项目范围，默认 GET，可配置 method 为 POST 并显式声明 read_only_post。服务有业务状态码时配置 success_path 和 success_value。数据区的新配置独立于周报工具，无须在模型里读取周报凭据。
+settings.example.json 的路径留空。先让服务端将字典、查询、文件和写入路由映射到以下契约。支持同一受信任 HTTPS 网关和可选内部 CA。沿用 base_url、auth、scope、cells.map、rows、total 的配置思路。params 映射内部参数名到实际接口名。点路径从响应根开始，列表 map 从单条记录开始。读取只用已授权的项目范围，默认 GET，可配置 method 为 POST 并显式声明 read_only_post。服务有业务状态码时配置 success_path 和 success_value。请为适配器单独配置最小权限身份。
 
 | 配置项 | 请求 | 约定返回与校验 |
 |---|---|---|
@@ -64,7 +64,7 @@ settings.example.json 的路径留空。先让公司后端将字典、查询、�
 - Archive 挂测表可保留原字段名称和必填逻辑，网关将可补录字段转换为 fields 数组，key 使用字母开头的英文标识，支持 label、required 和 options。cell_id 是必需的唯一主键。页面只采集字典声明的字段，已匹配电芯不修改主表。数据库再次校验权限、必填字段、取值域及唯一性。
 - 第一步配置 base_url、scope、dictionary、cells、files、download、local_roots 与 nas_roots。示例只接收服务端本机绝对目录或允许的共享路径。支持 bearer 或 X- 前缀的 header。凭据使用受控环境变量。确认后设置 mapping_confirmed 为 true，保持 enable_write 为 false。关联逻辑会区分未配置、不可用、未匹配、歧义、冲突、已匹配。
 - 原文件经上传或本机分析后，草稿只包含原文件名、SHA256、来源文件 ID（若有）、电芯元数据、版本设置和结果摘要。它不会自动把原文件复制到 NAS/OBS。需要持久归档时，业务后端先将文件存入受管对象存储并按 SHA256 关联，在审批服务校验可追溯的文件 ID。
-- 写入前需完成公司测试环境联调。企业端支持 record.action 的 add_result 或 register_and_add_result，后者需保证补录及结果写入的原子性和防重。真实提交必须单独配置 commit 与 write_auth，审批端开启 enable_write。用户核对草稿、原结果和质量状态，再手动键入“确认入库 电芯编号”。接口再次查询字典版本和唯一性。草稿不等于入库，回执缺失即 uncertain，使用幂等键从公司系统核实，勿重复提交。模型无权替人批准。
+- 写入前需完成测试环境联调。企业端支持 record.action 的 add_result 或 register_and_add_result，后者需保证补录及结果写入的原子性和防重。真实提交必须单独配置 commit 与 write_auth，审批端开启 enable_write。用户核对草稿、原结果和质量状态，再手动键入“确认入库 电芯编号”。接口再次查询字典版本和唯一性。草稿不等于入库，回执缺失即 uncertain，使用幂等键从宿主系统核实，勿重复提交。模型无权替人批准。
 - 只有可选的 suggest 接口使用以下规则。未配置 prompt 路由时仅支持有限语法。输入“用 R0-RQ 在 1 到 10000 Hz 等权拟合”“第 2 段改用 10 到 60 秒拟合”“氧化峰 3.3 到 3.8 V，线性基线”。核对建议后执行。任意自然语言由现有 OpenCode 会话加载技能或由同网关 prompt 适配器处理，不需新模型服务。适配器必须只返回允许字段的 JSON，不可执行模型提供的命令。物理长度、体系和确认项须由人核实。
 
 ## 上线前验证

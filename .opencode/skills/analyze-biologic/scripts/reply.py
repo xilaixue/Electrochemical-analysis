@@ -56,6 +56,7 @@ def render(r,previous=None):
                 if v['spectrum']==i:
                     name=v['parameter'].replace('W_ohm_s-0.5','W / Ω·s⁻⁰·⁵').replace('_ohm',' / Ω').replace('_S_s^n',' / S·sⁿ').replace('_F',' / F').replace('_H',' / H')
                     a[name]=v['value']
+            if 'sigma_ohm_s-0.5' in s:a['σ / Ω·s⁻⁰·⁵']=s['sigma_ohm_s-0.5']
             return a
         now=values(r,s);before=values(p,old) if old else {}
         segment=f"第 {i} 谱，已选 {len(spectra)} 谱。" if len(spectra)>1 or i!=1 else ''
@@ -87,6 +88,7 @@ def render(r,previous=None):
       ('pitt','step',[('step','阶跃'),('E_V','电位 / V'),('start_s','起点 / s'),('end_s','终点 / s'),('tau_decay_s','τ / s'),('r2','R²'),('D_app_cm2_s','D表观 / cm²·s⁻¹')]),
       ('pairs','cycle',[('cycle','圈次'),('Epa_V','氧化峰 / V'),('Epc_V','还原峰 / V'),('delta_Ep_mV','峰间距 / mV')]),
       ('peaks','branch',[('branch','分支'),('cycle','圈次'),('E_peak_V','峰位 / V'),('I_raw_mA','原始 / mA'),('I_net_mA','净峰 / mA')]),
+      ('cottrell','step',[('step','阶跃'),('start_s','起点 / s'),('end_s','终点 / s'),('slope_mA_sqrt_s','斜率 / mA·√s'),('intercept_mA','截距 / mA'),('r2','R²')]),
       ('tafel','branch',[('branch','分支'),('b_mV_dec','斜率 / mV·dec⁻¹'),('r2','R²')]),
       ('steps','step',[('step','工步'),('kind','标记'),('duration_s','时长 / s'),('end_V','末电位 / V'),('Q_mAh','电量 / mAh'),('tail_mV_min','尾段 / mV·min⁻¹')])]
     for key,ident,fields in groups:
@@ -97,6 +99,8 @@ def render(r,previous=None):
         out.append(table([col for k,col in fields],[[z.get(k) for k,col in fields] for z in selected]))
         if len(rows)>len(selected):out.append('共 '+str(len(rows))+' 条，显示其中 '+str(len(selected))+' 条。')
         notes.extend(z['review'] for z in selected if z.get('review'))
+    if any(v['delta_Ep_mV']<=0 for v in t.get('pairs',[])):
+        notes.insert(0,'峰序异常，检查电流符号、基线与配对。')
     if kind=='CV' and not t.get('pairs'):notes.append('未得到可直接配对的峰，请核对分支和电位窗口。')
     if previous and not t.get('eis') and r['status']!='blocked':
         diffs=r.get('changes',[])
@@ -109,9 +113,16 @@ def render(r,previous=None):
         out.append('电芯关联 · '+DB.get(state,state)+'。'+({'missing':'可在本对话补充电芯信息，先生成草稿。','ambiguous':'请确认唯一电芯编号。','unavailable':'查询未成功，请稍后复查。','conflict':'先核对主键和文件索引。'}.get(state,'')))
     notes=list(dict.fromkeys(z for z in [*r['notes'],*notes] if z and not z.startswith('合成数据，仅作')))
     if notes:out.append('**复核提示**\n\n'+'\n'.join('- '+literal(z) for z in notes[:6]))
+    basis=r.get('method_basis')
+    if basis:
+        out.append('**方法复核**　'+literal(basis['review']))
+        guide='教材导读 · Bard & Faulkner，第 2 版 §'+literal(basis['sections'])
+        if basis['supplemental']:guide+='　·　专项资料见报告的「方法依据」'
+        out.append(guide)
     if demo:out.append('本次为合成验证，未查询 Archive，禁止入库。')
     artifacts=[{'name':f,'role':'image' if f=='plot.png' else 'file'} for f in r['artifacts']]
     meta=dict(run_id=r['run_id'],parent_id=r.get('parent_id'),synthetic=demo,method=kind,status=r['status'],link_status=state,
               comparison=(check or {}).get('status'),changed_settings=r.get('changed_settings',{}))
+    if basis:meta['method_basis']=basis
     if state in ['missing','matched'] and r['status']!='blocked':meta['fields']=link['fields']
     return dict(type='analysis',markdown='\n\n'.join(out),meta=meta,artifacts=artifacts)

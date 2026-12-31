@@ -96,7 +96,9 @@ def integral(t,I):
 
 def by_id(c,i):
     return {**c,**c['segments'].get(str(i),{})}
-def gate(c,bad):
+def gate(c,bad,d):
+    if c['system']=='three_electrode' and d.cell_voltage_only:
+        bad.append('三电极分析缺 Ewe，不能用 Ecell 推算单电极扩散系数')
     if c['system'] not in ('insertion_half','three_electrode'):bad.append('未确认单电极嵌入体系')
     if not c['planar_confirmed']:bad.append('未确认单相平板近似及几何参数')
     if not c['length_um']:bad.append('缺有效扩散长度')
@@ -156,7 +158,7 @@ def pulses(d,c,method):
                 if r['r2']<cfg['min_r2'] or abs(k)<1e-12:bad.append('E–√t 线性不足')
                 if 'E0_V' in r:r['jump_extrap_mV']=(r['intercept']-r['E0_V'])*1000
                 if len(pre) and len(post) and k*de<=0:bad.append('斜率与准平衡变化方向矛盾')
-                if gate(cfg,bad):
+                if gate(cfg,bad,d):
                     L=cfg['length_um']*1e-4
                     D=4/np.pi*(L*de/(tau*k))**2
                     r['Fo_pulse']=D*tau/L**2
@@ -198,9 +200,13 @@ def pitt(d,c):
             if k<0:
                 row['tau_decay_s']=-1/k;row['Fo_start']=-4*k*row['start_s']/np.pi**2
                 if row['Fo_start']<.2:bad.append('未进入平板长时区')
-            if gate(cfg,bad):row['D_app_cm2_s']=-4*k*(cfg['length_um']*1e-4)**2/np.pi**2
+            if gate(cfg,bad,d):row['D_app_cm2_s']=-4*k*(cfg['length_um']*1e-4)**2/np.pi**2
         row['review']=' / '.join(bad) or '表观值，复查界面动力学与背景'
     return {'pitt':out,'fit_points':pts}
+
+def sign_factor(c):
+    # Apply to branch selection only. Preserve currents, integrated charge and plotted data.
+    return 1 if c['voltammetry_sign']=='anodic_positive' else -1
 
 def cv(d,c):
     a=d.a;E,I,T=a['E'],a['I'],a['t'];peaks=[];branches=[];pairs=[]
@@ -224,7 +230,7 @@ def cv(d,c):
         base=np.zeros_like(cur)
         if cfg['baseline']=='linear':
             base=np.median(cur[:nbase])+(np.median(cur[-nbase:])-np.median(cur[:nbase]))*(v-v[0])/(v[-1]-v[0])
-        y=(cur-base)*direction;w=min(cfg['smooth'],len(y) if len(y)%2 else len(y)-1)
+        y=(cur-base)*direction*sign_factor(cfg);w=min(cfg['smooth'],len(y) if len(y)%2 else len(y)-1)
         sm=savgol_filter(y,w,2) if w>=5 else y
         noise=np.median(abs(np.diff(y)-np.median(np.diff(y))))/.954
         prom=cfg['prominence_mA'] if cfg['prominence_mA'] is not None else max(.05*np.ptp(sm),4*noise,1e-12)
@@ -237,7 +243,7 @@ def cv(d,c):
             if k in valid or y[k]<=0:continue
             valid.append(k)
             peaks.append(dict(cycle=cyc,branch=j,direction=kind,row=mask[k]+1,E_peak_V=v[k],
-                I_raw_mA=cur[k],baseline_mA=base[k],I_net_mA=cur[k]-base[k],prominence_cut_mA=prom))
+                voltammetry_sign=c['voltammetry_sign'],I_raw_mA=cur[k],baseline_mA=base[k],I_net_mA=cur[k]-base[k],prominence_cut_mA=prom))
         row.update(n_peaks=len(valid),review='唯一候选峰' if len(valid)==1 else '无明确峰或多峰，指定窗口后再配对')
     for cyc in sorted({p['cycle'] for p in peaks}):
         f=[p for p in peaks if p['cycle']==cyc and p['direction']=='up']
@@ -245,8 +251,55 @@ def cv(d,c):
         if len(f)==len(b)==1:
             ea,ec=f[0]['E_peak_V'],b[0]['E_peak_V']
             pairs.append(dict(cycle=cyc,Epa_V=ea,Epc_V=ec,delta_Ep_mV=(ea-ec)*1000,midpoint_V=(ea+ec)/2,
-                             review='按圈次和窗口配对，需确认同一反应'))
+                             review='按圈次和窗口配对，需确认同一反应' if ea>ec else '峰序异常，检查电流符号、基线与配对'))
     return {'branches':branches,'peaks':peaks,'pairs':pairs}
+
+def cottrell(d,c,groups):
+    # Bard & Faulkner, 2nd ed., §5.2. A free intercept is a diagnostic for background.
+    a=d.a
+    rows=[];points=[]
+    lo,hi=c['cottrell_window_s']
+    if c['ca_delay_s'] is not None and len(groups)>1:
+        raise ValueError('多阶 CA 的采样延迟可能不同，请先用 rows 取单一阶跃，或提供 step time。')
+    if c['ca_delay_s'] is not None and 'ts' in a:
+        raise ValueError('已有 step time，请移除 ca_delay_s 并复核仪器时间原点。')
+    for j,g in enumerate(groups,1):
+        r=dict(step=j,screen_pass=False)
+        rows.append(r)
+        if 'ts' in a:
+            t=a['ts'][g]
+            r['time_origin']='step time'
+        elif c['ca_delay_s'] is not None:
+            t=a['t'][g]-a['t'][g[0]]+c['ca_delay_s']
+            r['time_origin']='confirmed delay'
+        else:
+            r['review']='缺 step time，请确认首个采样点相对阶跃的延迟 ca_delay_s'
+            continue
+        if not np.isfinite(t).all() or np.any(t<0) or np.any(np.diff(t)<=0):
+            r['review']='阶跃时间缺失、重复或回退'
+            continue
+        use=(t>0)&(t>=lo)&(t<=hi)
+        current=a['I'][g]
+        bad=[]
+        if np.count_nonzero(use)<6:bad.append('窗口内正时间点不足 6 个')
+        if d.origin['I'].startswith('derived'):bad.append('不使用增量电量换算的电流')
+        if 'err' in a and np.any(a['err'][g][use]>0):bad.append('窗口含仪器错误')
+        if use.any():
+            signal=current[use]
+            if not np.isfinite(signal).all() or np.any(abs(signal)<=c['noise_mA']):bad.append('电流缺失或触及噪声底')
+            if np.ptp(np.sign(signal))>0:bad.append('电流变号')
+            if np.ptp(a['E'][g][use])>c['hold_tolerance_mV']/1000:bad.append('窗口内电位不稳')
+        if not bad:
+            x=np.divide(1.,np.sqrt(t),out=np.zeros_like(t),where=t>0)
+            k=regress('CA',j,g,t,x,current,use,r,points,bad)
+            if k is not None:
+                r['slope_mA_sqrt_s']=r.pop('slope')
+                r['intercept_mA']=r.pop('intercept')
+                if k*np.median(current[use])<=0:bad.append('电流幅值未衰减')
+                if r['r2']<c['min_r2']:bad.append('对时间平方根倒数的线性不足')
+        r['screen_pass']=not bad
+        r['review']=' / '.join(bad) or '仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件'
+    return dict(cottrell=rows,fit_points=points)
 
 def basic(d,c,method):
     a=d.a;T,E=a['t'],a['E'];I=a.get('I');out=[]
@@ -276,12 +329,15 @@ def basic(d,c,method):
         if 'err' in a and np.any(a['err'][g]):r['review']='含仪器错误，禁止定量引用'
         out.append(r)
     result={'steps':out}
+    if method=='CA' and c['cottrell_window_s']:
+        result.update(cottrell(d,c,groups))
     if method=='LSV' and I is not None:
         taf=[]
         for key,sign in [('anodic_V',1),('cathodic_V',-1)]:
             if not c[key]:continue
-            lo,hi=c[key];g=np.where((E>=lo)&(E<=hi)&(I*sign>c['noise_mA']))[0]
-            if len(g)<6 or np.any(np.diff(g)>1):continue
+            lo,hi=c[key];g=np.where((E>=lo)&(E<=hi)&(I*sign*sign_factor(c)>c['noise_mA']))[0]
+            if len(g)<6 or np.any(np.diff(g)>1) or np.any(~np.isfinite(I[g])):continue
+            if 'err' in a and np.any(a['err'][g]>0):continue
             x=np.log10(abs(I[g]));fit=lin(x,E[g])
             if not fit:continue
             ok=fit['slope']*sign>0 and fit['r2']>=c['min_r2'] and np.ptp(x)>=1

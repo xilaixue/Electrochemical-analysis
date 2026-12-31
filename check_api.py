@@ -71,6 +71,7 @@ def test():
             expect('chat cannot commit',store.db.nwrite==0)
             sample=req('chat',dict(action='demo',sample='CV'))
             expect('chat demo',sample['meta']['synthetic'] and sample['meta']['method']=='CV')
+            expect('HTTP method basis',sample['meta']['method_basis']==wait(sample['meta']['run_id'])['result']['method_basis'])
             req('runs/'+sample['meta']['run_id']+'/drafts',{'values':{}},400)
             expect('chat demo no write',store.db.nwrite==0)
             a='runs/'+x

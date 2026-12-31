@@ -1,0 +1,217 @@
+{
+  "version": "1.2.0",
+  "name": "DEMO-04_CV.mpt",
+  "sha256": "e305eb15f7108f97c11eb52f784218a5aaacdd8b25f84519cca09bf22de18345",
+  "layout": "MPT utf-8-sig · header 5",
+  "n": 2804,
+  "offset": 0,
+  "columns": {
+    "t": "time/s",
+    "E": "Ewe/V",
+    "I": "I/mA",
+    "cyc": "cycle number"
+  },
+  "classification": {
+    "instrument": "CV",
+    "method": "CV",
+    "detected": "CV",
+    "confidence": "high",
+    "candidates": [],
+    "evidence": [
+      "仪器技术标记 CV"
+    ]
+  },
+  "settings": {
+    "method": "auto",
+    "system": "unknown",
+    "channel": "we",
+    "model": "auto",
+    "weight": "modulus",
+    "fmin_Hz": 0.0,
+    "fmax_Hz": 1000000000000.0,
+    "exclude_Hz": [],
+    "spectra": [],
+    "rows": null,
+    "segments": {},
+    "length_um": null,
+    "planar_confirmed": false,
+    "confirm_titration": false,
+    "rest_mA": null,
+    "min_r2": 0.98,
+    "max_drift_mV_min": 0.1,
+    "min_dEs_mV": 0.2,
+    "max_Fo": 0.1,
+    "gitt_window_s": null,
+    "pitt_window_s": null,
+    "step_mV": 2.0,
+    "hold_tolerance_mV": 2.0,
+    "max_step_mV": 30.0,
+    "initial_V": null,
+    "background_mA": 0.0,
+    "noise_mA": 1e-08,
+    "pulse_times_s": [
+      1,
+      10,
+      30
+    ],
+    "baseline": "none",
+    "smooth": 9,
+    "prominence_mA": null,
+    "oxidation_V": null,
+    "reduction_V": null,
+    "anodic_V": null,
+    "cathodic_V": null,
+    "chart_title": "",
+    "plot_segment": null,
+    "voltammetry_sign": "anodic_positive",
+    "cottrell_window_s": null,
+    "ca_delay_s": null
+  },
+  "comparison": null,
+  "notes": [
+    "合成数据，仅作流程验证，已隔离 Archive。",
+    "按阳极电流为正识别分支，原始电流与电量保留文件符号。"
+  ],
+  "tables": {
+    "branches": [
+      {
+        "cycle": 1,
+        "branch": 1,
+        "direction": "up",
+        "first": 1,
+        "last": 701,
+        "scan_mV_s": 2.0000000000000004,
+        "Q_mAh": 0.011816359006036621,
+        "n_peaks": 1,
+        "review": "唯一候选峰"
+      },
+      {
+        "cycle": 1,
+        "branch": 2,
+        "direction": "down",
+        "first": 701,
+        "last": 1402,
+        "scan_mV_s": 1.997146932952925,
+        "Q_mAh": -0.011816359006036623,
+        "n_peaks": 1,
+        "review": "唯一候选峰"
+      },
+      {
+        "cycle": 2,
+        "branch": 3,
+        "direction": "up",
+        "first": 1402,
+        "last": 2103,
+        "scan_mV_s": 1.997146932952925,
+        "Q_mAh": 0.011816359006036623,
+        "n_peaks": 1,
+        "review": "唯一候选峰"
+      },
+      {
+        "cycle": 2,
+        "branch": 4,
+        "direction": "down",
+        "first": 2103,
+        "last": 2804,
+        "scan_mV_s": 1.997146932952925,
+        "Q_mAh": -0.011816359006036623,
+        "n_peaks": 1,
+        "review": "唯一候选峰"
+      }
+    ],
+    "peaks": [
+      {
+        "cycle": 1,
+        "branch": 1,
+        "direction": "up",
+        "row": 401,
+        "E_peak_V": 3.6,
+        "voltammetry_sign": "anodic_positive",
+        "I_raw_mA": 0.6,
+        "baseline_mA": 0.0,
+        "I_net_mA": 0.6,
+        "prominence_cut_mA": 0.029999819968603333
+      },
+      {
+        "cycle": 1,
+        "branch": 2,
+        "direction": "down",
+        "row": 1102,
+        "E_peak_V": 3.4,
+        "voltammetry_sign": "anodic_positive",
+        "I_raw_mA": -0.6,
+        "baseline_mA": 0.0,
+        "I_net_mA": -0.6,
+        "prominence_cut_mA": 0.029999819968603333
+      },
+      {
+        "cycle": 2,
+        "branch": 3,
+        "direction": "up",
+        "row": 1803,
+        "E_peak_V": 3.6,
+        "voltammetry_sign": "anodic_positive",
+        "I_raw_mA": 0.6,
+        "baseline_mA": 0.0,
+        "I_net_mA": 0.6,
+        "prominence_cut_mA": 0.029999819968603333
+      },
+      {
+        "cycle": 2,
+        "branch": 4,
+        "direction": "down",
+        "row": 2504,
+        "E_peak_V": 3.4,
+        "voltammetry_sign": "anodic_positive",
+        "I_raw_mA": -0.6,
+        "baseline_mA": 0.0,
+        "I_net_mA": -0.6,
+        "prominence_cut_mA": 0.029999819968603333
+      }
+    ],
+    "pairs": [
+      {
+        "cycle": 1,
+        "Epa_V": 3.6,
+        "Epc_V": 3.4,
+        "delta_Ep_mV": 200.00000000000017,
+        "midpoint_V": 3.5,
+        "review": "按圈次和窗口配对，需确认同一反应"
+      },
+      {
+        "cycle": 2,
+        "Epa_V": 3.6,
+        "Epc_V": 3.4,
+        "delta_Ep_mV": 200.00000000000017,
+        "midpoint_V": 3.5,
+        "review": "按圈次和窗口配对，需确认同一反应"
+      }
+    ]
+  },
+  "status": "ready",
+  "method_basis": {
+    "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+    "url": "https://search.worldcat.org/isbn/9780471043720",
+    "sections": "1.2.4, 6.2, 6.5 (pp. 14–18, 233, 239–243)",
+    "review": "检查充电背景和未补偿电阻。峰对需对应同一反应，峰间距本身不能判定可逆性。",
+    "supplemental": []
+  },
+  "run_id": "f808177a0adaf608b76e3d1c",
+  "created_at": "2026-12-31T04:04:46.562785+00:00",
+  "parent_id": null,
+  "source_kind": "synthetic",
+  "link": {
+    "status": "synthetic",
+    "can_write": false,
+    "fields": [],
+    "candidate_ids": []
+  },
+  "note": "",
+  "artifacts": [
+    "result.json",
+    "plot.png",
+    "analysis.xlsx",
+    "report.html",
+    "series.csv"
+  ]
+}

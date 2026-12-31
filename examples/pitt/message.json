@@ -1,0 +1,53 @@
+{
+  "type": "analysis",
+  "markdown": "**合成数据 · PITT 候选**　DEMO-03\\_PITT.mpt　·　待复核\n\n电位控制或稳定平台，多次电位阶跃，电流衰减，需确认是否滴定。\n\n| 阶跃 | 电位 / V | 起点 / s | 终点 / s | τ / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 3.01 | 54 | 108 | 50 | 1 | — |\n| 2 | 3.02 | 54 | 108 | 50 | 1 | — |\n| 3 | 3.03 | 54 | 108 | 50 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/1c00e098f86ed18761757edc/files/plot.png)\n\n[result.json](/agent/results/1c00e098f86ed18761757edc/files/result.json)　·　[analysis.xlsx](/agent/results/1c00e098f86ed18761757edc/files/analysis.xlsx)　·　[report.html](/agent/results/1c00e098f86ed18761757edc/files/report.html)　·　[series.csv](/agent/results/1c00e098f86ed18761757edc/files/series.csv)",
+  "meta": {
+    "run_id": "1c00e098f86ed18761757edc",
+    "parent_id": null,
+    "synthetic": true,
+    "method": "PITT",
+    "status": "review",
+    "link_status": "synthetic",
+    "comparison": null,
+    "changed_settings": {},
+    "method_basis": {
+      "textbook": "A. J. Bard & L. R. Faulkner, Electrochemical Methods: Fundamentals and Applications, 2nd ed., Wiley (2001), ISBN 0-471-04372-9",
+      "url": "https://search.worldcat.org/isbn/9780471043720",
+      "sections": "1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)",
+      "review": "核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。",
+      "supplemental": [
+        {
+          "label": "BioLogic AN70, 式 8，长时极限",
+          "url": "https://biologic.net/wp-content/uploads/2021/06/an70_eis_gitt_pitt_4.pdf#page=3"
+        }
+      ]
+    }
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/1c00e098f86ed18761757edc/files/result.json"
+    },
+    {
+      "name": "plot.png",
+      "role": "image",
+      "url": "/agent/results/1c00e098f86ed18761757edc/files/plot.png"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/1c00e098f86ed18761757edc/files/analysis.xlsx"
+    },
+    {
+      "name": "report.html",
+      "role": "file",
+      "url": "/agent/results/1c00e098f86ed18761757edc/files/report.html"
+    },
+    {
+      "name": "series.csv",
+      "role": "file",
+      "url": "/agent/results/1c00e098f86ed18761757edc/files/series.csv"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ def demo_request(prompt,previous=None):
     text=unicodedata.normalize('NFKC',prompt).strip().upper()
     text=re.sub(r'[\s,。.!]+$','',text)
     text=re.sub(r'[\s,]','',text).replace('–','-').replace('—','-')
-    m=re.fullmatch(r'(?:请)?(?:帮我)?(?:跑|做|分析|测试|生成)(?:一组|一次|一个)?合成(?:数据)?(EIS|GITT|PITT|CV)(?:数据)?(?:给我拟合图和参数|给我拟合图和残差|并拟合|测试)?',text)
+    m=re.fullmatch(r'(?:请)?(?:帮我)?(?:跑|做|分析|测试|生成)(?:一组|一次|一个)?合成(?:数据)?(EIS|GITT|PITT|CV|CA)(?:数据)?(?:给我拟合图和参数|给我拟合图和残差|并拟合|测试)?',text)
     if m:return dict(action='demo',sample=m[1])
     if not previous or previous['source_kind']!='synthetic' or previous['classification']['method']!='EIS':return None
     m=re.fullmatch(r'(?:只保留|频段改成|把频段改成|保留)(\d+(?:\.\d+)?)(?:-|到|至)(\d+(?:\.\d+)?)(?:HZ|赫兹)(?:改成|改为|采用)?(等权|模值加权)(?:重算|拟合|重新拟合)?(?:和上次比较|与上次比较)?',text)

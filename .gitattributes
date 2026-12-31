@@ -5,3 +5,6 @@
 *.png binary
 START.txt text eol=crlf
 *.csv text eol=crlf
+*.mpr binary
+*.mpt text eol=lf
+*.xlsx binary

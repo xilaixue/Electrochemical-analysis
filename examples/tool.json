@@ -1,6 +1,6 @@
 {
   "name": "analyze",
-  "description": "处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT 或 CV，上传 MPR / MPT 要求分析，或追问改频段、等权、换电路、重算某段、调峰窗时，直接调用本工具。普通原理问答无需调用。示例 {\"action\":\"demo\",\"sample\":\"EIS\"}。在当前对话回复结果，保留图片和附件。禁止自动入库。",
+  "description": "处理 BioLogic 电化学分析请求。用户让你跑合成 EIS、GITT、PITT、CV 或 CA，上传 MPR / MPT 要求分析，或追问改频段、等权、换电路、重算某段、调峰窗、指定 Cottrell 时间窗或改伏安电流符号时，直接调用本工具。普通原理问答无需调用。示例 {\"action\":\"demo\",\"sample\":\"EIS\"}。在当前对话回复结果，保留图片和附件。禁止自动入库。",
   "inputSchema": {
     "type": "object",
     "additionalProperties": false,
@@ -27,7 +27,8 @@
           "EIS",
           "GITT",
           "PITT",
-          "CV"
+          "CV",
+          "CA"
         ],
         "description": "仅 demo。明确要求合成数据时生成文件并实际拟合。EIS 自动配对 MPR 和 MPT。"
       },

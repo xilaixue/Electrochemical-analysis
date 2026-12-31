@@ -6,6 +6,10 @@
 
 先用两句话做端到端验收。第一轮发“跑一组合成 EIS，给我拟合图和参数。”，第二轮发“只保留 1–10000 Hz，改成等权，和上次比较。”。第一轮自动新建配对文件并执行拟合。第二轮沿原始文件重新计算，返回新图和两列参数。两个 run_id 不同，第二轮 parent_id 等于第一轮 run_id。消息在 examples/turn1 和 examples/turn2，文件名为 message.json。示例中的 /agent/results 路径演示同源路由格式，在部署端按本系统实际路由映射。
 
+## 方法依据在原消息中展示
+
+分析消息正文给出复核提示与教材章节。需要折叠展示来源时，可从 meta.method_basis 读取 textbook、sections、url、review 和 supplemental。后者是专项来源的 label、url 列表。HTTP 结果和 result.json 在顶层提供 method_basis。字段缺失时隐藏该区域，兼容历史消息。客户端按普通文本渲染，离线环境不需要访问外部链接。
+
 ## 现有的 OpenCode 负责工具选择
 
 1. 按 START.txt 安装到部署环境后端真实工作目录，确认服务允许项目指令、技能与本地 MCP。配置集中管理时将 AGENTS.md 中的短规则并入现有系统提示，保留原本的审批策略。请在该 Agent 的可用工具列表中确认 biologic 下的 analyze。无须工程师主动键入技能名称。

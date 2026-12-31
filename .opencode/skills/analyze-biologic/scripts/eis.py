@@ -148,6 +148,9 @@ def fit_spectrum(d,idx,c,i):
             if b['rms_pct']>5:flags.append('相对残差偏大')
             pred[ok]=b['zh'];flags+=b['flags']
             row.update(model=b['model'],R0_ohm=b['params']['R0_ohm'],rms_pct=b['rms_pct'],aicc=b['aicc'],condition=b['condition'])
+            # 2nd ed., Eq. 10.2.27 uses sigma*(1-j)/sqrt(omega).
+            if 'W_ohm_s-0.5' in b['params']:
+                row['sigma_ohm_s-0.5']=b['params']['W_ohm_s-0.5']/np.sqrt(2)
             for k,v in b['params'].items():
                 params.append(dict(spectrum=i,model=b['model'],parameter=k,value=v,local_se=b['se'][k]))
             for k,v in enumerate(b['peak_Hz']):row[f'arc{k+1}_peak_Hz']=v
