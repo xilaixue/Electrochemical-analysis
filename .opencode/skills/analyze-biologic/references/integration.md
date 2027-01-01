@@ -1,5 +1,7 @@
 # 把 BioLogic 接到现有 Agent 对话中
 
+仪器格式、批次与复核见 [instruments.md](instruments.md)。
+
 ## 交付边界
 
 安装脚本把计算程序、调用规则和一个本地 MCP 工具注册到选定的 OpenCode 项目。部署环境模型继续理解用户意图。分析程序读取实际字节、计算并保存每一版结果。消息流和附件权限由原聊天服务管理。安装器不改部署环境前端源码，也不部署额外页面。
@@ -148,7 +150,7 @@ settings.example.json 的路径留空。先让服务端将字典、查询、文�
 | dictionary | scope | data 有 version、rules、aliases、fields，格式见 dictionary.example.json。服务端可将既有数据字典转为此结构 |
 | cells | scope、id | data.list 和 data.total。按项目精确查询，map.id 必须是字符串，保留前导零。只映射获准展示的电芯字段 |
 | files | scope、id | 文件行映射为 cell_id、file_id、name、path、sha256。path 与 sha256 可空。总数与结果不符停止 |
-| download | scope、id、file_id | 返回 MPR 或 MPT 原始字节，由内网后端解析 OBS 对象并代取，令牌不转发给其他域 |
+| download | scope、id、file_id | 按支持的原始或导出格式返回原文件字节，由内网后端解析 OBS 对象并代取，令牌不转发给其他域 |
 | prompt | scope、prompt、method、settings、allowed、run_id | 可选 POST，现有 OpenCode 适配器仅返回 data.patch。不得把未授权数据发给外部模型 |
 | commit | scope、record 与 Idempotency-Key | 人工确认后的 POST，返回 data.receipt 与 data.cell_id。接收方须按幂等键去重 |
 

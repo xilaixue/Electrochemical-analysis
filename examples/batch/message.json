@@ -1,0 +1,76 @@
+{
+  "type": "batch",
+  "markdown": "**合成数据 · 独立分析**　共 4 份，0 份失败，2 份需处理（含失败），其中 0 份有人工异议。\n\n| 序号 | 文件 | 仪器 | 表征 | 筛查 | 摘要 | 复核 |\n|---|---|---|---|---|---|---|\n| 1 | DEMO-04\\_CV.mpt | BioLogic | CV | 通过数值筛查 | 2 对候选峰，首对 ΔEp 200 mV | 未复核 |\n| 2 | DEMO-02\\_GITT.mpt | BioLogic | GITT | 暂停定量 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 未复核 |\n| 3 | DEMO-07\\_GITT-finite.mpt | BioLogic | GITT | 暂停定量 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 未复核 |\n| 4 | DEMO-08\\_GCPL.mpt | BioLogic | GCPL | 通过数值筛查 | 有效循环 3/3，末个有效圈 CE 98%，容量保持率 98% | 未复核 |\n\n**建议先处理第 2 份**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n[result.json](/agent/results/6d0d80e73a61bce61f5e31de/files/result.json)　·　[analysis.xlsx](/agent/results/6d0d80e73a61bce61f5e31de/files/analysis.xlsx)",
+  "meta": {
+    "run_id": "6d0d80e73a61bce61f5e31de",
+    "method": "BATCH",
+    "status": "review",
+    "synthetic": true,
+    "counts": {
+      "screened": 2,
+      "stop": 2
+    },
+    "pending": [
+      2,
+      3
+    ],
+    "items": [
+      {
+        "index": 1,
+        "name": "DEMO-04_CV.mpt",
+        "vendor": "BioLogic",
+        "model": null,
+        "capability": "read",
+        "method": "CV",
+        "grade": "screened",
+        "run_id": "4229a2d19c372d2b9e317a62",
+        "expert": "pending"
+      },
+      {
+        "index": 2,
+        "name": "DEMO-02_GITT.mpt",
+        "vendor": "BioLogic",
+        "model": null,
+        "capability": "read",
+        "method": "GITT",
+        "grade": "stop",
+        "run_id": "31f2235e4ff35e5476003c0d",
+        "expert": "pending"
+      },
+      {
+        "index": 3,
+        "name": "DEMO-07_GITT-finite.mpt",
+        "vendor": "BioLogic",
+        "model": null,
+        "capability": "read",
+        "method": "GITT",
+        "grade": "stop",
+        "run_id": "3288681cefd753cfc579149f",
+        "expert": "pending"
+      },
+      {
+        "index": 4,
+        "name": "DEMO-08_GCPL.mpt",
+        "vendor": "BioLogic",
+        "model": null,
+        "capability": "read",
+        "method": "GCPL",
+        "grade": "screened",
+        "run_id": "e0a087dc1e2848e2fdc033de",
+        "expert": "pending"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/6d0d80e73a61bce61f5e31de/files/result.json"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/6d0d80e73a61bce61f5e31de/files/analysis.xlsx"
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "run_id": "6d0d80e73a61bce61f5e31de",
+  "kind": "batch",
+  "version": "1.6.0",
+  "created_at": "2026-12-31T23:41:05.022226+00:00",
+  "source_kind": "synthetic",
+  "name": "独立批量分析",
+  "classification": {
+    "method": "BATCH"
+  },
+  "settings": {
+    "plot_segment": null
+  },
+  "columns": {},
+  "status": "review",
+  "counts": {
+    "screened": 2,
+    "stop": 2
+  },
+  "tables": {
+    "batch": [
+      {
+        "index": 1,
+        "name": "DEMO-04_CV.mpt",
+        "run_id": "4229a2d19c372d2b9e317a62",
+        "method": "CV",
+        "status": "ready",
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "capability": "read",
+        "candidate": null,
+        "metric": "2 对候选峰，首对 ΔEp 200 mV",
+        "sha256": "e305eb15f7108f97c11eb52f784218a5aaacdd8b25f84519cca09bf22de18345",
+        "paired": null,
+        "grade": "screened",
+        "label": "通过数值筛查",
+        "reason": "峰匹配与可逆性须独立验证",
+        "next_step": "保持电极和历史一致，采集至少三档扫速检验峰电流标度。",
+        "flagged": 0,
+        "total": 4
+      },
+      {
+        "index": 2,
+        "name": "DEMO-02_GITT.mpt",
+        "run_id": "31f2235e4ff35e5476003c0d",
+        "method": "GITT",
+        "status": "review",
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "capability": "read",
+        "candidate": null,
+        "metric": "当前证据不足以给出扩散系数",
+        "sha256": "957ea5161032d3d9a7df0a1c8428c763555bcb22cfd8c719965f4ebc1dcb6b35",
+        "paired": null,
+        "grade": "stop",
+        "label": "暂停定量",
+        "reason": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+        "next_step": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。",
+        "flagged": 3,
+        "total": 3
+      },
+      {
+        "index": 3,
+        "name": "DEMO-07_GITT-finite.mpt",
+        "run_id": "3288681cefd753cfc579149f",
+        "method": "GITT",
+        "status": "review",
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "capability": "read",
+        "candidate": null,
+        "metric": "当前证据不足以给出扩散系数",
+        "sha256": "13982fbd65f3a89c5c04a3ccc50b8648843db6f4a2dbe3c2d7c5e7d6ccc347fb",
+        "paired": null,
+        "grade": "stop",
+        "label": "暂停定量",
+        "reason": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+        "next_step": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。",
+        "flagged": 1,
+        "total": 1
+      },
+      {
+        "index": 4,
+        "name": "DEMO-08_GCPL.mpt",
+        "run_id": "e0a087dc1e2848e2fdc033de",
+        "method": "GCPL",
+        "status": "ready",
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "capability": "read",
+        "candidate": null,
+        "metric": "有效循环 3/3，末个有效圈 CE 98%，容量保持率 98%",
+        "sha256": "88d95634a12aeea278ac5c0c5d3c2b69a0c40123cf902053f2f806875708f957",
+        "paired": null,
+        "grade": "screened",
+        "label": "通过数值筛查",
+        "reason": "已积分，需核对截止条件",
+        "next_step": "在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。",
+        "flagged": 0,
+        "total": 3
+      }
+    ]
+  },
+  "artifacts": [
+    "result.json",
+    "analysis.xlsx"
+  ]
+}

@@ -48,6 +48,19 @@ def generate(out):
             print(folder, meta['method'], result['n'], meta['status'], flush=True)
             return run
 
+        for folder,prompt,size in [('instruments','跑一组合成多仪器识别',8),('batch','跑一组合成批量分析',4)]:
+            msg=thread.demo(prompt)
+            run=msg['meta']['run_id']
+            parent=thread.store.result(run)
+            rows=parent['tables']['batch']
+            if len(rows)!=size or any('run_id' not in row or thread.store.result(row['run_id'])['source_kind']!='synthetic' for row in rows):
+                raise ValueError('Invalid synthetic batch')
+            target=out/'examples'/folder
+            target.mkdir(parents=True)
+            (target/'message.json').write_text(json.dumps(msg,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+            for name in ('result.json','analysis.xlsx'):
+                shutil.copyfile(thread.artifact(run,name),target/name)
+            print(folder,parent['counts'],flush=True)
         record('gitt-finite', thread.demo('跑一组合成有限扩散 GITT'))
         record('cycling', thread.demo('跑一组合成循环'))
         record('joint', thread.demo('跑一组合成多谱 EIS 联合拟合'))

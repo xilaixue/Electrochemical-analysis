@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n3 组静置/电流脉冲/静置，实验目的待确认。\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 19882 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 2 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 3 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n\n**建议下一步**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 2 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 3 | 13 | 6.16228 | 2 | 95 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/62620248fe2e86c34c38d3f4/files/plot.png)\n\n[result.json](/agent/results/62620248fe2e86c34c38d3f4/files/result.json)　·　[analysis.xlsx](/agent/results/62620248fe2e86c34c38d3f4/files/analysis.xlsx)　·　[report.html](/agent/results/62620248fe2e86c34c38d3f4/files/report.html)　·　[series.csv](/agent/results/62620248fe2e86c34c38d3f4/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · GITT 候选**　DEMO-02\\_GITT.mpt　·　待复核\n\n3 组静置/电流脉冲/静置，实验目的待确认。\n\n**文件记录**　Ewe 3 至 3.017 V　·　电流 0 至 1 mA　·　记录时间 0 至 19882 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 2 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 脉冲 3 | 未采用 | 暂不定量 | 候选窗 R² 1，稳定窗 28/28，短时估算 Fo 0.0509，静置通过 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n\n**建议下一步**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 2 | 13 | 6.16228 | 2 | 95 | 1 | — |\n| 3 | 13 | 6.16228 | 2 | 95 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/09bea893e1396908a4184c15/files/plot.png)\n\n[result.json](/agent/results/09bea893e1396908a4184c15/files/result.json)　·　[analysis.xlsx](/agent/results/09bea893e1396908a4184c15/files/analysis.xlsx)　·　[report.html](/agent/results/09bea893e1396908a4184c15/files/report.html)　·　[series.csv](/agent/results/09bea893e1396908a4184c15/files/series.csv)",
   "meta": {
-    "run_id": "62620248fe2e86c34c38d3f4",
+    "run_id": "09bea893e1396908a4184c15",
     "parent_id": null,
     "synthetic": true,
     "method": "GITT",
@@ -60,6 +60,14 @@
           "count": 623,
           "source": "I/mA"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -77,33 +85,54 @@
           "url": "https://doi.org/10.1149/1945-7111/ac3940"
         }
       ]
+    },
+    "screening": {
+      "grade": "stop",
+      "label": "暂停定量",
+      "reason": "未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+      "next_step": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。",
+      "flagged": 3,
+      "total": 3
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "7ef6ccaf5d5f65874f58a62762b2e3395d64afa8877d372b27618869455647f3"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/result.json"
+      "url": "/agent/results/09bea893e1396908a4184c15/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/plot.png"
+      "url": "/agent/results/09bea893e1396908a4184c15/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/analysis.xlsx"
+      "url": "/agent/results/09bea893e1396908a4184c15/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/report.html"
+      "url": "/agent/results/09bea893e1396908a4184c15/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/62620248fe2e86c34c38d3f4/files/series.csv"
+      "url": "/agent/results/09bea893e1396908a4184c15/files/series.csv"
     }
   ]
 }

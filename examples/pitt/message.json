@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · PITT 候选**　DEMO-03\\_PITT.mpt　·　待复核\n\n电位控制或稳定平台，多次电位阶跃，电流衰减，需确认是否滴定。\n\n**文件记录**　Ewe 3.01 至 3.03 V　·　电流 0.0362872 至 0.4 mA　·　记录时间 0 至 362 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 阶跃 1 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 阶跃 2 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 阶跃 3 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n\n**建议下一步**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n| 阶跃 | 电位 / V | 起点 / s | 终点 / s | τ / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 3.01 | 54 | 108 | 50 | 1 | — |\n| 2 | 3.02 | 54 | 108 | 50 | 1 | — |\n| 3 | 3.03 | 54 | 108 | 50 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/3ec7d60155a2ac8eb28b9306/files/plot.png)\n\n[result.json](/agent/results/3ec7d60155a2ac8eb28b9306/files/result.json)　·　[analysis.xlsx](/agent/results/3ec7d60155a2ac8eb28b9306/files/analysis.xlsx)　·　[report.html](/agent/results/3ec7d60155a2ac8eb28b9306/files/report.html)　·　[series.csv](/agent/results/3ec7d60155a2ac8eb28b9306/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · PITT 候选**　DEMO-03\\_PITT.mpt　·　待复核\n\n电位控制或稳定平台，多次电位阶跃，电流衰减，需确认是否滴定。\n\n**文件记录**　Ewe 3.01 至 3.03 V　·　电流 0.0362872 至 0.4 mA　·　记录时间 0 至 362 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 阶跃 1 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 阶跃 2 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n| 阶跃 3 | 未采用 | 暂不定量 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 |\n\n**建议下一步**　核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。\n\n| 阶跃 | 电位 / V | 起点 / s | 终点 / s | τ / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 3.01 | 54 | 108 | 50 | 1 | — |\n| 2 | 3.02 | 54 | 108 | 50 | 1 | — |\n| 3 | 3.03 | 54 | 108 | 50 | 1 | — |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 未签发扩散系数，原因见分段 review。请勿用默认几何长度填补。\n- 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n- 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议\n\n**方法复核**　核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/plot.png)\n\n[result.json](/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/result.json)　·　[analysis.xlsx](/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/analysis.xlsx)　·　[report.html](/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/report.html)　·　[series.csv](/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/series.csv)",
   "meta": {
-    "run_id": "3ec7d60155a2ac8eb28b9306",
+    "run_id": "d5bfb22fd5f1d418f3c2cdbb",
     "parent_id": null,
     "synthetic": true,
     "method": "PITT",
@@ -60,6 +60,14 @@
           "count": 363,
           "source": "I/mA"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -73,33 +81,54 @@
           "url": "https://biologic.net/wp-content/uploads/2021/06/an70_eis_gitt_pitt_4.pdf#page=3"
         }
       ]
+    },
+    "screening": {
+      "grade": "stop",
+      "label": "暂停定量",
+      "reason": "缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议",
+      "next_step": "核实滴定工步、参比与单相几何，独立测量有效长度，必要时改用三电极。",
+      "flagged": 3,
+      "total": 3
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "d31877dbeba50ab798b60d3ad1ce222d14e9df33727b3938b2de40c69bba6aad"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/3ec7d60155a2ac8eb28b9306/files/result.json"
+      "url": "/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/3ec7d60155a2ac8eb28b9306/files/plot.png"
+      "url": "/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/3ec7d60155a2ac8eb28b9306/files/analysis.xlsx"
+      "url": "/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/3ec7d60155a2ac8eb28b9306/files/report.html"
+      "url": "/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/3ec7d60155a2ac8eb28b9306/files/series.csv"
+      "url": "/agent/results/d5bfb22fd5f1d418f3c2cdbb/files/series.csv"
     }
   ]
 }

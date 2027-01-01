@@ -12,7 +12,7 @@ from measurement import summary
 from fit_context import ADVANCED,validate_extra,build
 
 from method_basis import VERSION,method_basis
-DEFAULT=dict(diffusion_model='auto',phase_risk=False,kinetic_risk=False,pitt_delay_s=None,
+DEFAULT=dict(confirm_calibrated_eis=False,diffusion_model='auto',phase_risk=False,kinetic_risk=False,pitt_delay_s=None,
     drt='auto',cv_semiintegral=False,charge_sign='positive',ica_bin_mV=10.,
     method='auto',system='unknown',channel='we',model='auto',weight='modulus',
     fmin_Hz=0.,fmax_Hz=1e12,exclude_Hz=[],spectra=[],rows=None,segments={},
@@ -52,7 +52,7 @@ def validate(p):
             for n,u in v.items():
                 if not n.isdecimal() or int(n)<1 or not isinstance(u,dict) or set(u)-{'gitt_window_s','pitt_window_s','background_mA','model','fmin_Hz','fmax_Hz','exclude_Hz','weight','oxidation_V','reduction_V','baseline','smooth','prominence_mA','initial','bounds','sample_context','profile_id','diffusion_model','phase_risk','kinetic_risk','drt'}:raise ValueError('段号或分段修改字段无效')
                 validate({**c,'segments':{},**u})
-        elif k in ['confirm_titration','planar_confirmed','phase_risk','kinetic_risk','cv_semiintegral']:
+        elif k in ['confirm_calibrated_eis','confirm_titration','planar_confirmed','phase_risk','kinetic_risk','cv_semiintegral']:
             if type(v)!=bool:raise ValueError(k+' 应为布尔值')
         elif k=='chart_title':
             if not isinstance(v,str) or len(v)>80 or any(ord(q)<32 for q in v):raise ValueError('请输入不超过 80 字的单行标题')
@@ -97,6 +97,12 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
     if validation and validation['status']=='FAIL':
         result['notes'].append('同次导出对照不一致，已暂停拟合。核对是否同一文件、全行导出及单位。')
         result['status']='blocked';return clean(result),d
+    device=d.meta.get('device',{})
+    if device.get('block_reason'):
+        result.update(status='inspected' if inspect or c['inspect_only'] else 'blocked',
+                      block_reason=device['block_reason'],remedy=device['remedy'])
+        d.notes.extend([device['block_reason'],device['remedy']])
+        return clean(result),d
     if validation and validation['status']=='PARTIAL':d.notes.append('配对仅部分可核对，查看未覆盖列与行。')
     if 'files' in d.meta and c['rows']:raise ValueError('多文件请用谱序号选取，不能跨文件裁剪行')
     if 'f' in a and np.any(a['f']>0):
@@ -114,6 +120,14 @@ def analyze(src,params=None,reference=None,inspect=False,*,dataset=None,paired=N
     if inspect or c['inspect_only']:
         result['status']='inspected'
         return clean(result),d
+    pending=[i for i,item in enumerate(d.meta.get('files',[d.meta]),1)
+             if item.get('device',{}).get('calibration')=='confirmation_required']
+    if pending:
+        if not c['confirm_calibrated_eis']:
+            result.update(status='needs_input',questions=[
+                '第 '+', '.join(map(str,pending))+' 份疑似 Princeton 导出表。请确认阻抗为 VersaStudio Graph View 导出的已校准值，或改交已校准表格。'])
+            return clean(result),d
+        d.notes.append('校准状态由用户确认，未独立验证仪器校准。')
     if (link or {}).get('status')=='conflict' and m not in ('EIS','MIXED'):
         result.update(status='needs_input',questions=['电芯编号有冲突，请先核对文件和电芯编号。'])
         return clean(result),d

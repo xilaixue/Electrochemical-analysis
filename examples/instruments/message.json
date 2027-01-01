@@ -1,0 +1,119 @@
+{
+  "type": "batch",
+  "markdown": "**合成数据 · 独立分析**　共 8 份，0 份失败，1 份需处理（含失败），其中 0 份有人工异议。\n\n| 序号 | 文件 | 仪器 | 表征 | 筛查 | 摘要 | 复核 |\n|---|---|---|---|---|---|---|\n| 1 | DEMO-04\\_CV.mpt | BioLogic | CV | 仅识别 | EC-Lab MPT · 2804 点 | 未复核 |\n| 2 | DEMO-VersaStudio.par | Princeton Applied Research · VersaSTAT4 | EIS | 暂停定量 | VersaStudio 原始 PAR 阻抗未校准，禁止定量拟合。 | 未复核 |\n| 3 | DEMO-Gamry.DTA | Gamry · REF3000 | EIS | 仅识别 | Gamry DTA · 57 点 | 未复核 |\n| 4 | DEMO-NOVA.csv | Metrohm Autolab · PGSTAT302N | EIS | 仅识别 | CSV · 57 点 | 未复核 |\n| 5 | DEMO-CHI.txt | CH Instruments · CHI660E | CV | 仅识别 | CSV · 401 点 | 未复核 |\n| 6 | DEMO-impedance.ism | Zahner | EIS | 仅识别 | ISM · 57 点 | 未复核 |\n| 7 | DEMO-BTS.csv | Neware · CT-4008T | GCPL | 仅识别 | CSV · 240 点 | 未复核 |\n| 8 | DEMO-cycler.tsv | LAND · CT2001A | GCPL | 仅识别 | TSV · 240 点 | 未复核 |\n\n**建议先处理第 2 份**　请在 VersaStudio Graph View 导出校准后的频率、Zre、Zim 及单位，再提交独立的 CSV 或 TXT。\n\n[result.json](/agent/results/b397758f3b3706a9e1552525/files/result.json)　·　[analysis.xlsx](/agent/results/b397758f3b3706a9e1552525/files/analysis.xlsx)",
+  "meta": {
+    "run_id": "b397758f3b3706a9e1552525",
+    "method": "BATCH",
+    "status": "review",
+    "synthetic": true,
+    "counts": {
+      "inventory": 7,
+      "stop": 1
+    },
+    "pending": [
+      2
+    ],
+    "items": [
+      {
+        "index": 1,
+        "name": "DEMO-04_CV.mpt",
+        "vendor": "BioLogic",
+        "model": null,
+        "capability": "read",
+        "method": "CV",
+        "grade": "inventory",
+        "run_id": "82d86254fe616dfcc3e9ec6b",
+        "expert": "pending"
+      },
+      {
+        "index": 2,
+        "name": "DEMO-VersaStudio.par",
+        "vendor": "Princeton Applied Research",
+        "model": "VersaSTAT4",
+        "capability": "inspect_raw_eis",
+        "method": "EIS",
+        "grade": "stop",
+        "run_id": "ac86ef83a1b6fbab68f30738",
+        "expert": "pending"
+      },
+      {
+        "index": 3,
+        "name": "DEMO-Gamry.DTA",
+        "vendor": "Gamry",
+        "model": "REF3000",
+        "capability": "read",
+        "method": "EIS",
+        "grade": "inventory",
+        "run_id": "9342dde0d96737034c7ec92b",
+        "expert": "pending"
+      },
+      {
+        "index": 4,
+        "name": "DEMO-NOVA.csv",
+        "vendor": "Metrohm Autolab",
+        "model": "PGSTAT302N",
+        "capability": "read",
+        "method": "EIS",
+        "grade": "inventory",
+        "run_id": "0a1c14648fc9b80dcc3039d7",
+        "expert": "pending"
+      },
+      {
+        "index": 5,
+        "name": "DEMO-CHI.txt",
+        "vendor": "CH Instruments",
+        "model": "CHI660E",
+        "capability": "read",
+        "method": "CV",
+        "grade": "inventory",
+        "run_id": "7de052ed962413e42f90de74",
+        "expert": "pending"
+      },
+      {
+        "index": 6,
+        "name": "DEMO-impedance.ism",
+        "vendor": "Zahner",
+        "model": null,
+        "capability": "read",
+        "method": "EIS",
+        "grade": "inventory",
+        "run_id": "5c44626c2c12f630cbe34162",
+        "expert": "pending"
+      },
+      {
+        "index": 7,
+        "name": "DEMO-BTS.csv",
+        "vendor": "Neware",
+        "model": "CT-4008T",
+        "capability": "read",
+        "method": "GCPL",
+        "grade": "inventory",
+        "run_id": "c42de3950e47d1cf6a609f39",
+        "expert": "pending"
+      },
+      {
+        "index": 8,
+        "name": "DEMO-cycler.tsv",
+        "vendor": "LAND",
+        "model": "CT2001A",
+        "capability": "read",
+        "method": "GCPL",
+        "grade": "inventory",
+        "run_id": "ba8e39859b2a5d468f0a031e",
+        "expert": "pending"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "result.json",
+      "role": "file",
+      "url": "/agent/results/b397758f3b3706a9e1552525/files/result.json"
+    },
+    {
+      "name": "analysis.xlsx",
+      "role": "file",
+      "url": "/agent/results/b397758f3b3706a9e1552525/files/analysis.xlsx"
+    }
+  ]
+}

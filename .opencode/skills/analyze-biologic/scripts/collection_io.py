@@ -11,6 +11,8 @@ def combine(records,channel):
     aggregate=dict(status='PASS',fields=[],n=0,reference_n=0,comparisons=[])
     for index,entry in enumerate(records,1):
         d=read(entry['source'],channel)
+        device=d.meta.get('device',{})
+        if device.get('block_reason'):raise ValueError(f"文件 {index} · "+device['block_reason']+device['remedy'])
         if d.sha in seen:raise ValueError('输入含重复数据文件，请移除重复项')
         seen.add(d.sha)
         if entry.get('sha256',d.sha)!=d.sha:raise ValueError('原始文件已改变，请新建任务')

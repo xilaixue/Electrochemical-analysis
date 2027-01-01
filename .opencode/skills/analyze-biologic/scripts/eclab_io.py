@@ -166,11 +166,20 @@ def mpt(path,raw):
 
 def read(path,channel='we'):
     path=Path(path).resolve()
-    if path.suffix.lower() not in ('.mpr','.mpt'):raise ValueError('只接受 .mpr 或 .mpt')
+    import devices
+    ext=path.suffix.lower()
+    if ext not in devices.SUPPORTED:raise ValueError('未支持格式。'+devices.GUIDE)
     raw=path.read_bytes()
-    d=(mpr if path.suffix.lower()=='.mpr' else mpt)(path,raw)
-    d.sha=hashlib.sha256(raw).hexdigest(); a=d.a;o=d.origin
-    if d.n<1: raise ValueError('没有数据点')
+    if not raw:raise ValueError('文件为空')
+    if ext=='.mpr' or raw.startswith(b'BIO-LOGIC MODULAR FILE'):
+        d=devices.bio(mpr(path,raw),raw)
+    elif ext=='.mpt' or raw[:80].lstrip(bytes.fromhex('efbbbf')).startswith(b'EC-Lab ASCII FILE'):
+        d=devices.bio(mpt(path,raw),raw)
+    else:d=devices.read_external(path,raw)
+    d.sha=hashlib.sha256(raw).hexdigest();a=d.a;o=d.origin
+    if d.n<1:
+        if d.meta.get('device',{}).get('capability')=='identify_only':return d
+        raise ValueError('没有数据点')
     def put(key,val,how):
         a[key]=val;o[key]=how
     for k in ['E','I']:

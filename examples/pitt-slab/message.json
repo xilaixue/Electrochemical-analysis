@@ -1,9 +1,9 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · PITT 候选**　DEMO-03\\_PITT.mpt　·　待复核\n\n**文件记录**　Ewe 3.01 至 3.03 V　·　电流 0.0362872 至 0.4 mA　·　记录时间 0 至 362 s\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration、initial\\_V。\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 阶跃 1 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n| 阶跃 2 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n| 阶跃 3 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n\n**建议下一步**　记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。\n\n| 阶跃 | 电位 / V | 起点 / s | 终点 / s | τ / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 3.01 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n| 2 | 3.02 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n| 3 | 3.03 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 8.10569e-09 |\n| 1 | route | withheld | long\\_time |\n| 1 | review | 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查界面动力学与背景 |\n| 2 | D\\_app\\_cm2\\_s | — | 8.10569e-09 |\n| 2 | route | withheld | long\\_time |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查界面动力学与背景 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查界面动力学与背景\n\n**方法复核**　核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/1e251057a96126ed4624a741/files/plot.png)\n\n[result.json](/agent/results/1e251057a96126ed4624a741/files/result.json)　·　[analysis.xlsx](/agent/results/1e251057a96126ed4624a741/files/analysis.xlsx)　·　[report.html](/agent/results/1e251057a96126ed4624a741/files/report.html)　·　[series.csv](/agent/results/1e251057a96126ed4624a741/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · PITT 候选**　DEMO-03\\_PITT.mpt　·　待复核\n\n**文件记录**　Ewe 3.01 至 3.03 V　·　电流 0.0362872 至 0.4 mA　·　记录时间 0 至 362 s\n\n已保留原结果。本次调整了system、length\\_um、planar\\_confirmed、confirm\\_titration、initial\\_V。\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 阶跃 1 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n| 阶跃 2 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n| 阶跃 3 | 长时尾段 | 有条件采用 | 候选窗 R² 1，尾窗起点 Fo 0.438 | 表观值，复查界面动力学与背景 |\n\n**建议下一步**　记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。\n\n| 阶跃 | 电位 / V | 起点 / s | 终点 / s | τ / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 3.01 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n| 2 | 3.02 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n| 3 | 3.03 | 54 | 108 | 50 | 1 | 8.10569e-09 |\n\n| 段号 | 变化项 | 上次 | 本次 |\n|---|---|---|---|\n| 1 | D\\_app\\_cm2\\_s | — | 8.10569e-09 |\n| 1 | route | withheld | long\\_time |\n| 1 | review | 缺阶跃前电位 / 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查界面动力学与背景 |\n| 2 | D\\_app\\_cm2\\_s | — | 8.10569e-09 |\n| 2 | route | withheld | long\\_time |\n| 2 | review | 未确认单电极嵌入体系 / 未确认单相平板近似及几何参数 / 缺有效扩散长度 / 需确认滴定协议 | 表观值，复查界面动力学与背景 |\n\n**复核提示**\n\n- 按波形推断，须复核技术与实验目的。\n- 表观值，复查界面动力学与背景\n\n**方法复核**　核实阶跃后的充电电流和背景。长时单指数衰减也可能来自界面过程。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 4.4, 5.2 (pp. 14–18, 148–153, 161–164)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/febf710621857e77c27bf13c/files/plot.png)\n\n[result.json](/agent/results/febf710621857e77c27bf13c/files/result.json)　·　[analysis.xlsx](/agent/results/febf710621857e77c27bf13c/files/analysis.xlsx)　·　[report.html](/agent/results/febf710621857e77c27bf13c/files/report.html)　·　[series.csv](/agent/results/febf710621857e77c27bf13c/files/series.csv)",
   "meta": {
-    "run_id": "1e251057a96126ed4624a741",
-    "parent_id": "3ec7d60155a2ac8eb28b9306",
+    "run_id": "febf710621857e77c27bf13c",
+    "parent_id": "d5bfb22fd5f1d418f3c2cdbb",
     "synthetic": true,
     "method": "PITT",
     "status": "review",
@@ -81,6 +81,14 @@
           "count": 363,
           "source": "I/mA"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -94,33 +102,54 @@
           "url": "https://biologic.net/wp-content/uploads/2021/06/an70_eis_gitt_pitt_4.pdf#page=3"
         }
       ]
+    },
+    "screening": {
+      "grade": "review",
+      "label": "需复核",
+      "reason": "按波形推断，须复核技术与实验目的。",
+      "next_step": "记录阶跃前电位与首点延迟，测背景电流，延长恒电位保持并用较小阶跃复测。",
+      "flagged": 0,
+      "total": 3
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "851d40c931ea0410823cffc1253ea68ac9689cfa062b0617fb5452c9ced28fed"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/1e251057a96126ed4624a741/files/result.json"
+      "url": "/agent/results/febf710621857e77c27bf13c/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/1e251057a96126ed4624a741/files/plot.png"
+      "url": "/agent/results/febf710621857e77c27bf13c/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/1e251057a96126ed4624a741/files/analysis.xlsx"
+      "url": "/agent/results/febf710621857e77c27bf13c/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/1e251057a96126ed4624a741/files/report.html"
+      "url": "/agent/results/febf710621857e77c27bf13c/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/1e251057a96126ed4624a741/files/series.csv"
+      "url": "/agent/results/febf710621857e77c27bf13c/files/series.csv"
     }
   ]
 }

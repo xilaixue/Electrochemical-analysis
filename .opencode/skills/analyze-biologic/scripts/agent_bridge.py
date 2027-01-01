@@ -18,6 +18,8 @@ def demo_request(prompt,previous=None):
     text=unicodedata.normalize('NFKC',prompt).strip().upper()
     text=re.sub(r'[\s,。.!]+$','',text)
     text=re.sub(r'[\s,]','',text).replace('–','-').replace('—','-')
+    if text in ('跑一组合成多仪器识别','测试合成多仪器识别'):return dict(action='demo',sample='INSTRUMENTS')
+    if text in ('跑一组合成批量分析','批量分析合成样例'):return dict(action='demo',sample='BATCH')
     if text in ('跑一组合成有限扩散GITT','跑一组合成GITT有限扩散'):return dict(action='demo',sample='GITT_FINITE')
     if text in ('跑一组合成循环','跑一组合成CYCLING'):return dict(action='demo',sample='CYCLING')
     if text in ('跑一组合成多谱EIS联合拟合','跑一组合成EIS多谱联合拟合','合成多谱EIS联合拟合'):
@@ -44,9 +46,25 @@ class Conversation:
         obj=dict(kind='upload',upload_id=stage(filename,content))
         if reference:obj['reference_upload_id']=stage(*reference)
         return obj
+    def analyze_attachments(self,files,params=None):
+        # Call only for an explicit analysis request. Stage files in this thread.
+        from workflow import match_pairs
+        if not 1<=len(files)<=128:raise ValueError('请选择 1 到 128 份文件')
+        staged=[]
+        for name,content in files:
+            try:staged.append(self.attachment(name,content))
+            except ValueError as e:
+                if len(files)==1:raise
+                staged.append(dict(kind='rejected',name=Path(name).name,problem=str(e)))
+        items=match_pairs(staged,self.store)
+        if any(s['kind']=='rejected' for s in items):
+            from workflow import batch,report
+            return with_links(report(self.store,batch(self.store,items,params or {})),self.base)
+        request=dict(action='analyze',source=items[0],quick=True) if len(items)==1 else dict(action='batch',items=items)
+        return self.tool(dict(request,params=params or {}))
     def tool(self,args,*,reply_to=None):
         # reply_to comes from the authenticated backend history, never from untrusted model text.
-        if args.get('action') in ('revise','show','draft'):
+        if args.get('action') in ('revise','show','draft','queue'):
             if not reply_to or ('run_id' in args and args['run_id']!=reply_to):
                 raise ValueError('需要本对话中明确引用的原消息')
             args={**args,'run_id':ident(reply_to)}
@@ -65,7 +83,7 @@ class Conversation:
         output=state.get('output','')
         if not isinstance(output,str) or '\n\n[biologic_context] ' not in output:return None
         meta=json.loads(output.rsplit('\n\n[biologic_context] ',1)[1])
-        if meta.get('type')!='analysis':return None
+        if meta.get('type') not in ('analysis','batch'):return None
         return self.tool({'action':'show'},reply_to=meta['run_id'])
     def artifact(self,run_id,name):
         if name not in FILES or name not in self.store.result(run_id)['artifacts']:

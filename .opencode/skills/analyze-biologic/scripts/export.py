@@ -231,7 +231,7 @@ def save(r,d,folder):
     header{border-top:5px solid #08786e;padding-top:20px}small{color:#08786e;letter-spacing:1px}h1{font-size:29px;overflow-wrap:anywhere}h2{font-size:18px;margin:26px 0 12px}
     p{margin:8px 0}article{padding:10px 18px;background:#f1f7f8}div{overflow:auto;max-height:430px}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:9px 13px;border-bottom:1px solid #dae4e7}
     th{position:sticky;top:0;background:#163652;color:white}img{width:100%}footer{font-size:12px;color:#526477;overflow-wrap:anywhere;margin-top:24px}summary{cursor:pointer}pre{white-space:pre-wrap}</style>'''
-    content+=f"<header><small>EC-LAB　 /　 {esc(cls['instrument'])}　 /　 {esc(STATUS[r['status']])}</small><h1>{esc(cls['method'])}　{esc(r['name'])}</h1></header>"
+    content+=f"<header><small>{esc(r.get('measurement',{}).get('device',{}).get('format','Electrochemistry'))}　 /　 {esc(cls['instrument'])}　 /　 {esc(STATUS[r['status']])}</small><h1>{esc(cls['method'])}　{esc(r['name'])}</h1></header>"
     link=r.get('link',{});content+=f"<p>{r['n']:,} 个数据点　 ·　{esc(r['layout'])}　 ·　{esc(DB.get(link.get('status'),'本地分析'))}　{esc(link.get('cell',{}).get('id',''))}</p>"
     content+='<article>'+''.join('<p>'+esc(q)+'</p>' for q in cls['evidence']+r['notes'])+'</article>'
     if r.get('questions'):content+='<article>'+''.join('<p>'+esc(q)+'</p>' for q in r['questions'])+'</article>'

@@ -1,5 +1,6 @@
 """Configured intranet contract. No endpoint discovery or credential persistence."""
 from pathlib import Path
+from devices import SUPPORTED
 import os,json,re,ssl,unicodedata
 import urllib.request as U, urllib.parse as P
 from urllib.error import URLError
@@ -48,7 +49,7 @@ def match_name(name,dictionary):
 
 def inside(path,roots):
     p=Path(path).expanduser().resolve(strict=True)
-    if not p.is_file() or p.suffix.lower() not in ['.mpr','.mpt'] or not any(p.is_relative_to(Path(r).resolve(strict=True)) for r in roots if r):
+    if not p.is_file() or p.suffix.lower() not in SUPPORTED or not any(p.is_relative_to(Path(r).resolve(strict=True)) for r in roots if r):
         raise ValueError('请将文件放在服务配置的允许目录，或直接上传 MPR / MPT')
     return p
 
@@ -156,7 +157,7 @@ class Gateway:
         selection=[r for r in self.files(cell_id) if str(r['file_id'])==token(file_id)]
         if len(selection)!=1:raise IntranetError('请选择唯一文件 ID')
         x=selection[0];suffix=Path(x['name']).suffix.lower()
-        if suffix not in ('.mpr','.mpt'):raise ValueError('只允许 MPR 或 MPT')
+        if suffix not in SUPPORTED:raise ValueError('未支持该仪器记录格式')
         if x.get('path'):
             p=inside(x['path'],self.cfg.get('nas_roots',[]))
             if p.suffix.lower()!=suffix:raise IntranetError('索引后缀与文件不符')

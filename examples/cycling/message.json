@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GCPL**　DEMO-08\\_GCPL.mpt　·　分析完成\n\n循环测试标记及双向大跨度充放电段。\n\n**文件记录**　电流 -1 至 1 mA　·　记录时间 0 至 21175.2 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 循环 1 | GCPL | 描述性 | CE 98%，容量保持率 100% | 已积分，需核对截止条件 |\n| 循环 2 | GCPL | 描述性 | CE 98%，容量保持率 99% | 已积分，需核对截止条件 |\n| 循环 3 | GCPL | 描述性 | CE 98%，容量保持率 98% | 已积分，需核对截止条件 |\n\n**建议下一步**　在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。\n\n| 圈次 | 充电 / mAh | 放电 / mAh | CE / % | 能量效率 / % | 保持率 / % |\n|---|---|---|---|---|---|\n| 1 | 1 | 0.98 | 98 | 95.7853 | 100 |\n| 2 | 0.99 | 0.9702 | 98 | 95.7853 | 99 |\n| 3 | 0.98 | 0.9604 | 98 | 95.7853 | 98 |\n\n**复核提示**\n\n- 仅有全电池电压列，时域分析使用 Ecell，不能当作独立参比下的工作电极电位。\n- 已积分，需核对截止条件\n\n**方法复核**　核实工步边界及电流方向，积分电量仅覆盖已记录的时间。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 8.1 (pp. 24–28, 305–307)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/09e123cb43d6e1aa91f1aea4/files/plot.png)\n\n[result.json](/agent/results/09e123cb43d6e1aa91f1aea4/files/result.json)　·　[analysis.xlsx](/agent/results/09e123cb43d6e1aa91f1aea4/files/analysis.xlsx)　·　[report.html](/agent/results/09e123cb43d6e1aa91f1aea4/files/report.html)　·　[series.csv](/agent/results/09e123cb43d6e1aa91f1aea4/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · GCPL**　DEMO-08\\_GCPL.mpt　·　分析完成\n\n循环测试标记及双向大跨度充放电段。\n\n**文件记录**　电流 -1 至 1 mA　·　记录时间 0 至 21175.2 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 循环 1 | GCPL | 描述性 | CE 98%，容量保持率 100% | 已积分，需核对截止条件 |\n| 循环 2 | GCPL | 描述性 | CE 98%，容量保持率 99% | 已积分，需核对截止条件 |\n| 循环 3 | GCPL | 描述性 | CE 98%，容量保持率 98% | 已积分，需核对截止条件 |\n\n**建议下一步**　在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。\n\n| 圈次 | 充电 / mAh | 放电 / mAh | CE / % | 能量效率 / % | 保持率 / % |\n|---|---|---|---|---|---|\n| 1 | 1 | 0.98 | 98 | 95.7853 | 100 |\n| 2 | 0.99 | 0.9702 | 98 | 95.7853 | 99 |\n| 3 | 0.98 | 0.9604 | 98 | 95.7853 | 98 |\n\n**复核提示**\n\n- 仅有全电池电压列，时域分析使用 Ecell，不能当作独立参比下的工作电极电位。\n- 已积分，需核对截止条件\n\n**方法复核**　核实工步边界及电流方向，积分电量仅覆盖已记录的时间。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 8.1 (pp. 24–28, 305–307)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/015c6f9147f001db4530b7fc/files/plot.png)\n\n[result.json](/agent/results/015c6f9147f001db4530b7fc/files/result.json)　·　[analysis.xlsx](/agent/results/015c6f9147f001db4530b7fc/files/analysis.xlsx)　·　[report.html](/agent/results/015c6f9147f001db4530b7fc/files/report.html)　·　[series.csv](/agent/results/015c6f9147f001db4530b7fc/files/series.csv)",
   "meta": {
-    "run_id": "09e123cb43d6e1aa91f1aea4",
+    "run_id": "015c6f9147f001db4530b7fc",
     "parent_id": null,
     "synthetic": true,
     "method": "GCPL",
@@ -67,6 +67,14 @@
           "count": 966,
           "source": "cycle number"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -75,33 +83,54 @@
       "sections": "1.3.4, 8.1 (pp. 24–28, 305–307)",
       "review": "核实工步边界及电流方向，积分电量仅覆盖已记录的时间。",
       "supplemental": []
+    },
+    "screening": {
+      "grade": "screened",
+      "label": "通过数值筛查",
+      "reason": "已积分，需核对截止条件",
+      "next_step": "在同温、同倍率与同截止条件下重复参考循环，分离工况变化与衰减。",
+      "flagged": 0,
+      "total": 3
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "2fc63b488663e6e3dbda0c1b424491b87b4e2d57f892072ef114e8e5f2ae26e7"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/09e123cb43d6e1aa91f1aea4/files/result.json"
+      "url": "/agent/results/015c6f9147f001db4530b7fc/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/09e123cb43d6e1aa91f1aea4/files/plot.png"
+      "url": "/agent/results/015c6f9147f001db4530b7fc/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/09e123cb43d6e1aa91f1aea4/files/analysis.xlsx"
+      "url": "/agent/results/015c6f9147f001db4530b7fc/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/09e123cb43d6e1aa91f1aea4/files/report.html"
+      "url": "/agent/results/015c6f9147f001db4530b7fc/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/09e123cb43d6e1aa91f1aea4/files/series.csv"
+      "url": "/agent/results/015c6f9147f001db4530b7fc/files/series.csv"
     }
   ]
 }

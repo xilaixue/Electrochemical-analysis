@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · CA**　DEMO-05\\_CA.mpt　·　分析完成\n\n电位控制或稳定平台。\n\n**文件记录**　Ewe 3.3 V　·　电流 0.031766 至 0.384473 mA　·　记录时间 2.1 至 22.1 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| CA | Cottrell | 描述性 | 记录 1 个分段 | 双电层与对流可能改变斜率 |\n\n**建议下一步**　记录阶跃时钟与空白背景，改变阶跃大小检查斜率稳定性。\n\n| 阶跃 | 起点 / s | 终点 / s | 斜率 / mA·√s | 截距 / mA | R² |\n|---|---|---|---|---|---|\n| 1 | 1 | 10 | 0.12 | 0.005 | 1 |\n\n| 工步 | 标记 | 时长 / s | 末电位 / V | 电量 / mAh | 尾段 / mV·min⁻¹ |\n|---|---|---|---|---|---|\n| 1 | CA | 20 | 3.3 | 0.000306 | 2.6387e-26 |\n\n**复核提示**\n\n- 仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件\n\n**方法复核**　区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 5.2 (pp. 14–18, 161–164)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/d95fd62fee94df95532a4cfb/files/plot.png)\n\n[result.json](/agent/results/d95fd62fee94df95532a4cfb/files/result.json)　·　[analysis.xlsx](/agent/results/d95fd62fee94df95532a4cfb/files/analysis.xlsx)　·　[report.html](/agent/results/d95fd62fee94df95532a4cfb/files/report.html)　·　[series.csv](/agent/results/d95fd62fee94df95532a4cfb/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · CA**　DEMO-05\\_CA.mpt　·　分析完成\n\n电位控制或稳定平台。\n\n**文件记录**　Ewe 3.3 V　·　电流 0.031766 至 0.384473 mA　·　记录时间 2.1 至 22.1 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| CA | Cottrell | 描述性 | 记录 1 个分段 | 双电层与对流可能改变斜率 |\n\n**建议下一步**　记录阶跃时钟与空白背景，改变阶跃大小检查斜率稳定性。\n\n| 阶跃 | 起点 / s | 终点 / s | 斜率 / mA·√s | 截距 / mA | R² |\n|---|---|---|---|---|---|\n| 1 | 1 | 10 | 0.12 | 0.005 | 1 |\n\n| 工步 | 标记 | 时长 / s | 末电位 / V | 电量 / mAh | 尾段 / mV·min⁻¹ |\n|---|---|---|---|---|---|\n| 1 | CA | 20 | 3.3 | 0.000306 | 2.6387e-26 |\n\n**复核提示**\n\n- 仅作 Cottrell 窗口诊断，需核实背景、平面扩散、对流及反应条件\n\n**方法复核**　区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.2.4, 5.2 (pp. 14–18, 161–164)\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/e3ef882ed777835de348f78b/files/plot.png)\n\n[result.json](/agent/results/e3ef882ed777835de348f78b/files/result.json)　·　[analysis.xlsx](/agent/results/e3ef882ed777835de348f78b/files/analysis.xlsx)　·　[report.html](/agent/results/e3ef882ed777835de348f78b/files/report.html)　·　[series.csv](/agent/results/e3ef882ed777835de348f78b/files/series.csv)",
   "meta": {
-    "run_id": "d95fd62fee94df95532a4cfb",
+    "run_id": "e3ef882ed777835de348f78b",
     "parent_id": null,
     "synthetic": true,
     "method": "CA",
@@ -44,6 +44,14 @@
           "count": 201,
           "source": "I/mA"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -52,33 +60,54 @@
       "sections": "1.2.4, 5.2 (pp. 14–18, 161–164)",
       "review": "区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。",
       "supplemental": []
+    },
+    "screening": {
+      "grade": "screened",
+      "label": "通过数值筛查",
+      "reason": "双电层与对流可能改变斜率",
+      "next_step": "记录阶跃时钟与空白背景，改变阶跃大小检查斜率稳定性。",
+      "flagged": 0,
+      "total": 1
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "053a3ee635a9335521529e900b7fa4b6acdd4b08a63721747d01b5efae4b9b94"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/d95fd62fee94df95532a4cfb/files/result.json"
+      "url": "/agent/results/e3ef882ed777835de348f78b/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/d95fd62fee94df95532a4cfb/files/plot.png"
+      "url": "/agent/results/e3ef882ed777835de348f78b/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/d95fd62fee94df95532a4cfb/files/analysis.xlsx"
+      "url": "/agent/results/e3ef882ed777835de348f78b/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/d95fd62fee94df95532a4cfb/files/report.html"
+      "url": "/agent/results/e3ef882ed777835de348f78b/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/d95fd62fee94df95532a4cfb/files/series.csv"
+      "url": "/agent/results/e3ef882ed777835de348f78b/files/series.csv"
     }
   ]
 }

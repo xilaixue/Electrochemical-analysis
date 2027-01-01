@@ -1,9 +1,13 @@
 # 在现有对话复算合成样本
 
-每个目录都有同一轮对话的 `message.json`、`result.json`、`series.csv`、`plot.png`、`analysis.xlsx` 和离线 `report.html`。示例 HTML 引用同目录的 plot.png，请一起下载。实际运行时的报告内嵌图片，可单独打开。消息中的附件地址演示宿主路由。直接查看时请用下表的文件链接。所有输入由 [生成函数](../.opencode/skills/analyze-biologic/scripts/verify.py) 构造，[demo](../demo) 保存了 2 个 MPR 和 8 个 MPT。不要将样例当作实测数据上传或登记。
+批量示例含对话消息、汇总 JSON 和 Excel。子版本编号只在生成它们的原会话有效。可在自己的对话中运行相同提示词以继续重算。仪器输入由[合成记录生成器](../.opencode/skills/analyze-biologic/scripts/device_examples.py)和 BioLogic 样例生成器现场生成。
+
+每个单文件或联合拟合示例都有同一轮对话的 `message.json`、`result.json`、`series.csv`、`plot.png`、`analysis.xlsx` 和离线 `report.html`。示例 HTML 引用同目录的 plot.png，请一起下载。实际运行时的报告内嵌图片，可单独打开。消息中的附件地址演示宿主路由。直接查看时请用下表的文件链接。常规输入由 [生成函数](../.opencode/skills/analyze-biologic/scripts/verify.py) 构造，[demo](../demo) 保存了 2 个 MPR 和 8 个 MPT。不要将样例当作实测数据上传或登记。
 
 | 输入到原对话框的内容 | 预期结果 | 复核文件 |
 |---|---|---|
+| 跑一组合成多仪器识别。 | 8 份合成记录。原始 PAR 阻抗暂停定量 | [消息](instruments/message.json) · [Excel](instruments/analysis.xlsx) |
+| 跑一组合成批量分析。 | 4 份独立分析，第 2、3 份缺少滴定和几何证据 | [消息](batch/message.json) · [Excel](batch/analysis.xlsx) |
 | 跑一组合成有限扩散 GITT。 | 短时近似不成立。已知 10 μm 平板的反演值约 8.00 × 10⁻⁹ cm²/s | [图](gitt-finite/plot.png) · [JSON](gitt-finite/result.json) · [消息](gitt-finite/message.json) |
 | 跑一组合成循环。 | 三圈 CE 均约 98%，第 3 圈放电容量保持率约 98% | [图](cycling/plot.png) · [JSON](cycling/result.json) · [消息](cycling/message.json) |
 | 跑一组合成多谱 EIS 联合拟合。 | 159 个频点，共享 n1，三个温度工况独立估计 R0 | [图](joint/plot.png) · [JSON](joint/result.json) · [消息](joint/message.json) |

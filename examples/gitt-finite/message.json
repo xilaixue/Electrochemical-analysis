@@ -1,8 +1,8 @@
 {
   "type": "analysis",
-  "markdown": "**合成数据 · GITT**　DEMO-07\\_GITT-finite.mpt　·　分析完成\n\n仪器技术标记 GITT，已指定分析方法。\n\n**文件记录**　Ewe 3 至 3.00808 V　·　电流 0 至 1 mA　·　记录时间 0 至 680 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 有限平板反演 | 有条件采用 | 候选窗 R² 1，稳定窗 17/28，短时估算 Fo 0.785，静置通过，反演留出误差 1.86e-10 | 表观值，复查单相假设 |\n\n**建议下一步**　在同一荷电状态改变脉宽，保留早期脉冲和完整弛豫，检查能否由同一 D 预测。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 8.08286 | 2.99471 | 2 | 40 | 0.999927 | 8e-09 |\n\n**复核提示**\n\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/e0d3841b4c7456d400073edd/files/plot.png)\n\n[result.json](/agent/results/e0d3841b4c7456d400073edd/files/result.json)　·　[analysis.xlsx](/agent/results/e0d3841b4c7456d400073edd/files/analysis.xlsx)　·　[report.html](/agent/results/e0d3841b4c7456d400073edd/files/report.html)　·　[series.csv](/agent/results/e0d3841b4c7456d400073edd/files/series.csv)",
+  "markdown": "**仪器**　BioLogic · 型号未记录 · EC-Lab MPT\n\n**合成数据 · GITT**　DEMO-07\\_GITT-finite.mpt　·　分析完成\n\n仪器技术标记 GITT，已指定分析方法。\n\n**文件记录**　Ewe 3 至 3.00808 V　·　电流 0 至 1 mA　·　记录时间 0 至 680 s\n\n| 对象 | 方法 | 判断 | 证据 | 局限 |\n|---|---|---|---|---|\n| 脉冲 1 | 有限平板反演 | 有条件采用 | 候选窗 R² 1，稳定窗 17/28，短时估算 Fo 0.785，静置通过，反演留出误差 1.86e-10 | 表观值，复查单相假设 |\n\n**建议下一步**　在同一荷电状态改变脉宽，保留早期脉冲和完整弛豫，检查能否由同一 D 预测。\n\n| 脉冲 | 极化 / mV | R 10 s / Ω | 起点 / s | 终点 / s | R² | D表观 / cm²·s⁻¹ |\n|---|---|---|---|---|---|---|\n| 1 | 8.08286 | 2.99471 | 2 | 40 | 0.999927 | 8e-09 |\n\n**复核提示**\n\n- 表观值，复查单相假设\n\n**方法复核**　核实静置平衡与扩散长度。首点电位跳变含采样延迟，不能直接当作欧姆降。\n\n教材导读 · Bard & Faulkner，第 2 版 §1.3.4, 4.4, 8.1–8.2 (pp. 24–28, 148–153, 305–311)　·　专项资料见报告的「方法依据」\n\n本次为合成验证，未查询 Archive，禁止入库。\n\n![拟合图与诊断](/agent/results/aa7c153f253501219ec39e4b/files/plot.png)\n\n[result.json](/agent/results/aa7c153f253501219ec39e4b/files/result.json)　·　[analysis.xlsx](/agent/results/aa7c153f253501219ec39e4b/files/analysis.xlsx)　·　[report.html](/agent/results/aa7c153f253501219ec39e4b/files/report.html)　·　[series.csv](/agent/results/aa7c153f253501219ec39e4b/files/series.csv)",
   "meta": {
-    "run_id": "e0d3841b4c7456d400073edd",
+    "run_id": "aa7c153f253501219ec39e4b",
     "parent_id": null,
     "synthetic": true,
     "method": "GITT",
@@ -44,6 +44,14 @@
           "count": 681,
           "source": "I/mA"
         }
+      },
+      "device": {
+        "vendor": "BioLogic",
+        "model": null,
+        "format": "EC-Lab MPT",
+        "evidence": "format_signature",
+        "candidate": null,
+        "capability": "read"
       }
     },
     "method_basis": {
@@ -61,33 +69,54 @@
           "url": "https://doi.org/10.1149/1945-7111/ac3940"
         }
       ]
+    },
+    "screening": {
+      "grade": "screened",
+      "label": "通过数值筛查",
+      "reason": "表观值，复查单相假设",
+      "next_step": "在同一荷电状态改变脉宽，保留早期脉冲和完整弛豫，检查能否由同一 D 预测。",
+      "flagged": 0,
+      "total": 1
+    },
+    "expert": {
+      "status": "pending",
+      "revision": 0,
+      "result_hash": "2b5d38e7aa3cf543db6812741e4b14733e67eeceee7731f2307683a5ae5cc908"
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "artifacts": [
     {
       "name": "result.json",
       "role": "file",
-      "url": "/agent/results/e0d3841b4c7456d400073edd/files/result.json"
+      "url": "/agent/results/aa7c153f253501219ec39e4b/files/result.json"
     },
     {
       "name": "plot.png",
       "role": "image",
-      "url": "/agent/results/e0d3841b4c7456d400073edd/files/plot.png"
+      "url": "/agent/results/aa7c153f253501219ec39e4b/files/plot.png"
     },
     {
       "name": "analysis.xlsx",
       "role": "file",
-      "url": "/agent/results/e0d3841b4c7456d400073edd/files/analysis.xlsx"
+      "url": "/agent/results/aa7c153f253501219ec39e4b/files/analysis.xlsx"
     },
     {
       "name": "report.html",
       "role": "file",
-      "url": "/agent/results/e0d3841b4c7456d400073edd/files/report.html"
+      "url": "/agent/results/aa7c153f253501219ec39e4b/files/report.html"
     },
     {
       "name": "series.csv",
       "role": "file",
-      "url": "/agent/results/e0d3841b4c7456d400073edd/files/series.csv"
+      "url": "/agent/results/aa7c153f253501219ec39e4b/files/series.csv"
     }
   ]
 }

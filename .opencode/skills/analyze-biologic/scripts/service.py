@@ -76,6 +76,9 @@ class Handler(BaseHTTPRequestHandler):
                 rows=st.db.files(args['cell_id'][0])
                 return self.reply(200,{'files':[{k:x[k] for k in ('file_id','cell_id','name')} for x in rows]})
             if len(parts)==2 and parts[0]=='runs':return self.reply(200,app.read(parts[1]))
+            if len(parts)==3 and parts[0]=='runs' and parts[2]=='reviews':
+                from expert import snapshot
+                return self.reply(200,snapshot(st,parts[1]))
             if len(parts)==3 and parts[0]=='runs' and parts[2]=='message':
                 from chat import call
                 return self.reply(200,call(st,dict(action='show',run_id=parts[1])))
@@ -100,6 +103,13 @@ class Handler(BaseHTTPRequestHandler):
             if parts==['runs']:return self.reply(202,app.submit(data))
             if len(parts)==3 and parts[0]=='runs':
                 x=ident(parts[1]);action=parts[2]
+                if action=='reviews':
+                    from expert import record
+                    key=os.environ.get('BIOLOGIC_REVIEW_KEY','')
+                    if len(key)<24 or key==app.api_key or not secrets.compare_digest(self.headers.get('X-Review-Key',''),key):
+                        return self.reply(403,{'error':'复核仅限独立授权的人工操作'})
+                    if set(data)!={'reviewer','reason','decision','result_hash','revision'}:raise ValueError('复核字段不完整')
+                    return self.reply(201,record(st,x,**data))
                 if action=='suggest':return self.reply(200,suggest(st,x,data['prompt']))
                 if action=='revise':return self.reply(202,app.submit(data,x))
                 if action=='drafts':

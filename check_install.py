@@ -27,6 +27,8 @@ def trial(base):
     assert after['meta']['decisions'][0]['verdict']=='withheld'
     assert after['meta']['parent_id']==msg['meta']['run_id']
     assert call(action='demo',sample='CYCLING')['meta']['method']=='GCPL'
+    instruments=call(action='demo',sample='INSTRUMENTS')
+    assert len(instruments['meta']['items'])==8 and instruments['meta']['pending']==[2]
     conf.write_text('{"mcp":{"other":{"type":"remote","enabled":false}}}',encoding='utf8')
     instructions=test/'AGENTS.md'
     instructions.write_text('Custom instruction',encoding='utf8')

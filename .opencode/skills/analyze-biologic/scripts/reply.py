@@ -48,6 +48,7 @@ def render(r,previous=None):
     if data.get('scans'):
         out.append(table(['谱','文件','频点','最低 Hz','最高 Hz','温度 / °C','SOC / %','循环'],[[v.get(k) for k in ('spectrum','file_index','n','fmin_Hz','fmax_Hz','temperature_C','soc_pct','cycle')] for v in data['scans'][:12]]))
     if r['status']=='inspected':
+        if r.get('block_reason'):out.append(literal(r['block_reason'])+' '+literal(r['remedy']))
         out.append('仅提取文件信息，未拟合。未记录的材料、温度和 SOC 不作推测。')
     if t.get('global_fit'):
         g=t['global_fit'][0]
@@ -155,7 +156,8 @@ def render(r,previous=None):
         if diffs:
             out.append(table(['段号','变化项','上次','本次'],[(v.get('step',v.get('branch',v.get('cycle',v.get('sequence')))),v['key'],v['before'],v['after']) for v in diffs[:6]]))
         else:out.append('未检出可逐项比较的数值变化，请查看本次分段和窗口。')
-    if r['status']=='blocked':out.append('已停止拟合。请核对是否来自同次测试、导出是否包含全行及列单位。')
+    if r['status']=='blocked':
+        out.append('**已停止拟合**　'+literal(r.get('block_reason','请核对是否来自同次测试、导出是否包含全行及列单位。'))+' '+literal(r.get('remedy','')))
     if state=='matched':out.append('已关联电芯 **'+literal(link['cell']['id'])+'**，未提交入库。')
     elif not demo:
         out.append('电芯关联 · '+DB.get(state,state)+'。'+({'missing':'可在本对话补充电芯信息，先生成草稿。','ambiguous':'请确认唯一电芯编号。','unavailable':'查询未成功，请稍后复查。','conflict':'先核对主键和文件索引。'}.get(state,'')))
@@ -179,5 +181,5 @@ def render(r,previous=None):
     if r.get('questions'):meta.update(questions=r['questions'],awaiting_fixed=bool(r.get('fixed_proposal')))
     if t.get('global_fit'):meta['global_fit']=t['global_fit'][0]
     if basis:meta['method_basis']=basis
-    if state in ['missing','matched'] and r['status'] not in ('blocked','needs_input'):meta['fields']=link['fields']
+    if state in ['missing','matched'] and r['status'] not in ('blocked','needs_input','inspected'):meta['fields']=link['fields']
     return dict(type='analysis',markdown='\n\n'.join(out),meta=meta,artifacts=artifacts)

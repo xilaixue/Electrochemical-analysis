@@ -1,4 +1,4 @@
-# 验证记录 · 1.4.0
+# 验证记录 · 1.6.0
 
 在 Linux x64、CPython 3.11.18 中运行。下表的检查数不等于实测准确率，也未与 RelaxIS 人工结果作等效性验证。
 
@@ -9,8 +9,24 @@
 | check_api.py | 24 | 本机 HTTP、模拟存档、联合拟合和确认后锁定 |
 | check_joint.py | 64 | 头部和实测列、字典、单文件和多文件、联合解、拒绝和追问、改参、撤销 |
 | check_science.py | 55 | 有限体积参考解、模型适用性、拒报、留频误差、CV 扫速与半积分、循环与接口一致性 |
+| check_workflow.py | 33 | 批次筛查、单项重算、隔离、人工复核、版本冲突和 HTTP 权限 |
+| check_devices.py | 52 | 八家合成记录、单位与符号、校准限制、歧义表头、工作簿、逐点循环和失败隔离 |
 
-以上共 240 项自动检查。另执行 check_install.py，验证带空格路径、同名冲突保护、重复安装、升级备份、单独注册 Codex、合成有限扩散改用解析后拒报、合成循环。Linux 环境实测 Codex CLI 0.172.0-alpha.2 的 skills/list 返回启用的项目入口 electrochemistry。用 v1.3.0 导出的旧项目测试升级，OpenCode 1.2.27 的 debug skill 与 debug config 找到技能和命令，mcp list 显示已连接。未借助外部模型处理测量文件。
+以上共 325 项自动检查。另执行 check_install.py，验证带空格路径、同名冲突保护、重复安装、升级备份、单独注册 Codex、合成有限扩散改用解析后拒报、合成循环。Linux 环境实测 Codex CLI 0.172.0-alpha.2 的 skills/list 返回启用的项目入口 electrochemistry。用 v1.3.0 和 v1.4.0 导出的旧项目测试升级，OpenCode 1.2.27 的 debug skill 与 debug config 找到技能和命令，mcp list 显示已连接。未借助外部模型处理测量文件。
+
+## 跨仪器复核
+
+在 382 像素宽的 Chromium 测试页中检查了合成批次、单份内嵌复核、提交回调及禁止认可缺证据的 GITT。回调模拟宿主，HTTP 端点另测。Windows 的 14 个离线依赖使用清单检查和试解包，未在 Windows 机器或实际业务服务上运行。
+
+另执行 `check_devices.py --public PATH` 通过 15 项公开样例断言，含应拒绝的布局。PATH 下三个目录对应以下仓库快照，不随离线包分发。
+
+| 子目录及快照 | 核查内容 |
+|---|---|
+| [imp](https://github.com/ECSHackWeek/impedance.py/tree/e175ad2b2ce66006423038480cc8ce4d899d7886/data) | data 下 SP-150、CHI660E、REF3000、VersaSTAT4 分别 43、73、72、61 个数据行。核对首行虚部及型号。中止 DTA 和原始 PAR 被拦截。缺少厂商证据的 Z60W 保留 Unknown，Parstat 导出列组合只作候选。未覆盖的 PowerSuite、ZPlot 和缺单位表应拒绝 |
+| [za](https://github.com/Zahner-elektrik/Zahner-Analysis-Python/tree/0454a53bb0bba91a2165cf57874a7b28811e68bf) | li-ion-battery.ism 共 128 点，首点虚部约 −0.53585 Ω |
+| [neware](https://github.com/Solid-Energy-Systems/NewareNDA/tree/8f98ca7230cf540dadc17cbd48cb4350a33aed27) | Issue60 和 Issue72 的 NDAX、NDA 仅识别容器，未生成伪造的逐点数值 |
+
+蓝电与新威逐点循环、带型号的 Autolab 表格、Princeton 校准后导出确认流程均用合成数据校验。参见[格式边界和验收建议](Instruments.md)。这些测试未涵盖所有仪器软件版本，也不构成校准证书。
 
 ## 独立数值对照
 

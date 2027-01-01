@@ -1,13 +1,28 @@
 # Electrochemical-analysis
-Analyze BioLogic EC-Lab files inside Codex or OpenCode. Ask which model the measurements support, inspect the fit and its limitations, then revise a window or plan a follow-up experiment in the same chat.
+Analyze electrochemical measurements from multiple instruments inside Codex or OpenCode. Ask which model the measurements support, inspect the fit and its limitations, then revise a window or plan a follow-up experiment in the same chat.
 
 [Windows x64 offline package](https://github.com/xilaixue/Electrochemical-analysis/releases) · [Worked examples](examples/README.md) · [中文快速上手](#中文快速上手) · [Methods](Methods.md) · [Chat integration](Chat_Integration.md) · [Validation](Verification.md)
 
-## v1.4.0 · Scientific decisions in chat
+## v1.6.0 · One conversation for instruments, batches and review
+
+Open the existing conversation and try **跑一组合成多仪器识别**. It generates eight files, runs their readers and flags the raw Princeton spectrum. Try **跑一组合成批量分析** to analyze four records and see why two need more evidence before reporting diffusion coefficients.
+
+| Request | Result |
+|---|---|
+| Identify each attached file and check the units | [Eight instrument families](Instruments.md) with model and format evidence, including unknown or export-only cases |
+| Process these files independently | [Batch summary](examples/batch/analysis.xlsx) with failures, duplicate hashes, screening and suggested next steps |
+| Show only the exceptions, then refit file 3 | Versioned child results, separate from same-cell joint fitting |
+| Check the expert feedback | [Optional inline review](examples/review.mjs) and a manual log tied to one result hash. Revisions start unreviewed |
+
+**File support depends on the layout.** BioLogic MPR/MPT, Princeton VersaStudio PAR, Gamry DTA and Zahner ISM have dedicated readers. Raw PAR impedance is inspection-only. Use calibrated Graph View exports. Metrohm Autolab and CH Instruments use tabular exports. For Neware or LAND use point-by-point exports for quantitative analysis. A suffix alone never verifies the instrument.
+
+[中文使用与仪器支持表](Instruments.md) · [合成结果](examples/instruments/result.json) · [Windows offline ZIP](https://github.com/xilaixue/Electrochemical-analysis/releases/download/v1.6.0/BioLogic-OpenCode-v1.6.0-Windows-x64-Python311.zip)
+
+## Scientific decisions in chat
 
 A GITT pulse can look linear in √t and still violate the short-time approximation. In the [finite diffusion example](examples/gitt-finite/result.json), the candidate line gives Fo ≈ 0.785. Joint inversion of the pulse and relaxation gives Fo ≈ 0.800 and recovers the simulated D of 8.00 × 10⁻⁹ cm²/s. A request to use only the short-time formula returns a reason for withholding D.
 
-[Decision rules and open-source comparisons](Science.md) · [Codex entry](.agents/skills/electrochemistry/SKILL.md) · [OpenCode entry](.opencode/skills/analyze-biologic/SKILL.md) · [Offline ZIP and checksum](https://github.com/xilaixue/Electrochemical-analysis/releases/tag/v1.4.0)
+[Decision rules and open-source comparisons](Science.md) · [Codex entry](.agents/skills/electrochemistry/SKILL.md) · [OpenCode entry](.opencode/skills/analyze-biologic/SKILL.md) · [Offline ZIP and checksum](https://github.com/xilaixue/Electrochemical-analysis/releases/tag/v1.6.0)
 
 | Host | Start in your existing conversation |
 |---|---|
@@ -110,6 +125,8 @@ python prepare_wheels.py --check
 Copy the whole source tree, including the generated wheels directory and the hidden .opencode and .agents directories, to the offline machine. Run **install.cmd** with CPython 3.11 x64 installed. Choose the existing OpenCode project, then reload that project. The source tree excludes the third-party wheel binaries.
 
 ## 中文快速上手
+
+先说“跑一组合成多仪器识别”，第 2 份应提示校准。再试“跑一组合成批量分析”，追问“只看需要处理的项”。实测时上传多份文件后直接说“按文件分别分析，列出异常、原因和补测建议”。[仪器格式、人工复核及前端接入](Instruments.md)。
 
 Codex 可用 `/skills` 选择 `electrochemistry`，OpenCode 可用 `/electrochem`，两端也可直接提问。例如“跑一组合成有限扩散 GITT，先判断能不能报 D，再解释原因。”接着问“保持同一数据，强制只用解析公式，指出哪一项假设失败。”详细操作与验证边界见 [Science.md](Science.md)。
 

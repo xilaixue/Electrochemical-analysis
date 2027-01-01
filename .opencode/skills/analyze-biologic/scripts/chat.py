@@ -25,16 +25,36 @@ INPUT['properties']['params']['description']+=' 支持 joint、shared、initial�
 TOOL['description']+=' 同电芯多温度、多 SOC、多循环跨文件用 collection。单文件多谱直接传 joint=true 和 shared。等待补充时逐项询问本人。'
 INPUT['properties']['params']['description']+=' 支持 diffusion_model (auto/analytic/finite_slab)、phase_risk、kinetic_risk、pitt_delay_s、drt (auto/on/off)、cv_semiintegral、charge_sign (positive/negative)、ica_bin_mV。'
 TOOL['description']+=' 支持 GITT/PITT 适用性判断、有限扩散反演、DRT、CV 半积分与循环效率、增量容量。按 decisions 解释结果边界和下一步验证。'
+fields=INPUT['properties']
+fields['action']['enum']+=['batch','queue']
+fields['sample']['enum']+=['BATCH','INSTRUMENTS']
+fields.update(items={'type':'array','minItems':1,'maxItems':128,'items':item,'description':'独立批量分析，每份单独运行，自动核对同名 MPR 与 MPT。'},
+              index={'type':'integer','minimum':1,'description':'引用批次时指定要回看或重算的文件序号'},
+              quick={'type':'boolean','description':'一屏摘要，原始证据与复核状态保留在结果附件中。'})
+TOOL['description']+=' 多文件用 batch 和 items 独立分析，除非用户明确要求同芯联合。queue 加批次 run_id 查看待处理项，show 或 revise 加批次 run_id 和 index 指定一份。合成批量演示用 demo + BATCH，合成多仪器识别用 demo + INSTRUMENTS。'
+TOOL['description']+=' 识别 BioLogic、Princeton Applied Research、Gamry、Metrohm Autolab、CH Instruments、Zahner、新威和蓝电的原始或导出文件。Princeton 原始 PAR 的未校准 EIS 只读，校准导出表需要用户确认。'
+fields['params']['description']+=' confirm_calibrated_eis=true 只用于本人确认的 Princeton 已校准导出表。'
 LIMIT=512000
 def check(args):
     if not isinstance(args,dict) or not isinstance(args.get('action'),str):raise ValueError('缺少分析动作')
     action=args['action']
     allowed={'demo':{'sample','params'},'analyze':{'source','cell_id','params'},'revise':{'run_id','params','cell_id'},
              'files':{'cell_id'},'draft':{'run_id','values'},'show':{'run_id'},'schema':set()}
+    allowed['batch']={'items','params'}
+    allowed['queue']={'run_id'}
+    for key in ('show','revise','demo','analyze'):allowed[key].add('quick')
+    for key in ('show','revise'):allowed[key].add('index')
+    if 'quick' in args and type(args['quick'])!=bool:raise ValueError('quick 应为布尔值')
     if action not in allowed or set(args)-allowed[action]-{'action'}:raise ValueError('分析动作或字段不在允许范围内')
     for k in ['params','values','source']:
         if k in args and not isinstance(args[k],dict):raise ValueError('参数应为对象')
-    if action=='demo' and args.get('sample') not in ('EIS','EIS_MULTI','GITT','PITT','CV','CA','GITT_FINITE','CYCLING'):raise ValueError('请明确要跑哪一种合成数据，支持 EIS、EIS_MULTI、GITT、GITT_FINITE、PITT、CV、CA 和 CYCLING。')
+    if action=='batch':
+        items=args.get('items')
+        if not isinstance(items,list) or not 1<=len(items)<=128:raise ValueError('一批需 1 至 128 个输入')
+        for s in items:
+            if type(s)!=dict or s.get('kind') not in ('local','upload','archive'):raise ValueError('只允许单个实测来源')
+            check(dict(action='analyze',source=s))
+    if action=='demo' and args.get('sample') not in fields['sample']['enum']:raise ValueError('请明确要跑哪一种合成数据，支持 EIS、EIS_MULTI、GITT、GITT_FINITE、PITT、CV、CA、CYCLING、BATCH 和 INSTRUMENTS。')
     if action=='analyze':
         source=args.get('source',{});kind=source.get('kind')
         mapping={'local':({'path'},{'reference'}),'upload':({'upload_id'},{'reference_upload_id'}),'archive':({'file_id','cell_id'},set())}
@@ -49,7 +69,7 @@ def check(args):
         required,extra=mapping[kind]
         if set(source)-required-extra-{'kind'} or not all(source.get(k) for k in required) or not all(isinstance(v,str) for v in source.values()):raise ValueError('请核对文件来源和配对信息')
         if kind=='archive' and args.get('cell_id',source['cell_id'])!=source['cell_id']:raise ValueError('电芯编号不一致')
-    if action in ['show','revise','draft'] and not args.get('run_id'):raise ValueError('当前对话缺少可复用的结果，请选中要继续的那条消息。')
+    if action in ['show','revise','draft','queue'] and not args.get('run_id'):raise ValueError('当前对话缺少可复用的结果，请选中要继续的那条消息。')
     if action=='files' and not args.get('cell_id'):raise ValueError('需要电芯编号')
     return action
 
@@ -57,6 +77,21 @@ def call(store,args):
     from reply import render,table,literal
     from analysis_engine import DEFAULT,ENUM
     action=check(args)
+    import workflow,expert
+    if action=='demo' and args['sample']=='INSTRUMENTS':
+        from device_examples import FILES
+        items=[dict(kind='synthetic',sample=k) for k in ('CV',*FILES)]
+        return workflow.report(store,workflow.batch(store,items,{'inspect_only':True},demo=True))
+    if action=='batch' or (action=='demo' and args['sample']=='BATCH'):
+        demo=action=='demo'
+        items=([dict(kind='synthetic',sample=k) for k in ('CV','GITT','GITT_FINITE','CYCLING')]
+               if demo else args['items'])
+        return workflow.report(store,workflow.batch(store,items,args.get('params'),demo=demo))
+    if 'index' in args:args={**args,'run_id':workflow.select(store,args['run_id'],args['index'])}
+    if action in ('show','queue'):
+        r=store.result(args['run_id'])
+        if r.get('kind')=='batch':return workflow.report(store,r,action=='queue')
+        if action=='queue':raise ValueError('请提供批次编号')
     def msg(kind,text,**meta):return dict(type=kind,markdown=text,meta=meta,artifacts=[])
     if action=='schema':
         from eis import ALL,parameter_names
@@ -82,7 +117,7 @@ def call(store,args):
             settings={**dict(model='R0-RQ',joint=True,shared=['n1']),**settings}
         r=store.run(dict(source=source,settings=settings,**binding))
     prev=store.result(r['parent_id']) if r.get('parent_id') else None
-    return render(r,prev)
+    return expert.annotate(store,render(r,prev),r,args.get('quick',False))
 
 def with_links(message,base):
     # A same-origin route implemented and protected by the host. Never expose a filesystem path.

@@ -1,6 +1,7 @@
 """Private per-user work area, immutable analyses, explicit revision and staging."""
 import datetime,hashlib,os,secrets,json,threading,shutil,re
 from pathlib import Path
+from devices import SUPPORTED
 from analysis_engine import analyze,brief,validate,DEFAULT,ENUM,dump,obj,shortname
 from gateway import Gateway,inside,normalize,IntranetError,match_name
 from export import save
@@ -54,7 +55,7 @@ class Store:
     def upload(self,name,data):
         if not name or Path(name).name!=name or '/' in name or '\\' in name or len(name)>160 or ':' in name:raise ValueError('文件名无效')
         ext=Path(name).suffix.lower()
-        if ext not in ('.mpr','.mpt') or not data:raise ValueError('请选择 .mpr 或 .mpt')
+        if ext not in SUPPORTED or not data:raise ValueError('文件为空或格式不支持，请导出带单位的 CSV。')
         x=uid();folder=self.home/'uploads'/x;folder.mkdir()
         (folder/('source'+ext)).write_bytes(data);dump(folder/'index.json',{'name':name,'ext':ext})
         return dict(upload_id=x,name=name)
@@ -65,6 +66,11 @@ class Store:
         kind=s.get('kind');ref=None
         if kind=='synthetic':
             # Generate fresh input on each initial call, then keep the exact bytes with the run.
+            from device_examples import FILES,write
+            if s.get('sample') in FILES:
+                name=FILES[s['sample']]
+                write(folder/name,s['sample'])
+                return folder/name,None,name
             from verify import samples
             names={'EIS':'DEMO-01_PEIS.mpr','EIS_MULTI':'DEMO-06_PEIS.mpr','GITT':'DEMO-02_GITT.mpt','PITT':'DEMO-03_PITT.mpt','CV':'DEMO-04_CV.mpt','CA':'DEMO-05_CA.mpt','GITT_FINITE':'DEMO-07_GITT-finite.mpt','CYCLING':'DEMO-08_GCPL.mpt'}
             if s.get('sample') not in names:raise ValueError('请选择 EIS、EIS_MULTI、GITT、GITT_FINITE、PITT、CV、CA 或 CYCLING 合成样本')
@@ -152,7 +158,9 @@ class Store:
         old=None;entries=None;paired=None;proof=None
         try:
             if parent:
-                old=self.result(parent);orig=self.info(parent)
+                old=self.result(parent)
+                if old.get('kind')=='batch':raise ValueError('请指定批次内要重算的序号')
+                orig=self.info(parent)
                 entries=orig.get('entries')
                 src,ref=Path(orig['source']),Path(orig['ref']) if orig.get('ref') else None
                 if entries:
@@ -222,7 +230,11 @@ class Store:
             shutil.rmtree(tmp,ignore_errors=True)
             raise
     def draft(self,x,values):
-        r=self.result(x);link=r['link'];state=link['status']
+        from expert import permit_draft
+        r=self.result(x)
+        if r.get('kind')=='batch':raise ValueError('禁止整批入库')
+        permit_draft(self,x)
+        link=r['link'];state=link['status']
         if r['source_kind']=='synthetic':raise ValueError('合成数据不可入库')
         if r['status'] in ('blocked','needs_input','inspected'):raise ValueError('对照异常或等待补充，禁止生成入库申请')
         if r['source_kind']=='collection' and not link.get('resolved_id'):raise ValueError('多文件联合结果缺电芯编号，请先核实身份')
@@ -260,6 +272,8 @@ class Store:
             p=self.home/'drafts'/(ident(draft)+'.json');entry=obj(p);data=entry['payload']
             if entry['status']=='committed':return dict(status='committed',receipt=entry['receipt'])
             if entry['status']!='pending':raise ValueError('上次写入回执不确定，请按幂等键在存档系统核实，勿重复提交')
+            from expert import permit_draft
+            permit_draft(self,data['run_id'])
             cell=data['metadata']['cell_id']
             if confirmation!='确认入库 '+cell:raise ValueError('需要人工输入确认词和电芯编号')
             code=hashlib.sha256(json.dumps(data,sort_keys=True,ensure_ascii=False).encode()).hexdigest()

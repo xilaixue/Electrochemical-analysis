@@ -128,9 +128,16 @@ def register(project,major,upgrade=False,codex_only=False):
     entry_path=Path('.agents/skills/electrochemistry/SKILL.md' if codex_only else '.opencode/commands/electrochem.md')
     target=project/entry_path
     if not target.resolve().is_relative_to(project) or target.is_symlink():raise RuntimeError('入口路径超出项目或为链接')
-    if target.exists() and (not target.is_file() or (ROOT/entry_path).read_text(encoding='utf-8')!=target.read_text(encoding='utf-8')):
-        print('保留已有同名入口，请核对后手动合并。',target)
-        return False
+    # Upgrade only unmodified entries from the 1.4 release. Read text to normalize Windows newlines.
+    replace_entry=False
+    if target.exists():
+        old_text=target.read_text(encoding='utf-8-sig') if target.is_file() else ''
+        if old_text!=(ROOT/entry_path).read_text(encoding='utf-8'):
+            previous_hash='07273cfea113e1850739c0769306e6c3c68d631f98697b8de65724a5c1722029' if codex_only else 'dcbb8731890574f50172de162ddcdccbe62ee01a66149ec91041ad538f289cef'
+            if not upgrade or hashlib.sha256(old_text.encode()).hexdigest()!=previous_hash:
+                print('保留已有同名入口，请核对后手动合并。',target)
+                return False
+            replace_entry=True
     if not codex_only:
         old={}
         if (project/'opencode.jsonc').exists() or any((project/'.opencode'/f).exists() for f in ('opencode.json','opencode.jsonc')):
@@ -158,7 +165,7 @@ def register(project,major,upgrade=False,codex_only=False):
         body=instructions.read_text(encoding='utf-8-sig') if instructions.exists() else ''
     try:
         if copy:amend(dest,lambda p:shutil.copytree(SRC,p,ignore=shutil.ignore_patterns('__pycache__','*.pyc')))
-        if not target.exists():amend(target,lambda p:shutil.copy2(ROOT/entry_path,p))
+        if replace_entry or not target.exists():amend(target,lambda p:shutil.copy2(ROOT/entry_path,p))
         if codex_only:
             if backup.exists():print('已备份旧版技能。',backup)
             print('请在此目录重新打开 Codex 并选择 /skills。',project)
@@ -168,7 +175,10 @@ def register(project,major,upgrade=False,codex_only=False):
         # Upgrade the exact bundled guidance in place without removing custom instructions.
         previous=rule.split('### 科学判断')[0].strip().replace('在 OpenCode 加载 analyze-biologic，在 Codex 加载 electrochemistry，按相应入口调用本地分析。','主动加载 analyze-biologic，再使用 biologic 下的 analyze 工具。')
         if rule not in body:
-            updated=body.replace(previous,rule) if previous in body else body.rstrip()+'\n\n'+rule+'\n'
+            v14=rule.split('### 仪器识别和复核')[0].strip()
+            if v14 in body:updated=body.replace(v14,rule,1)
+            elif previous in body:updated=body.replace(previous,rule,1)
+            else:updated=body.rstrip()+'\n\n'+rule+'\n'
             amend(instructions,lambda p:p.write_text(updated,encoding='utf-8'))
     except Exception:
         for path,prior in reversed(changed):

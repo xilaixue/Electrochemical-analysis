@@ -1,6 +1,8 @@
 # 把 BioLogic 接到现有 Agent 对话中
 
-1.3 版的多文件来源、材料参数范围表、待补充状态与人工锁定确认见 [同芯多谱说明](Joint_EIS.md)。
+1.6 合并了批量筛查与多仪器识别。多附件、批次回看、单文件重算和人工复核的接入方法见 [Instruments.md](Instruments.md)。在现有消息组件下按权限挂载 [review.mjs](examples/review.mjs)。无需单独页面。
+
+多文件来源、材料参数范围表、待补充状态与人工锁定确认见 [同芯多谱说明](Joint_EIS.md)。
 
 ## 交付边界
 

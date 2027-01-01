@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.6.0",
   "name": "DEMO-05_CA.mpt",
   "sha256": "a9c15e1f0eea07fe97fe88628558cacc19796b31ada8adf366f96904b8cac3b2",
   "layout": "MPT utf-8-sig · header 5",
@@ -29,6 +29,14 @@
         "count": 201,
         "source": "I/mA"
       }
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "columns": {
@@ -48,6 +56,7 @@
     ]
   },
   "settings": {
+    "confirm_calibrated_eis": false,
     "diffusion_model": "auto",
     "phase_risk": false,
     "kinetic_risk": false,
@@ -1084,8 +1093,8 @@
     "review": "区分双电层充电与法拉第电流，单个电位阶跃不足以确认滴定。",
     "supplemental": []
   },
-  "run_id": "d95fd62fee94df95532a4cfb",
-  "created_at": "2026-12-31T15:32:58.379335+00:00",
+  "run_id": "e3ef882ed777835de348f78b",
+  "created_at": "2026-12-31T23:41:26.207910+00:00",
   "parent_id": null,
   "source_kind": "synthetic",
   "link": {

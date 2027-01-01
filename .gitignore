@@ -37,3 +37,22 @@ Thumbs.db
 
 # Local regeneration of worked examples
 /generated-examples/
+
+# Additional original instrument data and local exports
+*.[pP][aA][rR]
+*.[dD][tT][aA]
+*.[iI][sS][mM]
+*.[nN][dD][aA]
+*.[nN][dD][aA][xX]
+*.[cC][lL][dD]
+*.[cC][eE][xX]
+*.[nN][oO][xX]
+*.[oO][cC][wW]
+*.[iI][sS][wW]
+*.bin
+*.xls
+*.tsv
+*.csv
+*.xlsx
+!examples/*/analysis.xlsx
+!examples/*/series.csv

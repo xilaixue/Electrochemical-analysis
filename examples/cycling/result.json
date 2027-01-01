@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.6.0",
   "name": "DEMO-08_GCPL.mpt",
   "sha256": "88d95634a12aeea278ac5c0c5d3c2b69a0c40123cf902053f2f806875708f957",
   "layout": "MPT utf-8-sig · header 5",
@@ -36,6 +36,14 @@
         "count": 966,
         "source": "cycle number"
       }
+    },
+    "device": {
+      "vendor": "BioLogic",
+      "model": null,
+      "format": "EC-Lab MPT",
+      "evidence": "format_signature",
+      "candidate": null,
+      "capability": "read"
     }
   },
   "columns": {
@@ -56,6 +64,7 @@
     ]
   },
   "settings": {
+    "confirm_calibrated_eis": false,
     "diffusion_model": "auto",
     "phase_risk": false,
     "kinetic_risk": false,
@@ -4586,8 +4595,8 @@
     "review": "核实工步边界及电流方向，积分电量仅覆盖已记录的时间。",
     "supplemental": []
   },
-  "run_id": "09e123cb43d6e1aa91f1aea4",
-  "created_at": "2026-12-31T15:32:36.202990+00:00",
+  "run_id": "015c6f9147f001db4530b7fc",
+  "created_at": "2026-12-31T23:41:06.102847+00:00",
   "parent_id": null,
   "source_kind": "synthetic",
   "link": {
